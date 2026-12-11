@@ -18,6 +18,7 @@ if ( ! class_exists( 'YITH_WCAN_Shortcode_Reset_Button' ) ) {
 	 * Shortcodes classes
 	 */
 	class YITH_WCAN_Shortcode_Reset_Button {
+
 		/**
 		 * Render shortcode, given attributes
 		 *

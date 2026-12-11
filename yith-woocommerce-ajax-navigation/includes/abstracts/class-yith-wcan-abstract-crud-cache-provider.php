@@ -62,6 +62,8 @@ if ( ! class_exists( 'YITH_WCAN_Abstract_CRUD_Cache_Provider' ) ) {
 		/**
 		 * Checks if a cache group is supported
 		 *
+		 * @param string $group Cache group.
+		 *
 		 * @return bool Whether group is supported or not.
 		 */
 		public static function is_supported_group( $group ) {
@@ -88,13 +90,11 @@ if ( ! class_exists( 'YITH_WCAN_Abstract_CRUD_Cache_Provider' ) ) {
 				array(
 					'single_matching_variation',
 					'products_instock',
-
 					'products_in_term_count',
 					'products_in_stock_count',
 					'products_on_sale_count',
 					'products_featured_count',
 					'products_rated_count',
-
 					'min_price',
 					'max_price',
 				)
@@ -246,7 +246,7 @@ if ( ! class_exists( 'YITH_WCAN_Abstract_CRUD_Cache_Provider' ) ) {
 		 * @param string $group Cache group name.
 		 * @return mixed Cache value.
 		 */
-		protected abstract static function read( $group );
+		abstract protected static function read( $group );
 
 		/**
 		 * Update value in database for a specific cache group.
@@ -255,7 +255,7 @@ if ( ! class_exists( 'YITH_WCAN_Abstract_CRUD_Cache_Provider' ) ) {
 		 * @param mixed  $value Value to store in cache.
 		 * @return bool Status of the operation.
 		 */
-		protected abstract static function update( $group, $value );
+		abstract protected static function update( $group, $value );
 
 		/**
 		 * Deletes a cache value from database for a specific cache group.
@@ -263,6 +263,6 @@ if ( ! class_exists( 'YITH_WCAN_Abstract_CRUD_Cache_Provider' ) ) {
 		 * @param string $group Cache group name.
 		 * @return bool Status of the operation.
 		 */
-		protected abstract static function delete( $group );
+		abstract protected static function delete( $group );
 	}
 }

@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: YITH WooCommerce Ajax Product Filter\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yith-woocommerce-"
 "ajax-product-filter\n"
-"POT-Creation-Date: 2026-11-16 10:52:15+00:00\n"
+"POT-Creation-Date: 2026-12-10 12:27:32+00:00\n"
 "PO-Revision-Date: 2024-04-22 16:40+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,7 +16,32 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: includes/class-yith-wcan-admin.php:198
+#: includes/class-yith-wcan-admin.php:109
+msgid "Confirm delete"
+msgstr ""
+
+#: includes/class-yith-wcan-admin.php:110
+#, fuzzy
+msgid "Are you sure you want to delete this filter?"
+msgstr "Sei sicuro di voler eliminare questo termine?"
+
+#: includes/class-yith-wcan-admin.php:110
+#: includes/tables/class-yith-wcan-filter-presets-table.php:206
+msgid ""
+"This action cannot be undone and you will not be able to recover this data."
+msgstr ""
+
+#: includes/class-yith-wcan-admin.php:111
+#: includes/tables/class-yith-wcan-filter-presets-table.php:209
+msgid "No, cancel"
+msgstr ""
+
+#: includes/class-yith-wcan-admin.php:112
+#: includes/tables/class-yith-wcan-filter-presets-table.php:208
+msgid "Yes, delete"
+msgstr ""
+
+#: includes/class-yith-wcan-admin.php:200
 msgid "The list of all filter sets created and configured for your shop."
 msgstr "Elenco dei preset di filtri creati per il tuo shop."
 
@@ -107,17 +132,17 @@ msgstr "<b>Aggiornamenti regolari, traduzioni e assistenza premium</b>"
 msgid "Draft Preset"
 msgstr "Preset bozza"
 
-#: includes/functions-yith-wcan.php:98 includes/functions-yith-wcan.php:112
-#: includes/functions-yith-wcan.php:132
+#: includes/functions-yith-wcan.php:96 includes/functions-yith-wcan.php:110
+#: includes/functions-yith-wcan.php:126
 msgid "Term"
 msgstr "Proprietà"
 
-#: includes/functions-yith-wcan.php:98
-#: includes/widgets/class-yith-wcan-navigation-widget.php:457
+#: includes/functions-yith-wcan.php:96
+#: includes/widgets/class-yith-wcan-navigation-widget.php:443
 msgid "Color"
 msgstr "Colore"
 
-#: includes/functions-yith-wcan.php:132
+#: includes/functions-yith-wcan.php:126
 msgid "Labels"
 msgstr "Etichette "
 
@@ -126,12 +151,9 @@ msgid "Delete"
 msgstr "Elimina"
 
 #: includes/tables/class-yith-wcan-filter-presets-table.php:206
-msgid ""
-"This item will be removed from the list.\n"
-"Do you wish to continue?"
-msgstr ""
-"Questo elemento sarà rimosso dalla lista.\n"
-"Vuoi continuare?"
+#, fuzzy
+msgid "Are you sure you want to delete this preset?"
+msgstr "Sei sicuro di voler eliminare questo preset?"
 
 #: includes/widgets/class-yith-wcan-navigation-widget.php:46
 msgid "Filter the list of products without reloading the page"
@@ -141,56 +163,56 @@ msgstr "Filtra la lista dei prodotti senza dover ricaricare la pagina"
 msgid "Filters:"
 msgstr "Filtri:"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:456
+#: includes/widgets/class-yith-wcan-navigation-widget.php:442
 msgid "List"
 msgstr "Lista"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:458
+#: includes/widgets/class-yith-wcan-navigation-widget.php:444
 msgid "Label"
 msgstr "Etichetta"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:459
+#: includes/widgets/class-yith-wcan-navigation-widget.php:445
 msgid "Dropdown"
 msgstr "Dropdown"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:466
-#: includes/widgets/class-yith-wcan-reset-navigation-widget.php:194
+#: includes/widgets/class-yith-wcan-navigation-widget.php:452
+#: includes/widgets/class-yith-wcan-reset-navigation-widget.php:195
 msgid "Title"
 msgstr "Titolo"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:472
+#: includes/widgets/class-yith-wcan-navigation-widget.php:458
 msgid "Type:"
 msgstr "Tipo:"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:491
+#: includes/widgets/class-yith-wcan-navigation-widget.php:477
 msgid "Query Type:"
 msgstr "Tipo Query:"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:494
+#: includes/widgets/class-yith-wcan-navigation-widget.php:480
 msgid "OR"
 msgstr "O"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:499
+#: includes/widgets/class-yith-wcan-navigation-widget.php:485
 msgid "Attribute:"
 msgstr "Attributo:"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:506
+#: includes/widgets/class-yith-wcan-navigation-widget.php:492
 msgid "Display (default All):"
 msgstr "Mostra (default Tutti)"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:508
+#: includes/widgets/class-yith-wcan-navigation-widget.php:494
 msgid "All (no hierarchical)"
 msgstr "Tutti (non gerarchico)"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:509
+#: includes/widgets/class-yith-wcan-navigation-widget.php:495
 msgid "All (hierarchical)"
 msgstr "Tutti (gerarchico)"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:510
+#: includes/widgets/class-yith-wcan-navigation-widget.php:496
 msgid "Only Parent"
 msgstr "Solo Principali"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:517
+#: includes/widgets/class-yith-wcan-navigation-widget.php:503
 msgid "CSS custom class"
 msgstr "Classe CSS custom"
 
@@ -198,26 +220,29 @@ msgstr "Classe CSS custom"
 msgid "YITH AJAX Reset Filter"
 msgstr "YITH AJAX Reset Filter"
 
-#: includes/widgets/class-yith-wcan-reset-navigation-widget.php:187
+#: includes/widgets/class-yith-wcan-reset-navigation-widget.php:188
 msgid "Reset All Filters"
 msgstr "Resetta tutti i filtri"
 
-#: includes/widgets/class-yith-wcan-reset-navigation-widget.php:200
+#: includes/widgets/class-yith-wcan-reset-navigation-widget.php:201
 msgid "Button Label"
 msgstr "Etichetta Pulsante"
 
-#: init.php:159
+#. translators: %s is the plugin name.
+#: init.php:163
+#, fuzzy
 msgid ""
-"YITH WooCommerce Ajax Product Filter is enabled but not effective. It "
-"requires WooCommerce in order to work."
+"%s is enabled but not effective. It requires WooCommerce in order to work."
 msgstr ""
 "YITH WooCommerce Ajax Product Filter è attivo, ma non operativo. Il suo "
 "funzionamento richiede WooCommerce."
 
-#: init.php:177
+#. translators: %s is the plugin name.
+#: init.php:185
+#, fuzzy
 msgid ""
-"YITH WooCommerce Ajax Product Filter was deactivated as you're running an "
-"higher tier version of the same plugin."
+"%s was deactivated as you're running an higher tier version of the same "
+"plugin."
 msgstr ""
 "YITH WooCommerce Ajax Product Filter è stato disattivato poiché stai usando "
 "una versione superiore dello stesso plugin."
@@ -239,15 +264,10 @@ msgstr ""
 "yithemes.com/\" target=\"_blank\">Scopri altri plugin per il tuo e-commerce "
 "su <strong>YITH</strong></a>"
 
-#: includes/class-yith-wcan-admin.php:104
+#: includes/class-yith-wcan-admin.php:105
 msgctxt "[Admin] Copy confirmation message"
 msgid "Content copied to your clipboard"
 msgstr "Contenuto copiato negli appunti"
-
-#: includes/class-yith-wcan-admin.php:105
-msgctxt "[Admin] Confirm filter delete message"
-msgid "Are you sure you want to delete this item?"
-msgstr "Sei sicuro di voler eliminare questo termine?"
 
 #. translators: 1. Number of items that will be added.
 #: includes/class-yith-wcan-admin.php:107
@@ -260,32 +280,32 @@ msgctxt "[Admin] Error message"
 msgid "\"Filter title\" is a required field"
 msgstr "“Nome filtro” è un campo obbligatorio"
 
-#: includes/class-yith-wcan-admin.php:111 templates/admin/preset-filter.php:34
+#: includes/class-yith-wcan-admin.php:115 templates/admin/preset-filter.php:34
 msgctxt "[Admin] Message shown when filter has empty title"
 msgid "&lt; no title &gt;"
 msgstr "&lt; nessun titolo &gt;"
 
-#: includes/class-yith-wcan-admin.php:112
+#: includes/class-yith-wcan-admin.php:116
 msgctxt "[Admin] Media library title, when selecting images"
 msgid "Select media you want to use"
 msgstr "Seleziona i media da usare"
 
-#: includes/class-yith-wcan-admin.php:113
+#: includes/class-yith-wcan-admin.php:117
 msgctxt "[Admin] Media library confirm button, when selecting images"
 msgid "Use this media"
 msgstr "Usa questo media"
 
-#: includes/class-yith-wcan-admin.php:194
+#: includes/class-yith-wcan-admin.php:198
 msgctxt "[Admin] tab name"
 msgid "Filter presets"
 msgstr "Preset filtri"
 
-#: includes/class-yith-wcan-admin.php:201
+#: includes/class-yith-wcan-admin.php:203
 msgctxt "[Admin] tab name"
 msgid "General options"
 msgstr "Opzioni generali"
 
-#: includes/class-yith-wcan-admin.php:206
+#: includes/class-yith-wcan-admin.php:208
 msgctxt "[Admin] tab name"
 msgid "SEO"
 msgstr "SEO"
@@ -295,12 +315,12 @@ msgctxt "[Admin] tab name"
 msgid "Legacy"
 msgstr "Legacy"
 
-#: includes/class-yith-wcan-admin.php:202
+#: includes/class-yith-wcan-admin.php:204
 msgctxt "[Admin] tab description"
 msgid "Configure the general settings of the plugin"
 msgstr "Configura le impostazioni generali del plugin."
 
-#: includes/class-yith-wcan-admin.php:207
+#: includes/class-yith-wcan-admin.php:209
 msgctxt "[Admin] Tab description"
 msgid ""
 "Configure options to optimize SEO indexing on any page that includes filters."
@@ -336,27 +356,27 @@ msgctxt "[Admin] Preset table empty message second line"
 msgid "But don't worry, here you can create your first one!"
 msgstr "Ma non preoccuparti. Puoi iniziare a crearli qui!"
 
-#: includes/class-yith-wcan-admin.php:567
+#: includes/class-yith-wcan-admin.php:565
 msgctxt "[ADMIN] WooCommerce Tools tab, name of the tool"
 msgid "Clear Product Filter transients"
 msgstr "Cancella i transient Product Filter"
 
-#: includes/class-yith-wcan-admin.php:573
+#: includes/class-yith-wcan-admin.php:571
 msgctxt "[ADMIN] WooCommerce Tools tab, name of the tool"
 msgid "Run filter widgets upgrade"
 msgstr "Avvia l'upgrade dei widget dei filtri"
 
-#: includes/class-yith-wcan-admin.php:568
+#: includes/class-yith-wcan-admin.php:566
 msgctxt "[ADMIN] WooCommerce Tools tab, button for the tool"
 msgid "Clear"
 msgstr "Cancella"
 
-#: includes/class-yith-wcan-admin.php:574
+#: includes/class-yith-wcan-admin.php:572
 msgctxt "[ADMIN] WooCommerce Tools tab, button for the tool"
 msgid "Run"
 msgstr "Avvia"
 
-#: includes/class-yith-wcan-admin.php:569
+#: includes/class-yith-wcan-admin.php:567
 msgctxt "[ADMIN] WooCommerce Tools tab, description of the tool"
 msgid ""
 "This will clear all transients related to the YITH WooCommerce AJAX Product "
@@ -367,7 +387,7 @@ msgstr ""
 "Product Filter. Utile se hai cambiato la configurazione del prodotto e i "
 "filtri non mostrano i risultati previsti. "
 
-#: includes/class-yith-wcan-admin.php:575
+#: includes/class-yith-wcan-admin.php:573
 msgctxt "[ADMIN] WooCommerce Tools tab, description of the tool"
 msgid ""
 "This will create a preset for any sidebar of your shop containing filter "
@@ -375,6 +395,11 @@ msgid ""
 msgstr ""
 "Questo creerà un preset con i widget dei filtri per qualsiasi barra laterale "
 "del tuo shop. Il preset sarà configurato in base alle specifiche dei widget"
+
+#: includes/class-yith-wcan-ajax.php:265
+msgctxt "[FRONTEND] Active filters title"
+msgid "Active filters"
+msgstr "Filtri attivi"
 
 #: includes/class-yith-wcan-filters-factory.php:93
 msgctxt "[Admin] Filter edit form"
@@ -436,42 +461,42 @@ msgctxt "[Admin] Filter edit form"
 msgid "Drag & drop"
 msgstr ""
 
-#: plugin-options/filter-options.php:51
+#: plugin-options/filter-options.php:55
 msgctxt "[Admin] Filter edit form"
 msgid "Filter name"
 msgstr "Nome filtro"
 
-#: plugin-options/filter-options.php:54
+#: plugin-options/filter-options.php:58
 msgctxt "[Admin] Filter edit form"
 msgid "Enter a name to identify this filter"
 msgstr "Inserisci un nome per definire questo filtro"
 
-#: plugin-options/filter-options.php:59
+#: plugin-options/filter-options.php:63
 msgctxt "[Admin] Filter edit form"
 msgid "Filter for"
 msgstr "Filtro per"
 
-#: plugin-options/filter-options.php:63
+#: plugin-options/filter-options.php:67
 msgctxt "[Admin] Filter edit form"
 msgid "Select the parameters you wish to filter for"
 msgstr "Seleziona il parametro per il filtro"
 
-#: plugin-options/filter-options.php:68
+#: plugin-options/filter-options.php:72
 msgctxt "[Admin] Filter edit form"
 msgid "Choose taxonomy"
 msgstr "Scegli tassonomia"
 
-#: plugin-options/filter-options.php:72
+#: plugin-options/filter-options.php:76
 msgctxt "[Admin] Filter edit form"
 msgid "Select which taxonomy to use for this filter"
 msgstr "Seleziona quale tassonomia usare per questo filtro"
 
-#: plugin-options/filter-options.php:76
+#: plugin-options/filter-options.php:80
 msgctxt "[Admin] Filter edit form"
 msgid "Auto-populate with all terms"
 msgstr "Applica automaticamente tutti i termini"
 
-#: plugin-options/filter-options.php:78
+#: plugin-options/filter-options.php:82
 msgctxt "[Admin] Filter edit form"
 msgid ""
 "Populate this filter with all existing terms of the selected taxonomy.\n"
@@ -485,67 +510,67 @@ msgstr ""
 "opzione anche tutti i termini creati in futuro verranno aggiunti a questo "
 "filtro.</span>"
 
-#: plugin-options/filter-options.php:86
+#: plugin-options/filter-options.php:90
 msgctxt "[Admin] Filter edit form"
 msgid "Choose terms"
 msgstr "Scegli termini"
 
-#: plugin-options/filter-options.php:91
+#: plugin-options/filter-options.php:95
 msgctxt "[Admin] Filter edit form"
 msgid "Select which terms to use for filtering"
 msgstr "Seleziona quali termini usare per i filtri"
 
-#: plugin-options/filter-options.php:94
+#: plugin-options/filter-options.php:98
 msgctxt "[Admin] Filter edit form"
 msgid "Filter type"
 msgstr "Tipo filtro"
 
-#: plugin-options/filter-options.php:98
+#: plugin-options/filter-options.php:102
 msgctxt "[Admin] Filter edit form"
 msgid "Select the filter type for this filter"
 msgstr "Seleziona il tipo di filtro"
 
-#: plugin-options/filter-options.php:101
+#: plugin-options/filter-options.php:105
 msgctxt "[Admin] Filter edit form"
 msgid "Labels"
 msgstr "Etichette"
 
-#: plugin-options/filter-options.php:104
+#: plugin-options/filter-options.php:108
 msgctxt "[Admin] Filter edit form"
 msgid "Show below"
 msgstr "Mostra in basso"
 
-#: plugin-options/filter-options.php:105
+#: plugin-options/filter-options.php:109
 msgctxt "[Admin] Filter edit form"
 msgid "Show on the right"
 msgstr "Mostra a destra"
 
-#: plugin-options/filter-options.php:106
+#: plugin-options/filter-options.php:110
 msgctxt "[Admin] Filter edit form"
 msgid "Hide"
 msgstr "\tNascondi"
 
-#: plugin-options/filter-options.php:108
+#: plugin-options/filter-options.php:112
 msgctxt "[Admin] Filter edit form"
 msgid "Choose if and where to show the label inside your filter"
 msgstr "Scegli se e dove mostrare le etichette per i filtri"
 
-#: plugin-options/filter-options.php:111
+#: plugin-options/filter-options.php:115
 msgctxt "[Admin] Filter edit form"
 msgid "Columns number"
 msgstr "Numero colonne"
 
-#: plugin-options/filter-options.php:116
+#: plugin-options/filter-options.php:120
 msgctxt "[Admin] Filter edit form"
 msgid "Set the number of items per row you want to show for this design"
 msgstr "Scegli il numero di elementi per riga da mostrare "
 
-#: plugin-options/filter-options.php:119
+#: plugin-options/filter-options.php:123
 msgctxt "[Admin] Filter edit form"
 msgid "Customize terms"
 msgstr "Personalizza termini"
 
-#: plugin-options/filter-options.php:122
+#: plugin-options/filter-options.php:126
 msgctxt "[Admin] Filter edit form"
 msgid ""
 "Configure your terms individually; system will otherwise use default labels/"
@@ -569,52 +594,52 @@ msgstr ""
 "configurare le immagini dalla pagina di modifica del termine. Altrimenti, "
 "abilita questa opzione e utilizza i riquadri qui sotto.</span>"
 
-#: plugin-options/filter-options.php:131
+#: plugin-options/filter-options.php:135
 msgctxt "[Admin] Filter edit form"
 msgid "Terms options"
 msgstr "Configurazione termini"
 
-#: plugin-options/filter-options.php:136
+#: plugin-options/filter-options.php:140
 msgctxt "[Admin] Filter edit form"
 msgid "Show hierarchy"
 msgstr "Mostra gerarchia"
 
-#: plugin-options/filter-options.php:139
+#: plugin-options/filter-options.php:143
 msgctxt "[Admin] Filter edit form"
 msgid "No, show all terms in same level"
 msgstr "No, mostra tutti i termini nello stesso livello"
 
-#: plugin-options/filter-options.php:140
+#: plugin-options/filter-options.php:144
 msgctxt "[Admin] Filter edit form"
 msgid "No, show only parent terms"
 msgstr "No, mostra solo termini genitore"
 
-#: plugin-options/filter-options.php:141
+#: plugin-options/filter-options.php:145
 msgctxt "[Admin] Filter edit form"
 msgid "Yes"
 msgstr "Sì"
 
-#: plugin-options/filter-options.php:143
+#: plugin-options/filter-options.php:147
 msgctxt "[Admin] Filter edit form"
 msgid "Choose how to show terms hierarchy"
 msgstr "Decidi come mostrare la gerarchia dei termini"
 
-#: plugin-options/filter-options.php:146
+#: plugin-options/filter-options.php:150
 msgctxt "[Admin] Filter edit form"
 msgid "Allow multiple selection"
 msgstr "Abilita selezione multipla"
 
-#: plugin-options/filter-options.php:148
+#: plugin-options/filter-options.php:152
 msgctxt "[Admin] Filter edit form"
 msgid "Enable if the user can select multiple terms when filtering products"
 msgstr "Abilita la selezione multipla dei termini per filtrare i prodotti"
 
-#: plugin-options/filter-options.php:151
+#: plugin-options/filter-options.php:155
 msgctxt "[Admin] Filter edit form"
 msgid "Multiselect relation"
 msgstr "Relazione seleziona multipla"
 
-#: plugin-options/filter-options.php:157
+#: plugin-options/filter-options.php:161
 msgctxt "[Admin] Filter edit form"
 msgid "Choose how multiple terms selection should behave"
 msgstr "Decidi il comportamento della selezione multipla dei termini"
@@ -649,80 +674,86 @@ msgctxt "[Admin] Filter edit form, sorting options"
 msgid "Sort by price: high to low"
 msgstr "Ordina per prezzo: decrescente"
 
-#: includes/class-yith-wcan-frontend.php:787
+#: includes/class-yith-wcan-frontend.php:784
 #: includes/filters/class-yith-wcan-filter-tax.php:100
 msgctxt "[FRONTEND] \"All\" label shown when no term is selected"
 msgid "All"
 msgstr "Tutte"
 
-#: includes/class-yith-wcan-frontend.php:788
+#: includes/class-yith-wcan-frontend.php:785
 msgctxt "[FRONTEND] Search placeholder shown in terms dropdown"
 msgid "Search..."
 msgstr "Cerca..."
 
-#: includes/class-yith-wcan-frontend.php:789
+#: includes/class-yith-wcan-frontend.php:786
 msgctxt "[FRONTEND] Empty items list in the dropdown"
 msgid "No item found"
 msgstr "Nessun elemento trovato"
 
-#: includes/class-yith-wcan-frontend.php:790
+#: includes/class-yith-wcan-frontend.php:787
 #: templates/admin/preset-filter-terms.php:42
 #: templates/filters/filter-tax.php:48
 msgctxt "[FRONTEND] Show more link on tax filters"
 msgid "Show more"
 msgstr "Mostra altro"
 
-#: includes/class-yith-wcan-frontend.php:791
+#: includes/class-yith-wcan-frontend.php:788
 msgctxt "[FRONTEND] Alt text for modal close button on mobile"
 msgid "Close"
 msgstr "Chiudi"
 
-#: includes/class-yith-wcan-frontend.php:792
+#: includes/class-yith-wcan-frontend.php:789
 msgctxt "[FRONTEND] Label for filter button, on horizontal layout"
 msgid "Save"
 msgstr "Salva"
 
-#: includes/class-yith-wcan-frontend.php:793
+#: includes/class-yith-wcan-frontend.php:790
 msgctxt "[FRONTEND] Label for filter button, on mobile modal"
 msgid "Show results"
 msgstr "Mostra risultati"
 
-#: includes/class-yith-wcan-frontend.php:794
+#: includes/class-yith-wcan-frontend.php:791
 msgctxt ""
 "[FRONTEND] Label for clear selection link, that appears above filter after "
 "selection"
 msgid "Clear"
 msgstr "Cancella"
 
-#: includes/class-yith-wcan-frontend.php:795
+#: includes/class-yith-wcan-frontend.php:792
 msgctxt ""
 "[FRONTEND] Label for clear selection link, that appears above filter after "
 "selection"
 msgid "Clear All"
 msgstr "Cancella tutti"
 
-#: includes/class-yith-wcan-install.php:204
+#: includes/class-yith-wcan-install.php:212
 msgctxt "[ADMIN] Name of default preset that is installed with the plugin"
 msgid "Default preset"
 msgstr "Preset predefinito"
 
+#: includes/class-yith-wcan-install.php:219
+#, fuzzy
+msgctxt "[ADMIN] Name of default preset that is installed with the plugin"
+msgid "Default orderby preset"
+msgstr "Preset predefinito"
+
 #. translators: 1. Taxonomy name.
-#: includes/class-yith-wcan-install.php:481
+#: includes/class-yith-wcan-install.php:501
 msgctxt "[ADMIN] Name of default taxonomy filter created by plugin"
 msgid "Filter by %s"
 msgstr "Filtra per %s"
 
-#: includes/class-yith-wcan-presets-factory.php:167
+#: includes/class-yith-wcan-presets-factory.php:172
 msgctxt "[Admin] Label in new preset page"
 msgid "Default"
 msgstr "Predefinito"
 
-#: plugin-options/preset-options.php:23
+#: plugin-options/preset-options.php:27
 msgctxt "[Admin] Label in new preset page"
 msgid "Preset name"
 msgstr "Nome preset"
 
-#: plugin-options/preset-options.php:25
+#: plugin-options/preset-options.php:29
 msgctxt "[Admin] Label in new preset page"
 msgid "Enter a name to identify this filter preset"
 msgstr "Inserisci un nome per definire questo preset di filtri"
@@ -732,28 +763,28 @@ msgctxt "[Admin] Label in new preset page"
 msgid "Filters of this preset"
 msgstr "Filtri di questo preset"
 
-#: includes/class-yith-wcan-presets.php:109
-#: includes/class-yith-wcan-presets.php:114
+#: includes/class-yith-wcan-presets.php:110
+#: includes/class-yith-wcan-presets.php:115
 msgctxt "[Admin] name of presets custom post type"
 msgid "Filter presets"
 msgstr "Preset filtri"
 
-#: includes/class-yith-wcan-presets.php:110
+#: includes/class-yith-wcan-presets.php:111
 msgctxt "[Admin] singular name of presets custom post type"
 msgid "Filter preset"
 msgstr "Preset filtri"
 
-#: includes/class-yith-wcan-presets.php:111
+#: includes/class-yith-wcan-presets.php:112
 msgctxt "[Admin] add new filter preset label"
 msgid "Add new preset"
 msgstr "Aggiungi nuovo preset"
 
-#: includes/class-yith-wcan-presets.php:151
+#: includes/class-yith-wcan-presets.php:152
 msgctxt "[ADMIN] Convert widgets tools, in preset tab"
 msgid "Convert widgets in a preset"
 msgstr "Converti widget in preset"
 
-#: includes/data-stores/class-yith-wcan-preset-data-store.php:123
+#: includes/data-stores/class-yith-wcan-preset-data-store.php:121
 msgctxt ""
 "[Generic] Error that happens when trying to read a filter preset that does "
 "not exist"
@@ -761,7 +792,7 @@ msgid "Invalid preset."
 msgstr "Preset non valido."
 
 #. translators: 1. Title of original preset.
-#: includes/data-stores/class-yith-wcan-preset-data-store.php:284
+#: includes/data-stores/class-yith-wcan-preset-data-store.php:282
 msgctxt "[ADMIN] Title of the cloned preset"
 msgid "%s - Copy"
 msgstr "%s - Copia"
@@ -787,7 +818,7 @@ msgctxt "[ELEMENTOR] Section title"
 msgid "Filters"
 msgstr "Filtri"
 
-#: includes/elementor/class-yith-wcan-elementor-reset-button.php:90
+#: includes/elementor/class-yith-wcan-elementor-reset-button.php:89
 msgctxt "[ELEMENTOR] Section title"
 msgid "General"
 msgstr "Generale"
@@ -797,13 +828,13 @@ msgctxt "[ELEMENTOR] Control label"
 msgid "Preset"
 msgstr "Preset"
 
-#: includes/elementor/class-yith-wcan-elementor-reset-button.php:101
+#: includes/elementor/class-yith-wcan-elementor-reset-button.php:100
 msgctxt "[ELEMENTOR] Widget description"
 msgid ""
 "This widget will display \"Filters reset\" button, wherever it is placed"
 msgstr "Questo widget mostrerà il pulsante \"Filters reset\" dove posizionato"
 
-#: includes/elementor/class-yith-wcan-elementor-reset-button.php:104
+#: includes/elementor/class-yith-wcan-elementor-reset-button.php:103
 msgctxt "[ELEMENTOR] Widget description"
 msgid ""
 "It will allow users to reset the filer selection; it will only appear when "
@@ -812,7 +843,7 @@ msgstr ""
 "Permetterà ai tuoi utenti di resettare i filtri selezionati. Verrà mostrato "
 "solo se c'è almeno un filtro attivo. "
 
-#: includes/elementor/class-yith-wcan-elementor-reset-button.php:108
+#: includes/elementor/class-yith-wcan-elementor-reset-button.php:107
 msgctxt "[ELEMENTOR] Widget description"
 msgid ""
 "You can use this block to place \"Reset filters\" button inside your page, "
@@ -827,17 +858,17 @@ msgctxt "[Admin] Default filter title"
 msgid "New filter"
 msgstr "Nuovo filtro"
 
-#: includes/functions-yith-wcan.php:112
+#: includes/functions-yith-wcan.php:110
 msgctxt "For multicolor: I.E. white and red T-Shirt"
 msgid "Color 1"
 msgstr "Colore 1"
 
-#: includes/functions-yith-wcan.php:112
+#: includes/functions-yith-wcan.php:110
 msgctxt "For multicolor: I.E. white and red T-Shirt"
 msgid "Color 2"
 msgstr "Colore 2"
 
-#: includes/functions-yith-wcan.php:1057
+#: includes/functions-yith-wcan.php:1050
 msgctxt "[FRONTEND] Star rating template"
 msgid "star"
 msgid_plural "stars"
@@ -845,7 +876,7 @@ msgstr[0] "stella"
 msgstr[1] "stelle"
 
 #. translators: 1. Rating.
-#: includes/functions-yith-wcan.php:1081
+#: includes/functions-yith-wcan.php:1074
 msgctxt "[FRONTEND] Star rating label"
 msgid "Rated %s out of 5"
 msgstr "Valutato %s su 5"
@@ -855,7 +886,7 @@ msgctxt "[GUTENBERG]: block name"
 msgid "YITH AJAX Filters Preset"
 msgstr "YITH AJAX Filters Preset"
 
-#: includes/shortcodes/class-yith-wcan-shortcode-reset-button.php:49
+#: includes/shortcodes/class-yith-wcan-shortcode-reset-button.php:50
 msgctxt "[GUTENBERG]: block name"
 msgid "YITH Reset Filters Button"
 msgstr "YITH Reset Filters Button"
@@ -865,7 +896,7 @@ msgctxt "[GUTENBERG]: block description"
 msgid "Show filters from a preset"
 msgstr "Mostra filtri da un preset"
 
-#: includes/shortcodes/class-yith-wcan-shortcode-reset-button.php:50
+#: includes/shortcodes/class-yith-wcan-shortcode-reset-button.php:51
 msgctxt "[GUTENBERG]: block description"
 msgid ""
 "Show reset filters button, when a filter is applied and button is enabled in "
@@ -911,10 +942,10 @@ msgstr "Clona questo preset"
 
 #: includes/tables/class-yith-wcan-filter-presets-table.php:205
 msgctxt "[Admin] Preset delete action label"
-msgid "Delete this preset"
-msgstr "Elimina questo preset"
+msgid "Confirm delete"
+msgstr ""
 
-#: includes/tables/class-yith-wcan-filter-presets-table.php:263
+#: includes/tables/class-yith-wcan-filter-presets-table.php:264
 msgctxt ""
 "[Admin] Name of the item missing, shown in preset-empty-content template"
 msgid "filter preset"
@@ -926,23 +957,23 @@ msgctxt ""
 msgid "filter"
 msgstr "filtro"
 
-#: includes/tables/class-yith-wcan-filter-presets-table.php:264
+#: includes/tables/class-yith-wcan-filter-presets-table.php:265
 msgctxt "[Admin] New preset button label"
 msgid "Create a new preset"
 msgstr "Crea nuovo preset"
 
-#: includes/widgets/class-yith-wcan-filters-widget.php:33
+#: includes/widgets/class-yith-wcan-filters-widget.php:34
 msgctxt "[ADMIN] Name of the preset widget"
 msgid "YITH AJAX Filters Preset"
 msgstr "YITH AJAX Filters Preset"
 
-#: includes/widgets/class-yith-wcan-filters-widget.php:50
+#: includes/widgets/class-yith-wcan-filters-widget.php:51
 msgctxt "[ADMIN] Preset widget options"
 msgid "Preset"
 msgstr "Preset"
 
 #. translators: 1. Url to Ajax Product filter admin panel.
-#: includes/widgets/class-yith-wcan-filters-widget.php:63
+#: includes/widgets/class-yith-wcan-filters-widget.php:64
 msgctxt "[ADMIN] Preset widget options"
 msgid ""
 "Please, go to <a href=\"%s\">WP Dashboard -> YITH -> Ajax Product Filter -> "
@@ -951,12 +982,12 @@ msgstr ""
 "Vai su <a href=\"%s\">Bacheca WP -> YITH -> Ajax Product Filter -> Preset</"
 "a> e crea il tuo primo preset"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:53
+#: includes/widgets/class-yith-wcan-navigation-widget.php:55
 msgctxt "[Plugin Name] Admin: Widget Title"
 msgid "YITH AJAX Product Filter"
 msgstr "YITH AJAX Product Filter"
 
-#: includes/widgets/class-yith-wcan-navigation-widget.php:493
+#: includes/widgets/class-yith-wcan-navigation-widget.php:479
 msgctxt ""
 "[ADMIN] Ajax Filter Widget; logical operator that affects query behaviour"
 msgid "AND"
@@ -968,7 +999,7 @@ msgid "Reset all filters set by YITH WooCommerce AJAX Product Filter"
 msgstr ""
 "Resetta tutti i filtri impostati da YITH WooCommerce AJAX Product Filter"
 
-#: plugin-options/filter-options.php:154
+#: plugin-options/filter-options.php:158
 msgctxt ""
 "[Admin] Filter edit form; logical operator that affects query behaviour"
 msgid "AND - Results need to match all selected terms at the same time"
@@ -976,7 +1007,7 @@ msgstr ""
 "AND - I risultati devono combaciare contemporaneamente con tutti i termini "
 "selezionati "
 
-#: plugin-options/filter-options.php:155
+#: plugin-options/filter-options.php:159
 msgctxt ""
 "[Admin] Filter edit form; logical operator that affects query behaviour"
 msgid "OR - Results need to match at least one of the selected terms"
@@ -998,17 +1029,17 @@ msgctxt "[Admin] Add Preset button"
 msgid "Add preset"
 msgstr "Aggiungi preset"
 
-#: plugin-options/general-options.php:24
+#: plugin-options/general-options.php:28
 msgctxt "[ADMIN] General settings page"
 msgid "General options"
 msgstr "Opzioni generali"
 
-#: plugin-options/general-options.php:30
+#: plugin-options/general-options.php:34
 msgctxt "[ADMIN] General settings page"
 msgid "Lazy filters loading"
 msgstr "Lazy loading dei filtri"
 
-#: plugin-options/general-options.php:31
+#: plugin-options/general-options.php:35
 msgctxt "[ADMIN] General settings page"
 msgid ""
 "Choose whether to use lazy loading for the filters in the preset to speed up "
@@ -1017,13 +1048,13 @@ msgstr ""
 "Scegli se caricare i filtri nel preset tramite lazy loading, per velocizzare "
 "i tempi iniziali di caricamento della pagina"
 
-#: plugin-options/general-options.php:38
+#: plugin-options/general-options.php:42
 msgctxt "[ADMIN] General settings page"
 msgid "Paginate terms"
 msgstr "Paginazione termini"
 
 #. translators: 1. Number of terms shown of first loading.
-#: plugin-options/general-options.php:41
+#: plugin-options/general-options.php:45
 msgctxt "[ADMIN] General settings page"
 msgid ""
 "When enabled, taxonomy filters won't show more than %d terms. If there are "
@@ -1034,17 +1065,17 @@ msgstr ""
 "sono presenti più termini, il sistema mostrerà un link “Carica altro” per "
 "mostrare i rimanenti."
 
-#: plugin-options/general-options.php:54
+#: plugin-options/general-options.php:58
 msgctxt "[ADMIN] General settings page"
 msgid "Reset button"
 msgstr "Pulsante reset"
 
-#: plugin-options/general-options.php:60
+#: plugin-options/general-options.php:64
 msgctxt "[ADMIN] General settings page"
 msgid "Show reset button"
 msgstr "Mostra pulsante reset"
 
-#: plugin-options/general-options.php:61
+#: plugin-options/general-options.php:65
 msgctxt "[ADMIN] General settings page"
 msgid ""
 "Enable to show the \"Reset filter\" button to allow the user to cancel the "
@@ -1053,27 +1084,27 @@ msgstr ""
 "Abilita per mostrare il pulsante di reset e permettere agli utenti di "
 "eliminare la selezione dei filtri con un solo clic"
 
-#: plugin-options/general-options.php:68
+#: plugin-options/general-options.php:72
 msgctxt "[ADMIN] General settings page"
 msgid "Reset button position"
 msgstr "Posizione pulsante reset"
 
-#: plugin-options/general-options.php:69
+#: plugin-options/general-options.php:73
 msgctxt "[ADMIN] General settings page"
 msgid "Choose the default position for reset button"
 msgstr "Scegli la posizione predefinita per il pulsante di reset"
 
-#: plugin-options/general-options.php:75
+#: plugin-options/general-options.php:79
 msgctxt "[ADMIN] General settings page"
 msgid "Before filters"
 msgstr "Prima dei filtri"
 
-#: plugin-options/general-options.php:76
+#: plugin-options/general-options.php:80
 msgctxt "[ADMIN] General settings page"
 msgid "After filters"
 msgstr "Dopo i filtri"
 
-#: plugin-options/general-options.php:77
+#: plugin-options/general-options.php:81
 msgctxt "[ADMIN] General settings page"
 msgid ""
 "Above products list<small>When using WooCommerce's Gutenberg product blocks, "
@@ -1087,91 +1118,91 @@ msgstr ""
 "<code>[yith_wcan_reset_button]</code> o il blocco <code>YITH Filters Reset "
 "Button</code></small>"
 
-#: plugin-options/legacy-options.php:15
+#: plugin-options/legacy-options.php:19
 msgctxt "[ADMIN] Legacy settings page"
 msgid "Frontend options"
 msgstr "Opzioni frontend"
 
-#: plugin-options/legacy-options.php:21
+#: plugin-options/legacy-options.php:25
 msgctxt "[ADMIN] Legacy settings page"
 msgid "Product container"
 msgstr "Contenitore prodotti"
 
-#: plugin-options/legacy-options.php:22
+#: plugin-options/legacy-options.php:26
 msgctxt "[ADMIN] Legacy settings page"
 msgid "Enter here the CSS selector (class or ID) of the product container"
 msgstr "Inserisci qui la classe CSS o l'ID del contenitore prodotto"
 
-#: plugin-options/legacy-options.php:29
+#: plugin-options/legacy-options.php:33
 msgctxt "[ADMIN] Legacy settings page"
 msgid "Shop pagination container"
 msgstr "Contenitore paginazione Shop"
 
-#: plugin-options/legacy-options.php:30
+#: plugin-options/legacy-options.php:34
 msgctxt "[ADMIN] Legacy settings page"
 msgid ""
 "Enter here the CSS selector (class or ID) of the shop pagination container"
 msgstr ""
 "Inserisci qui la classe CSS o l'ID del contenitore della paginazione shop"
 
-#: plugin-options/legacy-options.php:37
+#: plugin-options/legacy-options.php:41
 msgctxt "[ADMIN] Legacy settings page"
 msgid "Result count container"
 msgstr "Contenitore conteggio risultati"
 
-#: plugin-options/legacy-options.php:38
+#: plugin-options/legacy-options.php:42
 msgctxt "[ADMIN] Legacy settings page"
 msgid ""
 "Enter here the CSS selector (class or ID) of the results count container"
 msgstr "Inserisci qui la classe CSS o l'ID dei risultati del conteggio"
 
-#: plugin-options/legacy-options.php:45
+#: plugin-options/legacy-options.php:49
 msgctxt "[ADMIN] Legacy settings page"
 msgid "\"Scroll to top\" anchor selector"
 msgstr "Ancoraggio Torna su"
 
-#: plugin-options/legacy-options.php:46
+#: plugin-options/legacy-options.php:50
 msgctxt "[ADMIN] Legacy settings page"
 msgid ""
 "Enter here the CSS selector (class or ID) of the \"Scroll to to top\" anchor"
 msgstr "Inserisci qui la classe CSS o l'ID dell'ancora Torna su"
 
-#: plugin-options/legacy-options.php:53
+#: plugin-options/legacy-options.php:57
 msgctxt "[ADMIN] Legacy settings page"
 msgid "Terms sorting"
 msgstr "Ordinamento termini"
 
-#: plugin-options/legacy-options.php:54
+#: plugin-options/legacy-options.php:58
 msgctxt "[ADMIN] Legacy settings page"
 msgid "Choose how to sort terms inside filters"
 msgstr "Decidi come ordinare i termini all'interno dei filtri"
 
-#: plugin-options/legacy-options.php:60
+#: plugin-options/legacy-options.php:64
 msgctxt "[ADMIN] Legacy settings page"
 msgid "Product count"
 msgstr "Conteggio prodotti"
 
-#: plugin-options/legacy-options.php:61
+#: plugin-options/legacy-options.php:65
 msgctxt "[ADMIN] Legacy settings page"
 msgid "Alphabetical"
 msgstr "Ordine alfabetico"
 
-#: plugin-options/legacy-options.php:62
+#: plugin-options/legacy-options.php:66
 msgctxt "[ADMIN] Legacy settings page"
 msgid "Default"
 msgstr "Predefinito"
 
-#: plugin-options/seo-options.php:25
+#: plugin-options/seo-options.php:29
 msgctxt "[ADMIN] Seo settings page"
 msgid "SEO settings"
 msgstr "Impostazioni SEO"
 
-#: plugin-options/seo-options.php:31
+#: plugin-options/seo-options.php:35
 msgctxt "[ADMIN] Seo settings page"
 msgid "Enable SEO option"
 msgstr "Abilita opzione SEO"
 
-#: plugin-options/seo-options.php:32
+#: plugin-options/seo-options.php:36
 msgctxt "[ADMIN] Seo settings page"
 msgid ""
 "Add \"robots\" meta tag in head tag of HTML page if filters have been "
@@ -1180,27 +1211,27 @@ msgstr ""
 "Aggiungi il meta tag \"robot\" nel tag head della pagina HTML se sono stati "
 "attivati i filtri."
 
-#: plugin-options/seo-options.php:38
+#: plugin-options/seo-options.php:42
 msgctxt "[ADMIN] Seo settings page"
 msgid "Meta tag"
 msgstr "Meta tag"
 
-#: plugin-options/seo-options.php:39
+#: plugin-options/seo-options.php:43
 msgctxt "[ADMIN] Seo settings page"
 msgid "Select which tag to use on filtered pages"
 msgstr "Selezione il tag da usare sulle pagine filtrate"
 
-#: plugin-options/seo-options.php:45
+#: plugin-options/seo-options.php:49
 msgctxt "[ADMIN] Seo settings page"
 msgid "Disabled"
 msgstr "Disabilitato"
 
-#: plugin-options/seo-options.php:57
+#: plugin-options/seo-options.php:61
 msgctxt "[ADMIN] Seo settings page"
 msgid "Add \"nofollow\" to filter anchors"
 msgstr "Aggiungi \"nofollow\" alle ancore filtri"
 
-#: plugin-options/seo-options.php:58
+#: plugin-options/seo-options.php:62
 #, fuzzy
 msgctxt "[ADMIN] Seo settings page"
 msgid ""
@@ -1210,307 +1241,47 @@ msgstr ""
 "Se attivata, aggiunge l'attributo re=\"nofollow\" a tutte le ancore dei "
 "filtri del plugin "
 
-#: plugin-options/seo-options.php:70
+#: plugin-options/seo-options.php:74
 msgctxt "[ADMIN] Seo settings page"
 msgid "URL permalinks"
 msgstr "Permalink URL"
 
-#: plugin-options/seo-options.php:71
+#: plugin-options/seo-options.php:75
 msgctxt "[ADMIN] Seo settings page"
 msgid "Choose how to manage browser URL during filtering"
 msgstr "Scegli come gestire l'URL del browser quando si applicano i filtri"
 
-#: plugin-options/seo-options.php:77
+#: plugin-options/seo-options.php:81
 msgctxt "[ADMIN] Seo settings page"
 msgid "Add filters parameters to default URL"
 msgstr "Aggiungi parametri filtri all'URL di default"
 
-#: plugin-options/seo-options.php:78
+#: plugin-options/seo-options.php:82
 msgctxt "[ADMIN] Seo settings page"
 msgid "Don't change URL"
 msgstr "Non modificare l'URL"
 
-#. translators: HIGHLIGHT content should be placed between square brackets [].
-#: templates/admin/premium.php:221 templates/admin/premium.php:432
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"Upgrade to [premium version] of<br/>[YITH WooCommerce Ajax Product Filter] "
-"to benefit<br/>from all features!"
-msgstr ""
-"Aggiorna alla [versione premium] di<br/>[YITH WooCommerce Ajax Product "
-"Filter] per usufruire<br/>di tutte le funzionalità!"
-
-#: templates/admin/premium.php:225 templates/admin/premium.php:436
-msgctxt "[ADMIN] Premium tab"
-msgid "UPGRADE"
-msgstr "AGGIORNA"
-
-#: templates/admin/premium.php:232
-msgctxt "[ADMIN] Premium tab"
-msgid "Premium Features"
-msgstr "Caratteristiche premium"
-
-#: templates/admin/premium.php:239
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"Show filters in a modal view which is purposely designed for users visiting "
-"your site by smartphones or tablets"
-msgstr ""
-"Mostra i filtri in una modale appositamente progettata per gli utenti che "
-"visitano il tuo sito da smartphone o tablet"
-
-#: templates/admin/premium.php:242
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"An ever-increasing number of users that visit e-commerce sites and purchase "
-"products online will do so using mobile devices.<br>That's why we have "
-"carefully developed a filter modal view, specifically optimized for users "
-"visiting the shop using a smartphone or tablet. When filtering of your "
-"products is required, it will open in a modal view and the user will be able "
-"to select them as recommended by the main guidelines about usability and "
-"user experience."
-msgstr ""
-"Un numero sempre maggiore di utenti che visita un sito e-commerce e acquista "
-"prodotti online lo fa usando dispositivi mobili.<br>Per questo abbiamo "
-"progettato con cura una versione dei filtri ottimizzata per chi visiterà il "
-"tuo shop da smartphone o tablet. I filtri si apriranno in una modale e "
-"l’utente potrà selezionarli come consigliato dalle principali linee guida "
-"sull’usabilità e la user experience."
-
-#: templates/admin/premium.php:251
-msgctxt "[ADMIN] Premium tab"
-msgid "An astonishing filter library that you can activate"
-msgstr "Un’incredibile libreria di filtri che puoi attivare"
-
-#: templates/admin/premium.php:254
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"Based on the research made by the Baymard Institute, there are five "
-"essential filters for e-buyers: before buying they want to filter by price, "
-"brand, size, color, and rating. YITH WooCommerce Ajax Product Filter "
-"includes these and more filters to extensively meet your needs and your "
-"customers’ demands too"
-msgstr ""
-"Secondo le ricerche del Baymard Institute, i filtri indispensabili per gli "
-"utenti che comprano in un e-commerce sono cinque: gli utenti prima di "
-"acquistare un prodotto vogliono filtrare per prezzo, brand, taglia, colore e "
-"valutazione. YITH WooCommerce Ajax Product Filter include questi filtri e "
-"molti altri ancora per rispondere a 360 gradi alle tue esigenze e a quelle "
-"degli utenti che acquistano sul tuo shop"
-
-#: templates/admin/premium.php:266
-msgctxt "[ADMIN] Premium tab"
-msgid "The plugin includes:"
-msgstr "Il plugin include:"
-
-#: templates/admin/premium.php:271
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"<b>Filter by category</b>: to let users choose which product category to "
-"view<br/>\n"
-"<b>Filter by tag</b>: to let users filter products by tag<br/>\n"
-"<b>Filter by price</b>: to let users filter products by a specific price "
-"range (based on their budget availability)<br/>\n"
-"<b>Filter by color and size</b>: you can create filters for all the "
-"attributes available in your store, like color and size. For the color "
-"filter, you can either choose square or circular color swatches or use "
-"custom images to recall a specific pattern, shade or fabric texture<br/>\n"
-"<b>Filter by rating</b>: to let your users filter products based on other "
-"customers’ reviews (most e-buyers want to skip low-rated products and "
-"concentrate only on high-rated ones)<br/>\n"
-"<b>Filter by brand</b>: thanks to the integration with our YITH Brands Add-"
-"on plugin, you can also filter products by specific brands<br/>\n"
-"<b>Show only on-sale products</b>: thanks to this option, your users can "
-"filter products and view only those with a discount<br/>\n"
-"<b>Show only in-stock products</b>: thanks to this option, your users can "
-"filter products based on their needs and exclude out-of-stock products from "
-"the list"
-msgstr ""
-"<b>Filtra per categoria:</b>per consentire agli utenti di scegliere quale "
-"categoria di prodotto visualizzare<br/>\r\n"
-"<b>Filtra per tag:</b>per consentire agli utenti di filtrare i prodotti in "
-"base al tag<br/>\r\n"
-"<b>Filtra per prezzo:</b>per consentire agli utenti di filtrare i prodotti "
-"per una determinata fascia di prezzo (in base alla loro disponibilità di "
-"budget)<br/>\r\n"
-"<b>Filtra per colore e taglia:</b>puoi creare filtri per tutti gli attributi "
-"disponibili nel tuo negozio, come colore e taglia. Per il filtro colore, è "
-"possibile scegliere campioni di colore quadrati o circolari o utilizzare "
-"immagini personalizzate per richiamare un motivo, una tonalità o una trama "
-"di tessuto specifici<br/>\r\n"
-"<b>Filtra per valutazione:</b>per consentire ai tuoi utenti di filtrare i "
-"prodotti in base alle recensioni degli altri clienti (la maggior parte degli "
-"acquirenti online preferisce saltare i prodotti con valutazione bassa e "
-"concentrarsi solo su quelli di alto livello)<br/>\r\n"
-"<b>Filtra per brand:</b>grazie all'integrazione con il nostro plugin YITH "
-"Brands Add-on puoi anche filtrare i prodotti per brand specifici<br/>\r\n"
-"<b>Mostra solo prodotti in offerta:</b>grazie a questa opzione, i tuoi "
-"utenti possono filtrare i prodotti e visualizzare solo quelli con uno "
-"sconto<br/>\r\n"
-"<b>Mostra solo prodotti in stock:</b>grazie a questa opzione, i tuoi utenti "
-"possono filtrare i prodotti in base alle loro esigenze ed escludere "
-"dall'elenco i prodotti non disponibili"
-
-#: templates/admin/premium.php:294
-msgctxt "[ADMIN] Premium tab"
-msgid "Choose the style of your filters"
-msgstr "Scegli lo stile dei tuoi filtri"
-
-#: templates/admin/premium.php:297
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"Choose whether to show filters as checkboxes, radio buttons, select "
-"dropdowns, multi-select, labels or images. For example, for the color "
-"filter, you can use a text list, color swatches or upload custom images that "
-"better represent the product color shades or specific patterns. For product "
-"categories, you can also use textual labels or use custom icons to visually "
-"represent each of your categories"
-msgstr ""
-"Scegli se mostrare i filtri come checkbox, radio button, select, "
-"multiselect, etichette o immagini. Per esempio, per il filtro colore puoi "
-"utilizzare un elenco testuale, dei campioni colore o caricare immagini che "
-"possano rappresentare al meglio sfumature di colore o pattern particolari. "
-"Per le categorie prodotto puoi utilizzare label testuali o icone "
-"personalizzate che rappresentino ogni categoria"
-
-#: templates/admin/premium.php:313
-msgctxt "[ADMIN] Premium tab"
-msgid "Choose whether to show the filters in a toggle or not"
-msgstr "Decidi se mostrare o meno i filtri come toggle"
-
-#: templates/admin/premium.php:317
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"For every filter you can choose whether to show it in a toggle — open or "
-"collapsed to optimize the available space — or simply show all the options "
-"on the page"
-msgstr ""
-"Per ogni filtro puoi decidere se mostrarlo in toggle, aperto o chiuso per "
-"ottimizzare lo spazio, o se mostrare le opzioni semplicemente nella pagina"
-
-#: templates/admin/premium.php:328
-msgctxt "[ADMIN] Premium tab"
-msgid "Make filters work in AJAX"
-msgstr "Fai funzionare i filtri in AJAX"
-
-#: templates/admin/premium.php:331
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"Allow your users to view the results of the filters and to get feedback in "
-"real-time. Or, if you want to, disable the AJAX option and show a button "
-"“Apply filters” to show the filtered products"
-msgstr ""
-"Permetti ai tuoi utenti di visualizzare i risultati e ottenere un feedback "
-"in tempo reale. Oppure, se preferisci, puoi disabilitare l'opzione AJAX e "
-"mostrare il pulsante \"Applica filtri\" per mostrare i prodotti filtrati"
-
-#: templates/admin/premium.php:347
-msgctxt "[ADMIN] Premium tab"
-msgid "Choose where to show the filtered results"
-msgstr "Decidi dove mostrare i risultati dei filtri"
-
-#: templates/admin/premium.php:351
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"Choose whether to show the filter results on the same page or redirect the "
-"user to a new page"
-msgstr ""
-"Decidi se mostrare i risultati dei filtri sulla stessa pagina o se "
-"reindirizzare l'utente su una nuova pagina"
-
-#: templates/admin/premium.php:362
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"Choose if and where to show the “Reset Filters” button and the selected "
-"filters"
-msgstr ""
-"Decidi se e dove mostrare il pulsante \"Resetta filtri\" e i filtri "
-"selezionati"
-
-#: templates/admin/premium.php:365
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"To improve the user experience on your shop you can show the active filters "
-"(and choose whether they should appear in the filters panel on top, above "
-"the list of products) and a button that allows resetting all the filters in "
-"one click and to go back to the original product list"
-msgstr ""
-"Per migliorare la user experience sul tuo shop puoi mostrare i filtri attivi "
-"(e scegliere se mostrarli nel pannello dei filtri in alto, sopra la lista "
-"dei prodotti) e un pulsante che permetta con un solo clic di cancellare "
-"tutti i filtri e tornare alla lista dei prodotti nello stato originale"
-
-#: templates/admin/premium.php:381
-msgctxt "[ADMIN] Premium tab"
-msgid "Customize the colors of the filters area"
-msgstr "Personalizza i colori dell'area filtri"
-
-#: templates/admin/premium.php:385
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"If you choose the plugin style, you can further customize it and choose the "
-"background color of the filters area, the text colors and the accent color "
-"through which the active options are highlighted"
-msgstr ""
-"Se scegli di utilizzare lo stile del plugin, puoi personalizzarlo "
-"ulteriormente modificando il colore di sfondo dell’area filtri, i colori dei "
-"testi e il colore “in risalto” con cui vengono evidenziate le opzioni attive"
-
-#: templates/admin/premium.php:396
-msgctxt "[ADMIN] Premium tab"
-msgid "Customize the loader"
-msgstr "Personalizza il loader"
-
-#: templates/admin/premium.php:399
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"Use the default loader image or upload your own one, if you want to give it "
-"your personal touch"
-msgstr ""
-"Utilizza il loader predefinito del plugin o caricane uno personalizzato per "
-"dargli un tocco originale"
-
-#: templates/admin/premium.php:415
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"Choose how to configure the permalinks of the page with the filtered results"
-msgstr ""
-"Decidi come configurare i permalink della pagina con i risultati filtrati"
-
-#: templates/admin/premium.php:419
-msgctxt "[ADMIN] Premium tab"
-msgid ""
-"Configure the URL pattern of the pages with active filters: you can choose "
-"whether to keep the page URL unchanged, to add the selected filters, or to "
-"edit it from the plugin permalinks (this will make the URLs shorter and "
-"easier to share)"
-msgstr ""
-"Configura il pattern dell’URL delle pagine con i filtri attivi: puoi "
-"decidere di lasciare invariato l’URL della pagina, di modificarlo "
-"aggiungendo i filtri applicati o di modificarlo attraverso i permalink del "
-"plugin (in questo modo gli URL saranno più brevi e semplici da condividere)"
-
-#: templates/admin/preset-edit.php:31
+#: templates/admin/preset-edit.php:28
 msgctxt "[Admin] Back link in new preset page"
 msgid "< back to preset list"
 msgstr "< Torna all'elenco preset"
 
-#: templates/admin/preset-edit.php:38
+#: templates/admin/preset-edit.php:34
 msgctxt "[ADMIN] Title for new preset page"
 msgid "Edit filter preset"
 msgstr "Modifica preset filtri"
 
-#: templates/admin/preset-edit.php:40
+#: templates/admin/preset-edit.php:36
 msgctxt "[ADMIN] Title for new preset page"
 msgid "Add new filter preset"
 msgstr "Aggiungi nuovo preset filtri"
 
-#: templates/admin/preset-edit.php:47
+#: templates/admin/preset-edit.php:43
 msgctxt "[ADMIN] Preset save message"
 msgid "Preset saved correctly"
 msgstr "Preset salvato correttamente"
 
-#: templates/admin/preset-edit.php:123
+#: templates/admin/preset-edit.php:119
 msgctxt "[Admin] Preset save button, in new/edit preset page"
 msgid "Save preset"
 msgstr "Salva preset"
@@ -1556,7 +1327,7 @@ msgctxt "[Admin] New filter button label"
 msgid "Add a new filter"
 msgstr "Aggiungi nuovo filtro"
 
-#: templates/admin/preset-filters.php:61
+#: templates/admin/preset-filters.php:62
 msgctxt "[Admin] Add new filter in new preset page"
 msgid "+ Add filter"
 msgstr "+ Aggiungi filtro"
@@ -1648,6 +1419,256 @@ msgid "Reset filters"
 msgstr "Resetta filtri"
 
 #~ msgid ""
+#~ "This item will be removed from the list.\n"
+#~ "Do you wish to continue?"
+#~ msgstr ""
+#~ "Questo elemento sarà rimosso dalla lista.\n"
+#~ "Vuoi continuare?"
+
+#~ msgctxt "[Admin] Preset delete action label"
+#~ msgid "Delete this preset"
+#~ msgstr "Elimina questo preset"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "Upgrade to [premium version] of<br/>[YITH WooCommerce Ajax Product "
+#~ "Filter] to benefit<br/>from all features!"
+#~ msgstr ""
+#~ "Aggiorna alla [versione premium] di<br/>[YITH WooCommerce Ajax Product "
+#~ "Filter] per usufruire<br/>di tutte le funzionalità!"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid "UPGRADE"
+#~ msgstr "AGGIORNA"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid "Premium Features"
+#~ msgstr "Caratteristiche premium"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "Show filters in a modal view which is purposely designed for users "
+#~ "visiting your site by smartphones or tablets"
+#~ msgstr ""
+#~ "Mostra i filtri in una modale appositamente progettata per gli utenti che "
+#~ "visitano il tuo sito da smartphone o tablet"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "An ever-increasing number of users that visit e-commerce sites and "
+#~ "purchase products online will do so using mobile devices.<br>That's why "
+#~ "we have carefully developed a filter modal view, specifically optimized "
+#~ "for users visiting the shop using a smartphone or tablet. When filtering "
+#~ "of your products is required, it will open in a modal view and the user "
+#~ "will be able to select them as recommended by the main guidelines about "
+#~ "usability and user experience."
+#~ msgstr ""
+#~ "Un numero sempre maggiore di utenti che visita un sito e-commerce e "
+#~ "acquista prodotti online lo fa usando dispositivi mobili.<br>Per questo "
+#~ "abbiamo progettato con cura una versione dei filtri ottimizzata per chi "
+#~ "visiterà il tuo shop da smartphone o tablet. I filtri si apriranno in una "
+#~ "modale e l’utente potrà selezionarli come consigliato dalle principali "
+#~ "linee guida sull’usabilità e la user experience."
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid "An astonishing filter library that you can activate"
+#~ msgstr "Un’incredibile libreria di filtri che puoi attivare"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "Based on the research made by the Baymard Institute, there are five "
+#~ "essential filters for e-buyers: before buying they want to filter by "
+#~ "price, brand, size, color, and rating. YITH WooCommerce Ajax Product "
+#~ "Filter includes these and more filters to extensively meet your needs and "
+#~ "your customers’ demands too"
+#~ msgstr ""
+#~ "Secondo le ricerche del Baymard Institute, i filtri indispensabili per "
+#~ "gli utenti che comprano in un e-commerce sono cinque: gli utenti prima di "
+#~ "acquistare un prodotto vogliono filtrare per prezzo, brand, taglia, "
+#~ "colore e valutazione. YITH WooCommerce Ajax Product Filter include questi "
+#~ "filtri e molti altri ancora per rispondere a 360 gradi alle tue esigenze "
+#~ "e a quelle degli utenti che acquistano sul tuo shop"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid "The plugin includes:"
+#~ msgstr "Il plugin include:"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "<b>Filter by category</b>: to let users choose which product category to "
+#~ "view<br/>\n"
+#~ "<b>Filter by tag</b>: to let users filter products by tag<br/>\n"
+#~ "<b>Filter by price</b>: to let users filter products by a specific price "
+#~ "range (based on their budget availability)<br/>\n"
+#~ "<b>Filter by color and size</b>: you can create filters for all the "
+#~ "attributes available in your store, like color and size. For the color "
+#~ "filter, you can either choose square or circular color swatches or use "
+#~ "custom images to recall a specific pattern, shade or fabric texture<br/>\n"
+#~ "<b>Filter by rating</b>: to let your users filter products based on other "
+#~ "customers’ reviews (most e-buyers want to skip low-rated products and "
+#~ "concentrate only on high-rated ones)<br/>\n"
+#~ "<b>Filter by brand</b>: thanks to the integration with our YITH Brands "
+#~ "Add-on plugin, you can also filter products by specific brands<br/>\n"
+#~ "<b>Show only on-sale products</b>: thanks to this option, your users can "
+#~ "filter products and view only those with a discount<br/>\n"
+#~ "<b>Show only in-stock products</b>: thanks to this option, your users can "
+#~ "filter products based on their needs and exclude out-of-stock products "
+#~ "from the list"
+#~ msgstr ""
+#~ "<b>Filtra per categoria:</b>per consentire agli utenti di scegliere quale "
+#~ "categoria di prodotto visualizzare<br/>\r\n"
+#~ "<b>Filtra per tag:</b>per consentire agli utenti di filtrare i prodotti "
+#~ "in base al tag<br/>\r\n"
+#~ "<b>Filtra per prezzo:</b>per consentire agli utenti di filtrare i "
+#~ "prodotti per una determinata fascia di prezzo (in base alla loro "
+#~ "disponibilità di budget)<br/>\r\n"
+#~ "<b>Filtra per colore e taglia:</b>puoi creare filtri per tutti gli "
+#~ "attributi disponibili nel tuo negozio, come colore e taglia. Per il "
+#~ "filtro colore, è possibile scegliere campioni di colore quadrati o "
+#~ "circolari o utilizzare immagini personalizzate per richiamare un motivo, "
+#~ "una tonalità o una trama di tessuto specifici<br/>\r\n"
+#~ "<b>Filtra per valutazione:</b>per consentire ai tuoi utenti di filtrare i "
+#~ "prodotti in base alle recensioni degli altri clienti (la maggior parte "
+#~ "degli acquirenti online preferisce saltare i prodotti con valutazione "
+#~ "bassa e concentrarsi solo su quelli di alto livello)<br/>\r\n"
+#~ "<b>Filtra per brand:</b>grazie all'integrazione con il nostro plugin YITH "
+#~ "Brands Add-on puoi anche filtrare i prodotti per brand specifici<br/>\r\n"
+#~ "<b>Mostra solo prodotti in offerta:</b>grazie a questa opzione, i tuoi "
+#~ "utenti possono filtrare i prodotti e visualizzare solo quelli con uno "
+#~ "sconto<br/>\r\n"
+#~ "<b>Mostra solo prodotti in stock:</b>grazie a questa opzione, i tuoi "
+#~ "utenti possono filtrare i prodotti in base alle loro esigenze ed "
+#~ "escludere dall'elenco i prodotti non disponibili"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid "Choose the style of your filters"
+#~ msgstr "Scegli lo stile dei tuoi filtri"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "Choose whether to show filters as checkboxes, radio buttons, select "
+#~ "dropdowns, multi-select, labels or images. For example, for the color "
+#~ "filter, you can use a text list, color swatches or upload custom images "
+#~ "that better represent the product color shades or specific patterns. For "
+#~ "product categories, you can also use textual labels or use custom icons "
+#~ "to visually represent each of your categories"
+#~ msgstr ""
+#~ "Scegli se mostrare i filtri come checkbox, radio button, select, "
+#~ "multiselect, etichette o immagini. Per esempio, per il filtro colore puoi "
+#~ "utilizzare un elenco testuale, dei campioni colore o caricare immagini "
+#~ "che possano rappresentare al meglio sfumature di colore o pattern "
+#~ "particolari. Per le categorie prodotto puoi utilizzare label testuali o "
+#~ "icone personalizzate che rappresentino ogni categoria"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid "Choose whether to show the filters in a toggle or not"
+#~ msgstr "Decidi se mostrare o meno i filtri come toggle"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "For every filter you can choose whether to show it in a toggle — open or "
+#~ "collapsed to optimize the available space — or simply show all the "
+#~ "options on the page"
+#~ msgstr ""
+#~ "Per ogni filtro puoi decidere se mostrarlo in toggle, aperto o chiuso per "
+#~ "ottimizzare lo spazio, o se mostrare le opzioni semplicemente nella pagina"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid "Make filters work in AJAX"
+#~ msgstr "Fai funzionare i filtri in AJAX"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "Allow your users to view the results of the filters and to get feedback "
+#~ "in real-time. Or, if you want to, disable the AJAX option and show a "
+#~ "button “Apply filters” to show the filtered products"
+#~ msgstr ""
+#~ "Permetti ai tuoi utenti di visualizzare i risultati e ottenere un "
+#~ "feedback in tempo reale. Oppure, se preferisci, puoi disabilitare "
+#~ "l'opzione AJAX e mostrare il pulsante \"Applica filtri\" per mostrare i "
+#~ "prodotti filtrati"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid "Choose where to show the filtered results"
+#~ msgstr "Decidi dove mostrare i risultati dei filtri"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "Choose whether to show the filter results on the same page or redirect "
+#~ "the user to a new page"
+#~ msgstr ""
+#~ "Decidi se mostrare i risultati dei filtri sulla stessa pagina o se "
+#~ "reindirizzare l'utente su una nuova pagina"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "Choose if and where to show the “Reset Filters” button and the selected "
+#~ "filters"
+#~ msgstr ""
+#~ "Decidi se e dove mostrare il pulsante \"Resetta filtri\" e i filtri "
+#~ "selezionati"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "To improve the user experience on your shop you can show the active "
+#~ "filters (and choose whether they should appear in the filters panel on "
+#~ "top, above the list of products) and a button that allows resetting all "
+#~ "the filters in one click and to go back to the original product list"
+#~ msgstr ""
+#~ "Per migliorare la user experience sul tuo shop puoi mostrare i filtri "
+#~ "attivi (e scegliere se mostrarli nel pannello dei filtri in alto, sopra "
+#~ "la lista dei prodotti) e un pulsante che permetta con un solo clic di "
+#~ "cancellare tutti i filtri e tornare alla lista dei prodotti nello stato "
+#~ "originale"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid "Customize the colors of the filters area"
+#~ msgstr "Personalizza i colori dell'area filtri"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "If you choose the plugin style, you can further customize it and choose "
+#~ "the background color of the filters area, the text colors and the accent "
+#~ "color through which the active options are highlighted"
+#~ msgstr ""
+#~ "Se scegli di utilizzare lo stile del plugin, puoi personalizzarlo "
+#~ "ulteriormente modificando il colore di sfondo dell’area filtri, i colori "
+#~ "dei testi e il colore “in risalto” con cui vengono evidenziate le opzioni "
+#~ "attive"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid "Customize the loader"
+#~ msgstr "Personalizza il loader"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "Use the default loader image or upload your own one, if you want to give "
+#~ "it your personal touch"
+#~ msgstr ""
+#~ "Utilizza il loader predefinito del plugin o caricane uno personalizzato "
+#~ "per dargli un tocco originale"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "Choose how to configure the permalinks of the page with the filtered "
+#~ "results"
+#~ msgstr ""
+#~ "Decidi come configurare i permalink della pagina con i risultati filtrati"
+
+#~ msgctxt "[ADMIN] Premium tab"
+#~ msgid ""
+#~ "Configure the URL pattern of the pages with active filters: you can "
+#~ "choose whether to keep the page URL unchanged, to add the selected "
+#~ "filters, or to edit it from the plugin permalinks (this will make the "
+#~ "URLs shorter and easier to share)"
+#~ msgstr ""
+#~ "Configura il pattern dell’URL delle pagine con i filtri attivi: puoi "
+#~ "decidere di lasciare invariato l’URL della pagina, di modificarlo "
+#~ "aggiungendo i filtri applicati o di modificarlo attraverso i permalink "
+#~ "del plugin (in questo modo gli URL saranno più brevi e semplici da "
+#~ "condividere)"
+
+#~ msgid ""
 #~ "Enable a powerful filter tool in your shop and help your customers find "
 #~ "the products they need"
 #~ msgstr ""
@@ -1675,10 +1696,6 @@ msgstr "Resetta filtri"
 #~ msgstr ""
 #~ "così che i tuoi clienti possano trovare i prodotti più adatti alle loro "
 #~ "esigenze"
-
-#~ msgctxt "[Admin] Preset delete confirm label"
-#~ msgid "Are you sure you want to delete this preset?"
-#~ msgstr "Sei sicuro di voler eliminare questo preset?"
 
 #~ msgctxt "[ADMIN] General settings page"
 #~ msgid "General settings"
@@ -2051,10 +2068,6 @@ msgstr "Resetta filtri"
 #~ msgctxt "[FRONTEND] Default modal title - mobile only"
 #~ msgid "Filter products"
 #~ msgstr "Filtra prodotti"
-
-#~ msgctxt "[FRONTEND] Active filters title"
-#~ msgid "Active filters"
-#~ msgstr "Filtri attivi"
 
 #~ msgctxt "[FRONTEND] Label for the Filters button on mobile"
 #~ msgid "Filters"

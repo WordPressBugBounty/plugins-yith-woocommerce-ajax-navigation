@@ -25,14 +25,14 @@
 if ( ! defined( 'YITH_WCAN' ) ) {
 	exit;
 } // Exit if accessed directly
-?>
 
-<option class="filter-item select <?php echo $filter->is_term_active( $term ) ? 'active' : ''; ?> <?php echo esc_attr( $additional_classes ); ?>" value="<?php echo esc_attr( yith_wcan_esc_term_slug( $term->slug ) ); ?>" <?php echo selected( $filter->is_term_active( $term ) ); ?> <?php echo ! empty( $tooltip ) ? 'data-title="' . esc_attr( $tooltip ) . '"' : ''; ?> data-filter_url="<?php echo esc_url( $filter->get_term_url( $term ) ); ?>" data-count="<?php echo esc_attr( $filter->render_term_count( $term, $count ) ); ?>" >
+?>
+<option class="filter-item select <?php echo $filter->is_term_active( $term ) ? 'active' : ''; ?> <?php echo esc_attr( $additional_classes ); ?>" value="<?php echo esc_attr( yith_wcan_esc_term_slug( $term->slug ) ); ?>" <?php echo selected( $filter->is_term_active( $term ) ); ?> <?php echo ! empty( $tooltip ) ? 'data-title="' . esc_attr( $tooltip ) . '"' : ''; ?> data-filter_url="<?php echo esc_url( $filter->get_term_url( $term ) ); ?>" data-count="<?php echo esc_attr( $filter->render_term_count( $term, $count ) ); ?>">
 	<?php echo esc_html( ! empty( $label ) ? $label : $term->name ); ?>
 </option>
 
 <?php
 if ( isset( $children ) ) {
-	echo $filter->render_hierarchy( $children ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo wp_kses_post( $filter->render_hierarchy( $children ) );
 }
 ?>

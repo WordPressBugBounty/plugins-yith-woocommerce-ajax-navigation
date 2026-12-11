@@ -18,6 +18,7 @@ if ( ! class_exists( 'YITH_WCAN_Preset_Data_Store' ) ) {
 	 * @since 4.0.0
 	 */
 	class YITH_WCAN_Preset_Data_Store extends WC_Data_Store_WP implements WC_Object_Data_Store_Interface {
+
 		/**
 		 * Map that relates meta keys to properties for YITH_WCAN_Preset object
 		 *
@@ -43,19 +44,18 @@ if ( ! class_exists( 'YITH_WCAN_Preset_Data_Store' ) ) {
 		 * Method to create a new preset in the database.
 		 *
 		 * @param YITH_WCAN_Preset $data Filter preset object.
-		 *
 		 */
 		public function create( &$data ) {
 			$id = wp_insert_post(
-			/**
-			 * APPLY_FILTERS: yith_wcan_new_filter_preset_data
-			 *
-			 * Filters list of default post parameters used when crating a new preset post.
-			 *
-			 * @param array $params Post parameters.
-			 *
-			 * @return array
-			 */
+				/**
+				 * APPLY_FILTERS: yith_wcan_new_filter_preset_data
+				 *
+				 * Filters list of default post parameters used when crating a new preset post.
+				 *
+				 * @param array $params Post parameters.
+				 *
+				 * @return array
+				 */
 				apply_filters(
 					'yith_wcan_new_filter_preset_data',
 					array(
@@ -99,10 +99,8 @@ if ( ! class_exists( 'YITH_WCAN_Preset_Data_Store' ) ) {
 		 * @param YITH_WCAN_Preset $data Filter preset object.
 		 *
 		 * @throws Exception If invalid product.
-		 *
 		 */
 		public function read( &$data ) {
-
 			$data->set_defaults();
 			$post_object = $data->get_id() ? wp_cache_get( 'filter-preset-id-' . $data->get_id(), 'filter-presets' ) : wp_cache_get( 'filter-preset-slug-' . $data->get_slug(), 'filter-presets' );
 
@@ -120,7 +118,7 @@ if ( ! class_exists( 'YITH_WCAN_Preset_Data_Store' ) ) {
 				$post_object  = array_shift( $posts_object );
 
 				if ( ! $post_object || YITH_WCAN_Presets()->get_post_type() !== $post_object->post_type ) {
-					throw new Exception( _x( 'Invalid preset.', '[Generic] Error that happens when trying to read a filter preset that does not exist', 'yith-woocommerce-ajax-navigation' ) );
+					throw new Exception( esc_html_x( 'Invalid preset.', '[Generic] Error that happens when trying to read a filter preset that does not exist', 'yith-woocommerce-ajax-navigation' ) );
 				}
 
 				wp_cache_set( 'filter-preset-id-' . $data->get_id(), $post_object, 'filter-presets' );
@@ -179,8 +177,8 @@ if ( ! class_exists( 'YITH_WCAN_Preset_Data_Store' ) ) {
 				} else {
 					wp_update_post( array_merge( array( 'ID' => $data->get_id() ), $post_data ) );
 				}
-				$data->read_meta_data( true ); // Refresh internal meta data, in case things were hooked into `save_post` or another WP hook.
 
+				$data->read_meta_data( true ); // Refresh internal meta data, in case things were hooked into `save_post` or another WP hook.
 			} else { // Only update post modified time to record this save event.
 				$GLOBALS['wpdb']->update(
 					$GLOBALS['wpdb']->posts,
@@ -192,6 +190,7 @@ if ( ! class_exists( 'YITH_WCAN_Preset_Data_Store' ) ) {
 						'ID' => $data->get_id(),
 					)
 				);
+
 				clean_post_cache( $data->get_id() );
 			}
 
@@ -216,7 +215,6 @@ if ( ! class_exists( 'YITH_WCAN_Preset_Data_Store' ) ) {
 		 *
 		 * @param YITH_WCAN_Preset $data Filter preset object.
 		 * @param array            $args Array of args to pass to the delete method.
-		 *
 		 */
 		public function delete( &$data, $args = array() ) {
 			$id = $data->get_id();
@@ -328,15 +326,21 @@ if ( ! class_exists( 'YITH_WCAN_Preset_Data_Store' ) ) {
 				switch ( $prop ) {
 					case 'enabled':
 						$value = $preset->is_enabled() ? 'yes' : 'no';
+
 						break;
+
 					case 'filters':
 						$value = $preset->get_raw_filters();
+
 						break;
+
 					default:
 						$value = $preset->{"get_$prop"}( 'edit' );
 						$value = is_string( $value ) ? wp_slash( $value ) : $value;
+
 						break;
 				}
+
 				$updated = $this->update_or_delete_post_meta( $preset, $meta_key, $value );
 
 				if ( $updated ) {
@@ -433,7 +437,7 @@ if ( ! class_exists( 'YITH_WCAN_Preset_Data_Store' ) ) {
 		public function items() {
 			global $wpdb;
 
-			$results = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$results = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 				$wpdb->prepare(
 					"SELECT post_name, post_title FROM {$wpdb->posts} WHERE post_type = %s AND post_status = %s",
 					YITH_WCAN_Presets()->get_post_type(),

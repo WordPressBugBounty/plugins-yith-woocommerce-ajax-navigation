@@ -2,9 +2,9 @@
 
 Contributors: yithemes
 Tags: shop filter, Ajax product filter, product filter, woocommerce product filter, woocommerce filter
-Requires at least: 6.9
-Tested up to: 7.1
-Stable tag: 5.25.1
+Requires at least: 7.0
+Tested up to: 7.2
+Stable tag: 5.26.0
 Requires PHP: 8.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -157,6 +157,13 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 14. Gutenberg block
 
 == Changelog ==
+
+= 5.26.0 - Released on 10 December 2026 =
+
+* New: support for WordPress 7.2
+* New: support for WooCommerce 11.4
+* Update: YITH plugin framework
+* Fix: preserve filter order when saving presets
 
 = 5.25.1 - Released on 16 November 2026 =
 

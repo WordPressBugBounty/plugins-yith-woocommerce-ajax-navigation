@@ -39,6 +39,7 @@ if ( ! function_exists( 'yith_wcan_porto_lazy_load_support' ) ) {
 		$js = 'jQuery( function($){
 		   $(document).on("skeleton-loaded", function(){$(document).trigger("yith_wcan_init_shortcodes")});
 		} );';
+
 		wp_add_inline_script( 'yith-wcan-shortcodes', $js );
 	}
 

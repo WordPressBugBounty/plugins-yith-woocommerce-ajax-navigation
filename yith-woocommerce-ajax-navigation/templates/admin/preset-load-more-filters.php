@@ -10,8 +10,8 @@
 if ( ! defined( 'YITH_WCAN' ) ) {
 	exit;
 } // Exit if accessed directly
-?>
 
+?>
 <a href="#" id="load_more_filters" class="load-more-filters">
 	<?php
 	// translators: 1. number of items to show.

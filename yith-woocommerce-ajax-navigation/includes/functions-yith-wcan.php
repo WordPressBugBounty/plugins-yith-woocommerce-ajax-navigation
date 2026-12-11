@@ -20,13 +20,12 @@ if ( ! function_exists( 'yith_wcan_dropdown_attributes' ) ) {
 	 *
 	 * @return void|string Html template of the dropdown, when $echo is false
 	 */
-	function yith_wcan_dropdown_attributes( $selected, $echo = true ) {
+	function yith_wcan_dropdown_attributes( $selected, $echo = true ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.echoFound
 		$_woocommerce = function_exists( 'wc' ) ? wc() : null;
 		$options      = '';
 		$attributes   = array();
 
 		if ( ! empty( $_woocommerce ) ) {
-
 			if ( function_exists( 'wc_get_attribute_taxonomies' ) ) {
 				$attribute_taxonomies = wc_get_attribute_taxonomies();
 			} else {
@@ -38,7 +37,6 @@ if ( ! function_exists( 'yith_wcan_dropdown_attributes' ) ) {
 			}
 
 			foreach ( $attribute_taxonomies as $attribute ) {
-
 				/* FIX TO WOOCOMMERCE 2.1 */
 				if ( function_exists( 'wc_attribute_taxonomy_name' ) ) {
 					$taxonomy = wc_attribute_taxonomy_name( $attribute->attribute_name );
@@ -57,7 +55,7 @@ if ( ! function_exists( 'yith_wcan_dropdown_attributes' ) ) {
 		}
 
 		if ( $echo ) {
-			echo $options; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo $options; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		} else {
 			return $options;
 		}
@@ -77,7 +75,7 @@ if ( ! function_exists( 'yith_wcan_attributes_table' ) ) {
 	 *
 	 * @return void|string Html template of the dropdown, when $echo is false
 	 */
-	function yith_wcan_attributes_table( $type, $attribute, $id, $name, $values = array(), $echo = true ) {
+	function yith_wcan_attributes_table( $type, $attribute, $id, $name, $values = array(), $echo = true ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.echoFound
 		$return = '';
 
 		if ( empty( $attribute ) ) {
@@ -112,14 +110,10 @@ if ( ! function_exists( 'yith_wcan_attributes_table' ) ) {
 				$return = sprintf( '<table class="yith-wcan-multicolor"><tr><th>%s</th><th>%s</th><th>%s</th></tr>', __( 'Term', 'yith-woocommerce-ajax-navigation' ), _x( 'Color 1', 'For multicolor: I.E. white and red T-Shirt', 'yith-woocommerce-ajax-navigation' ), _x( 'Color 2', 'For multicolor: I.E. white and red T-Shirt', 'yith-woocommerce-ajax-navigation' ) );
 
 				foreach ( $terms as $term ) {
-
 					$return .= '<tr>';
-
 					$return .= "<td><label for='{$id}{$term->term_id}'>{$term->name}</label></td>";
-
 					$return .= "<td><input type='text' id='{$id}{$term->term_id}_1' name='{$name}[multicolor][{$term->term_id}][]' value='" . ( isset( $values[ $term->term_id ][0] ) ? $values[ $term->term_id ][0] : '' ) . "' size='3' class='yith-colorpicker multicolor' /></td>";
 					$return .= "<td><input type='text' id='{$id}{$term->term_id}_2' name='{$name}[multicolor][{$term->term_id}][]' value='" . ( isset( $values[ $term->term_id ][1] ) ? $values[ $term->term_id ][1] : '' ) . "' size='3' class='yith-colorpicker multicolor' /></td>";
-
 					$return .= '</tr>';
 				}
 
@@ -144,7 +138,7 @@ if ( ! function_exists( 'yith_wcan_attributes_table' ) ) {
 		}
 
 		if ( $echo ) {
-			echo $return; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo $return; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 
 		return $return;
@@ -186,19 +180,18 @@ if ( ! function_exists( 'yit_reorder_terms_by_parent' ) ) {
 	 * @since 1.3.1
 	 */
 	function yit_reorder_terms_by_parent( $terms, $taxonomy ) {
-
 		/* Extract Child Terms */
 		$child_terms  = array();
 		$terms_count  = 0;
 		$parent_terms = array();
 
 		foreach ( $terms as $array_key => $term ) {
-
 			if ( $term->parent ) {
-
 				$term_parent = $term->parent;
+
 				while ( true ) {
 					$temp_parent_term = get_term_by( 'id', $term_parent, $taxonomy );
+
 					if ( $temp_parent_term && $temp_parent_term->parent ) {
 						$term_parent = $temp_parent_term->parent;
 					} else {
@@ -214,7 +207,8 @@ if ( ! function_exists( 'yit_reorder_terms_by_parent' ) ) {
 			} else {
 				$parent_terms[ $terms_count ] = $term;
 			}
-			$terms_count ++;
+
+			++$terms_count;
 		}
 
 		/* Reorder Terms */
@@ -222,12 +216,10 @@ if ( ! function_exists( 'yit_reorder_terms_by_parent' ) ) {
 		$terms       = array();
 
 		foreach ( $parent_terms as $term ) {
-
 			$terms[ $terms_count ] = $term;
 
 			/* The term as child */
 			if ( array_key_exists( $term->term_id, $child_terms ) ) {
-
 				if ( 'product' === yith_wcan_get_option( 'yith_wcan_ajax_shop_terms_order', 'alphabetical' ) && ! is_wp_error( $child_terms[ $term->term_id ] ) ) {
 					usort( $child_terms[ $term->term_id ], 'yit_terms_sort' );
 				} elseif ( 'alphabetical' === yith_wcan_get_option( 'yith_wcan_ajax_shop_terms_order', 'alphabetical' ) ) {
@@ -235,11 +227,12 @@ if ( ! function_exists( 'yit_reorder_terms_by_parent' ) ) {
 				}
 
 				foreach ( $child_terms[ $term->term_id ] as $child_term ) {
-					$terms_count ++;
+					++$terms_count;
 					$terms[ $terms_count ] = $child_term;
 				}
 			}
-			$terms_count ++;
+
+			++$terms_count;
 		}
 
 		if ( 'product' === yith_wcan_get_option( 'yith_wcan_ajax_shop_terms_order', 'alphabetical' ) && ! is_wp_error( $parent_terms ) ) {
@@ -264,8 +257,7 @@ if ( ! function_exists( 'yit_get_terms' ) ) {
 	 *
 	 * @since  1.3.1
 	 */
-	function yit_get_terms( $case, $taxonomy, $instance = false ) {
-
+	function yit_get_terms( $case, $taxonomy, $instance = false ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.caseFound
 		$exclude   = apply_filters( 'yith_wcan_exclude_terms', array(), $instance );
 		$include   = apply_filters( 'yith_wcan_include_terms', array(), $instance );
 		$reordered = false;
@@ -279,22 +271,25 @@ if ( ! function_exists( 'yit_get_terms' ) ) {
 		$args = apply_filters( 'yit_get_terms_args', $args, $instance );
 
 		switch ( $case ) {
-
 			case 'all':
 				$terms = yith_wcan_wp_get_terms( $args );
+
 				break;
 
 			case 'hierarchical':
 				$terms = yith_wcan_wp_get_terms( $args );
+
 				if ( ! in_array( $instance['type'], apply_filters( 'yith_wcan_display_type_list', array( 'list' ) ), true ) ) {
 					$terms     = yit_reorder_terms_by_parent( $terms, $taxonomy );
 					$reordered = true;
 				}
+
 				break;
 
 			case 'parent':
 				$args['parent'] = false;
 				$terms          = yith_wcan_wp_get_terms( $args );
+
 				break;
 
 			default:
@@ -312,6 +307,7 @@ if ( ! function_exists( 'yit_get_terms' ) ) {
 						$reordered = true;
 					}
 				}
+
 				break;
 		}
 
@@ -379,7 +375,6 @@ if ( ! function_exists( 'yit_term_has_child' ) ) {
 		);
 
 		if ( ! is_wp_error( $child_terms ) ) {
-
 			if ( apply_filters( 'yith_wcan_skip_check_on_product_in_term', false, $child_terms ) ) {
 				return true;
 			}
@@ -405,7 +400,7 @@ if ( ! function_exists( 'yith_wcan_get_option' ) ) {
 	 *
 	 * @since    1.3.1
 	 */
-	function yith_wcan_get_option( $option_name = false, $default = false ) {
+	function yith_wcan_get_option( $option_name = false, $default = false ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.defaultFound
 		// new option style.
 		$option = get_option( $option_name );
 
@@ -447,7 +442,7 @@ if ( ! function_exists( 'yit_get_filter_args' ) ) {
 		 */
 		$args = wp_parse_args( $args, $default_args );
 
-		extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
+		extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract
 
 		$filter_value = array();
 		$regexs       = array(
@@ -503,13 +498,13 @@ if ( ! function_exists( 'yit_get_filter_args' ) ) {
 		}
 
 		if ( isset( $query_vars['product_tag'] ) ) {
-			$filter_value['product_tag'] = urlencode( sanitize_text_field( wp_unslash( $query_vars['product_tag'] ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.urlencode_urlencode
+			$filter_value['product_tag'] = rawurlencode( sanitize_text_field( wp_unslash( $query_vars['product_tag'] ) ) );
 		} elseif ( is_product_tag() && ! empty( $queried_object ) ) {
 			$filter_value['product_tag'] = $queried_object->slug;
 		}
 
 		if ( isset( $query_vars['product_cat'] ) ) {
-			$filter_value['product_cat'] = urlencode( sanitize_text_field( wp_unslash( $query_vars['product_cat'] ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.urlencode_urlencode
+			$filter_value['product_cat'] = rawurlencode( sanitize_text_field( wp_unslash( $query_vars['product_cat'] ) ) );
 		} elseif ( is_product_category() && ! empty( $queried_object ) ) {
 			$filter_value['product_cat'] = $queried_object->slug;
 		}
@@ -538,10 +533,8 @@ if ( ! function_exists( 'yit_check_active_price_filter' ) ) {
 	 * @since    1.4
 	 */
 	function yit_check_active_price_filter( $min_price, $max_price ) {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended
-		$query_min_price = isset( $_GET['min_price'] ) ? (float) $_GET['min_price'] : false;
-		$query_max_price = isset( $_GET['max_price'] ) ? (float) $_GET['max_price'] : false;
-		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		$query_min_price = isset( $_GET['min_price'] ) ? (float) $_GET['min_price'] : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$query_max_price = isset( $_GET['max_price'] ) ? (float) $_GET['max_price'] : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		return $query_min_price === (float) $min_price && $query_max_price === (float) $max_price;
 	}
@@ -596,6 +589,7 @@ if ( ! function_exists( 'yit_wcan_localize_terms' ) ) {
 	function yit_wcan_localize_terms( $term_id, $taxonomy ) {
 		/* === WPML Support === */
 		global $sitepress;
+
 		if ( ! empty( $sitepress ) && function_exists( 'wpml_object_id_filter' ) ) {
 			$term_id = wpml_object_id_filter( $term_id, $taxonomy, true, $sitepress->get_default_language() );
 		}
@@ -614,6 +608,7 @@ if ( ! function_exists( 'yit_wcan_get_product_taxonomy' ) ) {
 	 */
 	function yit_wcan_get_product_taxonomy() {
 		global $_attributes_array;
+
 		$product_taxonomies = ! empty( $_attributes_array ) ? $_attributes_array : get_object_taxonomies( 'product' );
 
 		return array_merge( $product_taxonomies, apply_filters( 'yith_wcan_product_taxonomy_type', array() ) );
@@ -631,6 +626,7 @@ if ( ! function_exists( 'yit_terms_sort' ) ) {
 	 */
 	function yit_terms_sort( $a, $b ) {
 		$result = 0;
+
 		if ( $a->count < $b->count ) {
 			$result = 1;
 		} elseif ( $a->count > $b->count ) {
@@ -706,6 +702,7 @@ if ( ! function_exists( 'yit_reorder_hierachical_categories' ) ) {
 
 		if ( ! empty( $childs ) ) {
 			$temp = array();
+
 			foreach ( $childs as $child ) {
 				$temp[ $child->term_id ] = yit_reorder_hierachical_categories( $child->term_id, $taxonomy );
 			}
@@ -729,6 +726,7 @@ if ( ! function_exists( 'yith_remove_premium_query_arg' ) ) {
 	function yith_remove_premium_query_arg( $link ) {
 		$reset           = array( 'orderby', 'onsale_filter', 'instock_filter', 'product_tag', 'product_cat' );
 		$brands_taxonomy = yit_get_brands_taxonomy();
+
 		if ( ! empty( $brands_taxonomy ) ) {
 			$reset[] = $brands_taxonomy;
 		}
@@ -815,8 +813,6 @@ if ( ! function_exists( 'yith_wcan_wp_get_terms' ) ) {
 	 * @return bool
 	 */
 	function yith_wcan_wp_get_terms( $args ) {
-		global $wp_version;
-
 		/**
 		 * APPLY_FILTERS: pre_yith_wcan_wp_get_terms
 		 *
@@ -835,11 +831,7 @@ if ( ! function_exists( 'yith_wcan_wp_get_terms' ) ) {
 			return $pre_terms;
 		}
 
-		if ( version_compare( $wp_version, '4.6', '<' ) ) {
-			$terms = get_terms( $args['taxonomy'], $args );
-		} else {
-			$terms = get_terms( $args );
-		}
+		$terms = get_terms( $args );
 
 		if ( ! is_array( $terms ) ) {
 			$terms = array();
@@ -878,7 +870,7 @@ if ( ! function_exists( 'yith_wcan_add_rel_nofollow_to_url' ) ) {
 	 *
 	 * @return bool|string
 	 */
-	function yith_wcan_add_rel_nofollow_to_url( $get_html_rel_attribute = false, $echo = false ) {
+	function yith_wcan_add_rel_nofollow_to_url( $get_html_rel_attribute = false, $echo = false ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.echoFound
 		$enable_seo          = 'yes' === yith_wcan_get_option( 'yith_wcan_enable_seo' );
 		$enable_rel_nofollow = 'yes' === yith_wcan_get_option( 'yith_wcan_seo_rel_nofollow', 'no' );
 		$enabled             = $enable_seo && $enable_rel_nofollow;
@@ -907,7 +899,7 @@ if ( ! function_exists( 'yith_wcan_doing_filters' ) ) {
 			return false;
 		}
 
-		return ! ! sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_YITH_WCAN'] ) );
+		return (bool) sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_YITH_WCAN'] ) );
 	}
 }
 
@@ -951,7 +943,7 @@ if ( ! function_exists( 'yith_wcan_get_template' ) ) {
 	 *
 	 * @since 4.0.0
 	 */
-	function yith_wcan_get_template( $template, $atts = array(), $echo = true ) {
+	function yith_wcan_get_template( $template, $atts = array(), $echo = true ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.echoFound
 		$default_path = YITH_WCAN_DIR . 'templates/';
 
 		/**
@@ -973,7 +965,7 @@ if ( ! function_exists( 'yith_wcan_get_template' ) ) {
 		$template = ob_get_clean();
 
 		if ( $echo ) {
-			echo $template; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo $template; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 
 		return $template;
@@ -1025,13 +1017,14 @@ if ( ! function_exists( 'yith_wcan_hex2rgb' ) ) {
 
 		// otherwise try to convert hex.
 		$color = str_replace( '#', '', $hex );
+
 		if ( strlen( $color ) !== 6 ) {
 			return array( 0, 0, 0 );
 		}
 
 		$rgb = array();
 
-		for ( $x = 0; $x < 3; $x ++ ) {
+		for ( $x = 0; $x < 3; $x++ ) {
 			$rgb[ $x ] = hexdec( substr( $color, ( 2 * $x ), 2 ) );
 		}
 
@@ -1131,6 +1124,7 @@ if ( ! function_exists( 'yith_wcan_deprecated_filters' ) ) {
 			$new_filter = $options['use'];
 			$params     = $options['params'];
 			$since      = $options['since'];
+
 			add_filter(
 				$new_filter,
 				function () use ( $deprecated_filter, $since, $new_filter ) {
@@ -1138,7 +1132,7 @@ if ( ! function_exists( 'yith_wcan_deprecated_filters' ) ) {
 					$r    = $args[0];
 
 					if ( has_filter( $deprecated_filter ) ) {
-						error_log( sprintf( 'Deprecated filter: %s since %s. Use %s instead!', $deprecated_filter, $since, $new_filter ) ); //phpcs:ignore
+						error_log( sprintf( 'Deprecated filter: %s since %s. Use %s instead!', $deprecated_filter, $since, $new_filter ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 
 						$r = call_user_func_array( 'apply_filters', array_merge( array( $deprecated_filter ), $args ) );
 					}
@@ -1163,7 +1157,7 @@ if ( ! function_exists( 'yith_wcan_merge_in_array' ) ) {
 	 *
 	 * @return array Result of the merge
 	 */
-	function yith_wcan_merge_in_array( $array, $element, $pivot, $position = 'after' ) {
+	function yith_wcan_merge_in_array( $array, $element, $pivot, $position = 'after' ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.arrayFound
 		// search for the pivot inside array.
 		$pos = array_search( $pivot, array_keys( $array ), true );
 
@@ -1238,5 +1232,3 @@ if ( ! function_exists( 'yith_wcan_is_excluded' ) ) {
 		return $is_excluded;
 	}
 }
-
-

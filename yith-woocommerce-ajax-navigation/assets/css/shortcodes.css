@@ -6,6 +6,14 @@
 .yith-wcan-filters h3.mobile-only {
   display: none;
 }
+.yith-wcan-filters fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.yith-wcan-filters fieldset legend {
+  display: none;
+}
 .yith-wcan-filters .yith-wcan-filter {
   margin-bottom: 30px;
 }
@@ -15,6 +23,11 @@
 .yith-wcan-filters .yith-wcan-filter .filter-title.collapsable {
   cursor: pointer;
   position: relative;
+}
+@keyframes loading__animation {
+  to {
+    transform: translateX(100%);
+  }
 }
 .yith-wcan-filters .yith-wcan-filter .filter-title.collapsable:after {
   background-size: 100% auto;
@@ -37,6 +50,9 @@
 }
 .yith-wcan-filters .yith-wcan-filter .filter-title.collapsable.collapsable.closed + .filter-content {
   display: none;
+}
+.yith-wcan-filters .yith-wcan-filter .filter-content .show-more {
+  cursor: pointer;
 }
 .yith-wcan-filters .yith-wcan-filter .filter-items {
   float: none;
@@ -158,7 +174,7 @@
 }
 .yith-wcan-filters .yith-wcan-filter .filter-items .filter-item.color .term-label {
   display: block;
-  font-size: 0.6em;
+  font-size: 0.9em;
   line-height: 1.4;
   text-align: center;
 }
@@ -538,6 +554,11 @@
   cursor: pointer;
   position: relative;
 }
+@keyframes loading__animation {
+  to {
+    transform: translateX(100%);
+  }
+}
 .yith-wcan-filters .yith-wcan-filter .yith-wcan-dropdown:after {
   background-size: 100% auto;
   content: "";
@@ -730,11 +751,6 @@
   top: 0;
   transform: translateX(-100%);
 }
-@keyframes loading__animation {
-  to {
-    transform: translateX(100%);
-  }
-}
 .yith-wcan-filters .yith-wcan-filter.filter-placeholder .slider-placeholder .irs-handle {
   border-radius: 100%;
   border: 4px solid #ebebeb;
@@ -792,11 +808,6 @@
   right: 0;
   top: 0;
   transform: translateX(-100%);
-}
-@keyframes loading__animation {
-  to {
-    transform: translateX(100%);
-  }
 }
 .yith-wcan-filters .yith-wcan-filter.filter-placeholder.checkbox-design .item-placeholder, .yith-wcan-filters .yith-wcan-filter.filter-placeholder.radio-design .item-placeholder, .yith-wcan-filters .yith-wcan-filter.filter-placeholder.filter-price-range .item-placeholder, .yith-wcan-filters .yith-wcan-filter.filter-placeholder.filter-orderby .item-placeholder, .yith-wcan-filters .yith-wcan-filter.filter-placeholder.filter-review .item-placeholder, .yith-wcan-filters .yith-wcan-filter.filter-placeholder.filter-stock-sale .item-placeholder {
   flex: auto;

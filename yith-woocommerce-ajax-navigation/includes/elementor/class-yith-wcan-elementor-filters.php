@@ -120,7 +120,6 @@ if ( ! class_exists( 'YITH_WCAN_Elementor_Filters' ) ) {
 		 * @access protected
 		 */
 		protected function render() {
-
 			$attribute_string = '';
 			$settings         = $this->get_settings_for_display();
 
@@ -128,11 +127,11 @@ if ( ! class_exists( 'YITH_WCAN_Elementor_Filters' ) ) {
 				if ( empty( $value ) || ! is_scalar( $value ) ) {
 					continue;
 				}
+
 				$attribute_string .= " {$key}=\"{$value}\"";
 			}
 
 			echo do_shortcode( "[yith_wcan_filters {$attribute_string}]" );
 		}
-
 	}
 }

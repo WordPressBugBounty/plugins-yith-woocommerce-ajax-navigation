@@ -179,6 +179,7 @@ if ( ! class_exists( 'YITH_WCAN_Filter_Tax' ) ) {
 				$term_options['tooltip'] = '';
 				$term_options['color_1'] = '';
 				$term_options['color_2'] = '';
+
 				/**
 				 * APPLY_FILTERS: yith_wcan_tax_filter_default_image_meta
 				 *
@@ -188,8 +189,8 @@ if ( ! class_exists( 'YITH_WCAN_Filter_Tax' ) ) {
 				 *
 				 * @return string
 				 */
-				$term_options['image']   = get_term_meta( $term->term_id, apply_filters( 'yith_wcan_tax_filter_default_image_meta', 'thumbnail_id', $taxonomy ), true );
-				$term_options['mode']    = ! ! $term_options['image'] ? 'image' : 'color';
+				$term_options['image'] = get_term_meta( $term->term_id, apply_filters( 'yith_wcan_tax_filter_default_image_meta', 'thumbnail_id', $taxonomy ), true );
+				$term_options['mode']  = (bool) $term_options['image'] ? 'image' : 'color';
 			}
 
 			// allow third party dev change attributes for the item.
@@ -383,7 +384,7 @@ if ( ! class_exists( 'YITH_WCAN_Filter_Tax' ) ) {
 				return $hierarchy;
 			}
 
-			$level ++;
+			++$level;
 
 			if ( 'select' !== $this->get_filter_design() ) {
 				$hierarchy .= $this->render_start( $level );
@@ -451,7 +452,7 @@ if ( ! class_exists( 'YITH_WCAN_Filter_Tax' ) ) {
 			 *
 			 * @return bool
 			 */
-			return apply_filters( 'yith_wcan_filter_has_relevant_terms', ! ! $this->get_formatted_terms(), $this );
+			return apply_filters( 'yith_wcan_filter_has_relevant_terms', (bool) $this->get_formatted_terms(), $this );
 		}
 
 		/**
@@ -514,7 +515,7 @@ if ( ! class_exists( 'YITH_WCAN_Filter_Tax' ) ) {
 
 				while ( isset( $sorted_terms[ $index ] ) && ( ! $paginate || ! $number || $count < ( $number + $offset ) ) ) {
 					$term_id = $sorted_terms[ $index ];
-					$index++;
+					++$index;
 
 					if ( ! isset( $terms[ $term_id ] ) && ! $this->use_all_terms() ) {
 						continue;
@@ -537,7 +538,7 @@ if ( ! class_exists( 'YITH_WCAN_Filter_Tax' ) ) {
 					$children = array_merge( $children, $children_result['children'] );
 
 					$result[ $term_id ] = $term;
-					$count++;
+					++$count;
 				}
 
 				if ( $paginate && $offset ) {
@@ -646,9 +647,10 @@ if ( ! class_exists( 'YITH_WCAN_Filter_Tax' ) ) {
 			$result = get_terms( $query_args );
 
 			$term_ids = array();
+
 			if ( $this->is_hierarchical() ) {
 				foreach ( $result as $term_id => $parent_id ) {
-					if ( 0 === $parent_id || ! in_array( $parent_id, array_keys( $result ) ) ) {
+					if ( 0 === $parent_id || ! in_array( $parent_id, array_keys( $result ), true ) ) {
 						$term_ids[] = $term_id;
 					}
 				}
@@ -670,8 +672,9 @@ if ( ! class_exists( 'YITH_WCAN_Filter_Tax' ) ) {
 
 				if ( $this->is_hierarchical() ) {
 					$active_term_ids = array_map(
-						function( $term_id ) use ( $taxonomy ) {
+						function ( $term_id ) use ( $taxonomy ) {
 							$ancestors = get_ancestors( $term_id, $taxonomy );
+
 							return ! empty( $ancestors ) ? array_pop( $ancestors ) : $term_id;
 						},
 						$active_term_ids
@@ -735,9 +738,7 @@ if ( ! class_exists( 'YITH_WCAN_Filter_Tax' ) ) {
 				)
 			);
 
-			$count = YITH_WCAN_Cache_Helper::get_for_current_query( 'products_in_term_count', $term_id );
-
-			$count = apply_filters( 'yith_wcan_filter_tax_get_term_children_count', $count, $this->get_taxonomy(), $term_id );
+			$count = apply_filters( 'yith_wcan_filter_tax_get_term_children_count', YITH_WCAN_Cache_Helper::get_for_current_query( 'products_in_term_count', $term_id ), $this->get_taxonomy(), $term_id );
 
 			if ( false === $count ) {
 				$products = $this->get_term_products( $term_id );

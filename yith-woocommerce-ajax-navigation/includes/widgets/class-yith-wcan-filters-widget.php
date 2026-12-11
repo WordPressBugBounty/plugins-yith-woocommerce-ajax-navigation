@@ -16,6 +16,7 @@ if ( ! class_exists( 'YITH_WCAN_Filters_Widget' ) ) {
 	 * Preset widget class
 	 */
 	class YITH_WCAN_Filters_Widget extends WP_Widget {
+
 		/**
 		 * Widget ID
 		 *
@@ -114,15 +115,15 @@ if ( ! class_exists( 'YITH_WCAN_Filters_Widget' ) ) {
 				return;
 			}
 
-			echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses_post( $args['before_widget'] );
 
 			if ( ! empty( $title ) ) {
-				echo $args['before_title'] . wp_kses_post( $title ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo wp_kses_post( $args['before_title'] . $title . $args['after_title'] );
 			}
 
 			echo do_shortcode( '[yith_wcan_filters slug="' . $preset->get_slug() . '"]' );
 
-			echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses_post( $args['after_widget'] );
 		}
 	}
 }

@@ -48,6 +48,13 @@ if ( ! class_exists( 'YITH_WCAN_Install' ) ) {
 		protected static $default_preset_slug = 'default-preset';
 
 		/**
+		 * Default orderby preset slug
+		 *
+		 * @var string
+		 */
+		protected static $default_orderby_preset_slug = 'default-orderby-preset';
+
+		/**
 		 * Hooks methods required to install/update plugin
 		 *
 		 * @return void
@@ -175,6 +182,7 @@ if ( ! class_exists( 'YITH_WCAN_Install' ) ) {
 		 */
 		public static function maybe_update_tables() {
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+
 			dbDelta( self::get_db_structure() );
 		}
 
@@ -204,6 +212,18 @@ if ( ! class_exists( 'YITH_WCAN_Install' ) ) {
 			$new_preset->set_title( _x( 'Default preset', '[ADMIN] Name of default preset that is installed with the plugin', 'yith-woocommerce-ajax-navigation' ) );
 			$new_preset->set_filters( self::get_default_filters() );
 			$new_preset->save();
+
+			if ( defined( 'YITH_WCAS_PREMIUM' ) ) {
+				$orderby_preset = new YITH_WCAN_Preset();
+				$orderby_preset->set_slug( self::$default_orderby_preset_slug );
+				$orderby_preset->set_title( _x( 'Default orderby preset', '[ADMIN] Name of default preset that is installed with the plugin', 'yith-woocommerce-ajax-navigation' ) );
+				$orderby = new YITH_WCAN_Filter_Orderby();
+				$orderby->set_title( 'Order by' );
+				$orderby->set_order_options( array_keys( YITH_WCAN_Filters_Factory::get_supported_orders() ) );
+
+				$orderby_preset->set_filters( array( $orderby->get_data() ) );
+				$orderby_preset->save();
+			}
 
 			update_option( 'yith_wcan_default_preset_created', true );
 
@@ -290,7 +310,7 @@ if ( ! class_exists( 'YITH_WCAN_Install' ) ) {
 			}
 
 			// check whether there is any filter in the sidebar.
-			return ! ! yith_wcan_get_sidebar_with_filters();
+			return (bool) yith_wcan_get_sidebar_with_filters();
 		}
 
 		/**
@@ -408,7 +428,7 @@ if ( ! class_exists( 'YITH_WCAN_Install' ) ) {
 			global $wpdb;
 
 			$table = $wpdb->prefix . YITH_WCAN_Cache_Provider_Table::TABLE;
-			$wpdb->query( "DELETE FROM {$table} WHERE CHAR_LENGTH(`group`) > 100" ); // phpcs:ignore
+			$wpdb->query( "DELETE FROM {$table} WHERE CHAR_LENGTH(`group`) > 100" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		}
 
 		/**

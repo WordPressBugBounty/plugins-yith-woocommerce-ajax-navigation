@@ -18,21 +18,17 @@
 if ( ! defined( 'YITH_WCAN' ) ) {
 	exit;
 } // Exit if accessed directly
+
 ?>
-
-
-<div
-	class="yith-wcan-filter <?php echo esc_attr( $filter->get_additional_classes() ); ?>"
-	id="filter_<?php echo esc_attr( $preset->get_id() ); ?>_<?php echo esc_attr( $filter->get_id() ); ?>"
-	data-filter-type="<?php echo esc_attr( $filter->get_type() ); ?>"
-	data-filter-id="<?php echo esc_attr( $filter->get_id() ); ?>"
-	data-taxonomy="<?php echo esc_attr( $filter->get_formatted_taxonomy() ); ?>"
-	data-multiple="<?php echo esc_attr( $filter->is_multiple_allowed() ? 'yes' : 'no' ); ?>"
-	data-relation="<?php echo esc_attr( $filter->get_relation() ); ?>"
->
-	<?php echo $filter->render_title(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+<div class="yith-wcan-filter <?php echo esc_attr( $filter->get_additional_classes() ); ?>" id="filter_<?php echo esc_attr( $preset->get_id() ); ?>_<?php echo esc_attr( $filter->get_id() ); ?>" data-filter-type="<?php echo esc_attr( $filter->get_type() ); ?>" data-filter-id="<?php echo esc_attr( $filter->get_id() ); ?>" data-taxonomy="<?php echo esc_attr( $filter->get_formatted_taxonomy() ); ?>" data-multiple="<?php echo esc_attr( $filter->is_multiple_allowed() ? 'yes' : 'no' ); ?>" data-relation="<?php echo esc_attr( $filter->get_relation() ); ?>">
+	<?php echo wp_kses_post( $filter->render_title() ); ?>
 
 	<div class="filter-content">
+		<?php if ( in_array( $filter->get_filter_design(), array( 'radio', 'checkbox' ), true ) ) : ?>
+			<fieldset>
+				<legend><?php echo esc_html( $filter->get_title() ); ?></legend>
+		<?php endif; ?>
+
 		<?php echo $filter->render_start(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
 		<?php
@@ -43,8 +39,12 @@ if ( ! defined( 'YITH_WCAN' ) ) {
 
 		<?php echo $filter->render_end(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
+		<?php if ( in_array( $filter->get_filter_design(), array( 'radio', 'checkbox' ), true ) ) : ?>
+			</fieldset>
+		<?php endif; ?>
+
 		<?php if ( $filter->has_more_terms() && 'select' !== $filter->get_filter_design() ) : ?>
-			<a class="show-more" role="button">
+			<a class="show-more">
 				<?php echo esc_html( apply_filters( 'yith_wcan_show_more_terms_text', _x( 'Show more', '[FRONTEND] Show more link on tax filters', 'yith-woocommerce-ajax-navigation' ) ) ); ?>
 			</a>
 		<?php endif; ?>

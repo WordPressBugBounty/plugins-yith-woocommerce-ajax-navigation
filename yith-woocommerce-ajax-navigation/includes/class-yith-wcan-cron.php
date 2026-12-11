@@ -18,6 +18,7 @@ if ( ! class_exists( 'YITH_WCAN_Cron' ) ) {
 	 * @since 4.0.0
 	 */
 	class YITH_WCAN_Cron {
+
 		/**
 		 * Array of events to schedule
 		 *
@@ -79,7 +80,6 @@ if ( ! class_exists( 'YITH_WCAN_Cron' ) ) {
 
 			if ( ! empty( $crons ) ) {
 				foreach ( $crons as $hook => $data ) {
-
 					add_action( $hook, $data['callback'] );
 
 					if ( ! wp_next_scheduled( $hook ) ) {
@@ -117,6 +117,6 @@ if ( ! class_exists( 'YITH_WCAN_Cron' ) ) {
  * @return \YITH_WCAN_Cron
  * @since 3.0.0
  */
-function YITH_WCAN_Cron() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
+function YITH_WCAN_Cron() { // phpcs:ignore Universal.Files.SeparateFunctionsFromOO.Mixed, WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
 	return YITH_WCAN_Cron::instance();
 }

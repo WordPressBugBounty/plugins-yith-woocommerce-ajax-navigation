@@ -44,7 +44,7 @@ if ( ! class_exists( 'YITH_WCAN_Color_Label_Compatibility' ) ) {
 				add_filter( 'yith_wcan_filtered_products_query', array( $this, 'add_variation_query_to_filtered_products' ) );
 			}
 
-			// variations filtering support:
+			// variations filtering support.
 			if ( class_exists( 'YITH_WCAN_Variations_Filtering' ) ) {
 				add_filter( 'yith_wccl_skip_form_variable_loop', array( $this, 'skip_form_variable_if_single_variation_match' ), 10, 2 );
 			}
@@ -96,50 +96,58 @@ if ( ! class_exists( 'YITH_WCAN_Color_Label_Compatibility' ) ) {
 		}
 
 		/**
-		 * add support for C&L terms on filters.
+		 * Add support for C&L terms on filters.
 		 *
 		 * @param array   $data The data array to filter.
 		 * @param integer $term_id The term id to process.
 		 * @return array
 		 */
 		public function filter_items_args( $data, $term_id ) {
-
 			$term = get_term( $term_id );
+
 			if ( ! $term instanceof WP_Term ) {
 				return $data;
 			}
 
 			$attribute_id = wc_attribute_taxonomy_id_by_name( str_replace( 'pa_', '', $term->taxonomy ) );
+
 			if ( empty( $attribute_id ) ) {
 				return $data;
 			}
 
 			$tooltip = ywccl_get_term_meta( $term_id, '_yith_wccl_tooltip' );
+
 			if ( ! empty( $tooltip ) ) {
 				$data['tooltip'] = $tooltip;
 			}
 
 			$value = ywccl_get_term_meta( $term_id, '_yith_wccl_value' );
+
 			if ( ! empty( $value ) ) {
 				$attribute = wc_get_attribute( $attribute_id );
+
 				switch ( $attribute->type ) {
 					case 'colorpicker':
-
-						//ColorPicker is an image.
-						if( filter_var( $value, FILTER_VALIDATE_URL) ) {
+						// ColorPicker is an image.
+						if ( filter_var( $value, FILTER_VALIDATE_URL ) ) {
 							$media_id = attachment_url_to_postid( $value );
+
 							$data['image'] = $media_id;
 							$data['mode']  = 'image';
 						} else {
 							$colors          = ! is_array( $value ) ? explode( ',', $value ) : $value;
 							$data['color_1'] = $colors[0];
+
 							if ( isset( $colors[1] ) ) {
 								$data['color_2'] = $colors[1];
 							}
 						}
+
 						break;
+
 					case 'image':
 						$media_id = attachment_url_to_postid( $value );
+
 						if ( $media_id ) {
 							$data['image'] = $media_id;
 							$data['mode']  = 'image';
@@ -149,9 +157,12 @@ if ( ! class_exists( 'YITH_WCAN_Color_Label_Compatibility' ) ) {
 							$image           = '<img src="' . $thumb_src . '" />';
 							$data['tooltip'] = str_replace( '{show_image}', $image, $data['tooltip'] );
 						}
+
 						break;
+
 					default:
 						$data['label'] = $value;
+
 						break;
 				}
 			}
@@ -169,7 +180,7 @@ if ( ! class_exists( 'YITH_WCAN_Color_Label_Compatibility' ) ) {
 		public function skip_form_variable_if_single_variation_match( $skip, $product ) {
 			$variations_filtering     = YITH_WCAN_Variations_Filtering::instance();
 			$is_filtering_active      = $variations_filtering->is_filtering_active();
-			$matches_single_variation = $is_filtering_active ? !! $variations_filtering->get_single_matching_variation( $product ) : false;
+			$matches_single_variation = $is_filtering_active ? (bool) $variations_filtering->get_single_matching_variation( $product ) : false;
 
 			return $skip || ( $is_filtering_active && $matches_single_variation && 'yes' !== get_option( 'yith-wccl-show-single-variations-loop' ) );
 		}
@@ -180,7 +191,6 @@ if ( ! class_exists( 'YITH_WCAN_Color_Label_Compatibility' ) ) {
 		 * @return YITH_WCAN_Color_Label_Compatibility Class unique instance
 		 */
 		public static function instance() {
-
 			if ( is_null( self::$instance ) ) {
 				self::$instance = new self();
 			}

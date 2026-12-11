@@ -741,7 +741,7 @@ var yith_wcan_filter_range_YITH_WCAN_Filter = /*#__PURE__*/function () {
 ;// CONCATENATED MODULE: ./assets/js/admin-filters/modules/yith-wcan-filter.js
 
 
-/* global yith_wcan_admin, ajaxurl */
+/* global yith_wcan_admin, ajaxurl, yith */
 function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || yith_wcan_filter_unsupportedIterableToArray(arr) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
@@ -1196,12 +1196,21 @@ var YITH_WCAN_Filter = /*#__PURE__*/function () {
     key: "maybeDelete",
     value: function maybeDelete() {
       var _this12 = this;
-      if (confirm(yith_wcan_admin.messages.confirm_delete)) {
-        this["delete"]().then(function () {
-          _this12.$filter.remove();
-          _this12.preset.afterFilterDelete(_this12);
-        });
-      }
+      yith.ui.confirm({
+        title: yith_wcan_admin.messages.delete_filter,
+        message: yith_wcan_admin.messages.confirm_delete,
+        confirmButtonType: 'delete',
+        cancelButton: yith_wcan_admin.messages.cancel_delete,
+        confirmButton: yith_wcan_admin.messages.confirm_delete_filter,
+        closeAfterConfirm: true,
+        closeWhenClickingOnOverlay: true,
+        onConfirm: function onConfirm() {
+          _this12["delete"]().then(function () {
+            _this12.$filter.remove();
+            _this12.preset.afterFilterDelete(_this12);
+          });
+        }
+      });
     }
   }, {
     key: "delete",
@@ -1864,6 +1873,8 @@ var YITH_WCAN_Preset = /*#__PURE__*/function () {
           });
           return Promise.all(promises);
         }).then(function () {
+          return _this3.saveFiltersOrder();
+        }).then(function () {
           return window.location = _this3.getUrl();
         });
       });
@@ -1911,6 +1922,22 @@ var YITH_WCAN_Preset = /*#__PURE__*/function () {
       });
     }
   }, {
+    key: "saveFiltersOrder",
+    value: function saveFiltersOrder() {
+      var preset_id = this.getId();
+      if (!preset_id) {
+        return Promise.resolve();
+      }
+      var filter_ids = this.$filtersContainer.children('.filter-row').map(function (index, filter) {
+        return filter.id.replace('filter_', '');
+      }).get();
+      return ajax.post.call(this.$filtersContainer, 'save_preset_filters_order', {
+        preset: preset_id,
+        filter_ids: filter_ids,
+        _wpnonce: yith_wcan_admin.nonce.save_preset_filters_order
+      });
+    }
+  }, {
     key: "afterLayoutChange",
     value: function afterLayoutChange() {
       var layout = this.$layout.find(':checked').val();
@@ -1932,14 +1959,14 @@ var YITH_WCAN_Preset = /*#__PURE__*/function () {
   }, {
     key: "filterExists",
     value: function filterExists(filterId) {
-      return this.filters.has(filterId);
+      return this.filters.has(String(filterId));
     }
   }, {
     key: "addFilter",
     value: function addFilter(data, index) {
       var newFilterTemplate = wp.template('yith-wcan-filter'),
         newFilter = newFilterTemplate({
-          id: index || this.nextRowIndex(),
+          id: undefined !== index ? index : this.nextRowIndex(),
           key: this.filters.size
         }),
         $newFilter = $(newFilter);

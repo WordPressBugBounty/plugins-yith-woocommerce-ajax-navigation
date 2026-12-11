@@ -28,6 +28,7 @@ if ( ! class_exists( 'YITH_WCAN_Ajax' ) ) {
 			'render_filter',
 			'render_remaining_terms',
 			'get_filter_terms',
+			'render_active_filters',
 		);
 
 		/**
@@ -101,10 +102,8 @@ if ( ! class_exists( 'YITH_WCAN_Ajax' ) ) {
 		 * Render any filter for a given preset
 		 */
 		public static function render_filter() {
-			// phpcs:disable WordPress.Security.NonceVerification
-			$preset_id = isset( $_REQUEST['_preset_id'] ) ? (int) $_REQUEST['_preset_id'] : false;
-			$filter_id = isset( $_REQUEST['_filter_id'] ) ? (int) $_REQUEST['_filter_id'] : false;
-			// phpcs:enable WordPress.Security.NonceVerification
+			$preset_id = isset( $_REQUEST['_preset_id'] ) ? (int) $_REQUEST['_preset_id'] : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$filter_id = isset( $_REQUEST['_filter_id'] ) ? (int) $_REQUEST['_filter_id'] : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 			if ( ! $preset_id ) {
 				wp_die();
@@ -142,10 +141,8 @@ if ( ! class_exists( 'YITH_WCAN_Ajax' ) ) {
 		 * Render remaining terms for a given Tax filter
 		 */
 		public static function render_remaining_terms() {
-			// phpcs:disable WordPress.Security.NonceVerification
-			$preset_id = isset( $_REQUEST['_preset_id'] ) ? (int) $_REQUEST['_preset_id'] : false;
-			$filter_id = isset( $_REQUEST['_filter_id'] ) ? (int) $_REQUEST['_filter_id'] : false;
-			// phpcs:enable WordPress.Security.NonceVerification
+			$preset_id = isset( $_REQUEST['_preset_id'] ) ? (int) $_REQUEST['_preset_id'] : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$filter_id = isset( $_REQUEST['_filter_id'] ) ? (int) $_REQUEST['_filter_id'] : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 			if ( ! $preset_id ) {
 				wp_die();
@@ -184,11 +181,9 @@ if ( ! class_exists( 'YITH_WCAN_Ajax' ) ) {
 		 * Render remaining terms for a given Tax filter
 		 */
 		public static function get_filter_terms() {
-			// phpcs:disable WordPress.Security.NonceVerification
-			$preset_id = isset( $_REQUEST['_preset_id'] ) ? (int) $_REQUEST['_preset_id'] : false;
-			$filter_id = isset( $_REQUEST['_filter_id'] ) ? (int) $_REQUEST['_filter_id'] : false;
-			$search    = isset( $_REQUEST['search'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['search'] ) ) : false;
-			// phpcs:enable WordPress.Security.NonceVerification
+			$preset_id = isset( $_REQUEST['_preset_id'] ) ? (int) $_REQUEST['_preset_id'] : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$filter_id = isset( $_REQUEST['_filter_id'] ) ? (int) $_REQUEST['_filter_id'] : false;  // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$search    = isset( $_REQUEST['search'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['search'] ) ) : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 			if ( ! $preset_id ) {
 				wp_die();
@@ -235,6 +230,57 @@ if ( ! class_exists( 'YITH_WCAN_Ajax' ) ) {
 					'items'     => $items,
 				)
 			);
+		}
+
+		/**
+		 * Show the active filters label in ajax search overlay block
+		 *
+		 * @return void
+		 */
+		public static function render_active_filters() {
+			$preset_filter        = isset( $_REQUEST['_preset_filters'] ) ? $_REQUEST['_preset_filters'] : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$show_active_filters  = 'yes' === yith_wcan_get_option( 'yith_wcan_show_active_labels', 'yes' );
+			$show_titles          = 'yes' === yith_wcan_get_option( 'yith_wcan_active_labels_with_titles', 'yes' );
+			$show_reset_button    = 'yes' === yith_wcan_get_option( 'yith_wcan_show_reset', 'yes' );
+			$active_filters_label = array();
+
+			$query = YITH_WCAN_Query::instance();
+
+			if ( $show_active_filters && isset( $preset_filter['preset'], $preset_filter['filters'] ) ) {
+				$preset_id = str_replace( '#preset_', '', $preset_filter['preset'] );
+				$filters   = $preset_filter['filters'];
+				$preset    = yith_wcan_get_preset( $preset_id );
+
+				$active_filters = $query->get_active_filters( 'view', $filters );
+
+				/**
+				 * APPLY_FILTERS: yith_wcan_active_filters_title
+				 *
+				 * Filters title used for "Active filters" section.
+				 *
+				 * @param string $title Active filters title.
+				 *
+				 * @return string
+				 */
+				$labels_heading = apply_filters( 'yith_wcan_active_filters_title', _x( 'Active filters', '[FRONTEND] Active filters title', 'yith-woocommerce-ajax-navigation' ) );
+
+				$active_filters_label[ $preset_id ] = yith_wcan_get_template( 'filters/global/active-filters.php', compact( 'preset', 'active_filters', 'show_titles', 'labels_heading' ), false );
+			}
+
+			$reset = '';
+
+			if ( isset( $preset_filter['preset'] ) && $show_reset_button ) {
+				$preset_id = str_replace( '#preset_', '', $preset_filter['preset'] );
+				$preset    = yith_wcan_get_preset( $preset_id );
+				$reset     = yith_wcan_get_template( 'filters/global/reset-filters.php', compact( 'preset' ), false );
+			}
+
+			$result = array(
+				'active_filters' => $active_filters_label,
+				'reset_button'   => $reset,
+			);
+
+			wp_send_json_success( $result );
 		}
 	}
 }

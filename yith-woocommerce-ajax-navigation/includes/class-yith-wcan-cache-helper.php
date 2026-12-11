@@ -19,10 +19,11 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Helper' ) ) {
 	 * @since 4.1.2
 	 */
 	class YITH_WCAN_Cache_Helper {
+
 		/**
 		 * Provider
 		 *
-		 * @param string
+		 * @var string
 		 */
 		protected static $provider;
 
@@ -134,7 +135,7 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Helper' ) ) {
 		/**
 		 * Returns a query-related index to be used in the cache
 		 *
-		 * @param array $query_vars Array of query vars used to generate cache index,
+		 * @param array $query_vars Array of query vars used to generate cache index.
 		 * @return string
 		 */
 		public static function get_query_index( $query_vars = array() ) {
@@ -171,7 +172,7 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Helper' ) ) {
 		 * Sets a specific value in a cache group, indexed by an hash that is sensible to current query
 		 *
 		 * @param string $group Cache group name.
-		 * @param mixed  $value Value to set
+		 * @param mixed  $value Value to set.
 		 * @param string $index Optional index to set.
 		 *
 		 * @return bool|mixed False on failure, new value otherwise.

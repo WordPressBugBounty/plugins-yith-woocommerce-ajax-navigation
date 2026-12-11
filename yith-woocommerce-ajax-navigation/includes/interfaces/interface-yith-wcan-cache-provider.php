@@ -13,6 +13,7 @@ if ( ! defined( 'YITH_WCAN' ) ) {
 
 if ( ! interface_exists( 'YITH_WCAN_Cache_Provider_Interface' ) ) {
 	interface YITH_WCAN_Cache_Provider_Interface {
+
 		/**
 		 * Init method that provides required initialization for this type of cache
 		 */

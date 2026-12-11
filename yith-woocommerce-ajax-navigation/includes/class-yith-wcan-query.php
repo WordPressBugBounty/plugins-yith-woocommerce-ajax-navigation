@@ -108,7 +108,7 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 		 *
 		 * @return mixed Query var value, or default
 		 */
-		public function get( $query_var, $default = '' ) {
+		public function get( $query_var, $default = '' ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.defaultFound
 			$query_vars = $this->get_query_vars();
 
 			if ( isset( $query_vars[ $query_var ] ) ) {
@@ -326,13 +326,14 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 		 *   ],
 		 * ]
 		 *
-		 * @param string $filter Slug of the filter to describe.
+		 * @param string      $filter Slug of the filter to describe.
+		 * @param array|false $vars   The external vars to check.
 		 *
 		 * @return array|bool Array describing active filter, or false if filter isn't active
 		 * @since 4.0.2
 		 */
-		public function get_active_filter( $filter ) {
-			$query_vars    = $this->get_query_vars();
+		public function get_active_filter( $filter, $vars = false ) {
+			$query_vars    = $vars ? $vars : $this->get_query_vars();
 			$labels        = $this->get_supported_labels();
 			$taxonomies    = $this->get_supported_taxonomies();
 			$label         = isset( $labels[ $filter ] ) ? $labels[ $filter ] : false;
@@ -353,6 +354,7 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 				if ( ! isset( $query_vars[ $filter ] ) ) {
 					return false;
 				}
+
 				$terms  = yith_wcan_separate_terms( $query_vars[ $filter ] );
 				$values = array();
 
@@ -412,7 +414,6 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 			}
 
 			return $active_filter;
-
 		}
 
 		/**
@@ -435,10 +436,12 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 		 *    ],
 		 * ]
 		 *
-		 * @param string $context Type of expected result.
+		 * @param string      $context Type of expected result.
+		 * @param array|false $vars    The external vars to check.
+		 *
 		 * @return array Result set.
 		 */
-		public function get_active_filters( $context = 'edit' ) {
+		public function get_active_filters( $context = 'edit', $vars = false ) {
 			$query_vars = $this->get_query_vars();
 
 			if ( 'edit' === $context ) {
@@ -448,7 +451,7 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 				$labels         = $this->get_supported_labels();
 
 				foreach ( $labels as $filter => $label ) {
-					$active_filter = $this->get_active_filter( $filter );
+					$active_filter = $this->get_active_filter( $filter, $vars );
 
 					if ( ! $active_filter ) {
 						continue;
@@ -493,7 +496,7 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 			// WPML support.
 			$current_lang = apply_filters( 'wpml_current_language', null );
 
-			if ( ! ! $current_lang ) {
+			if ( (bool) $current_lang ) {
 				$query_vars['lang'] = $current_lang;
 			}
 
@@ -567,7 +570,7 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 			 *
 			 * @return bool
 			 */
-			return apply_filters( 'yith_wcan_should_filter', ! ! $query_param, $this );
+			return apply_filters( 'yith_wcan_should_filter', (bool) $query_param, $this );
 		}
 
 		/**
@@ -822,6 +825,7 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 					}
 				}
 			}
+
 			return $this->chosen_attributes;
 		}
 
@@ -1144,7 +1148,7 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 					$taxonomy = str_replace( 'pa_', 'filter_', $taxonomy );
 				}
 
-				return is_tax() || ! ! array_intersect( array_keys( $query_vars ), $taxonomies );
+				return is_tax() || (bool) array_intersect( array_keys( $query_vars ), $taxonomies );
 			}
 
 			$query_var = $param;
@@ -1290,7 +1294,6 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 		 * @return array Array of product ids
 		 */
 		public function get_product_ids_in_stock() {
-
 			// Load from cache.
 			$product_ids_in_stock = YITH_WCAN_Cache_Helper::get( 'products_instock' );
 
@@ -1300,15 +1303,15 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 			}
 
 			$product_ids_in_stock = wc_get_products(
-			/**
-			 * APPLY_FILTERS: yith_wcan_product_ids_in_stock_args
-			 *
-			 * Filters arguments used to query instock products
-			 *
-			 * @param array $args Query args.
-			 *
-			 * @return array
-			 */
+				/**
+				 * APPLY_FILTERS: yith_wcan_product_ids_in_stock_args
+				 *
+				 * Filters arguments used to query instock products
+				 *
+				 * @param array $args Query args.
+				 *
+				 * @return array
+				 */
 				apply_filters(
 					'yith_wcan_product_ids_in_stock_args',
 					array(
@@ -1466,7 +1469,7 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 		public function sanitize_query( $query ) {
 			// perform basic sanitization.
 			$query = array_map(
-				function ( $string ) {
+				function ( $string ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.stringFound
 					if ( is_scalar( $string ) ) {
 						$string = str_replace( ' ', '+', $string );
 					}
@@ -1575,7 +1578,7 @@ if ( ! function_exists( 'YITH_WCAN_Query' ) ) {
 	 *
 	 * @return YITH_WCAN_Query
 	 */
-	function YITH_WCAN_Query() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
+	function YITH_WCAN_Query() { // phpcs:ignore Universal.Files.SeparateFunctionsFromOO.Mixed, WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
 		return YITH_WCAN_Query::instance();
 	}
 }

@@ -19,8 +19,8 @@
 if ( ! defined( 'YITH_WCAN' ) ) {
 	exit;
 } // Exit if accessed directly
-?>
 
+?>
 <script type="text/template" id="tmpl-yith-wcan-upgrade-note">
 	<div class="wc-backbone-modal yith-wcan-upgrade-note yith-plugin-ui">
 		<div class="wc-backbone-modal-content">

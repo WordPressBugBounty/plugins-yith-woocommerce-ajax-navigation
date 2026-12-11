@@ -78,6 +78,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 			add_action( 'wp_ajax_yith_wcan_change_preset_status', array( $this, 'change_preset_status' ) );
 			add_action( 'wp_ajax_yith_wcan_save_preset', array( $this, 'save_preset' ) );
 			add_action( 'wp_ajax_yith_wcan_save_preset_filter', array( $this, 'save_preset_filter' ) );
+			add_action( 'wp_ajax_yith_wcan_save_preset_filters_order', array( $this, 'save_preset_filters_order' ) );
 			add_action( 'wp_ajax_yith_wcan_delete_preset_filter', array( $this, 'delete_preset_filter' ) );
 		}
 
@@ -206,8 +207,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 			$paged      = isset( $_POST['paged'] ) ? (int) $_POST['paged'] : false;
 			$return_url = YITH_WCAN()->admin->get_panel_url();
 
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-			if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( $_POST['_wpnonce'], 'save_preset' ) ) {
+			if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'save_preset' ) ) {
 				wp_safe_redirect( $return_url );
 				die;
 			}
@@ -221,7 +221,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 			}
 
 			// retrieve preset title and save it.
-			$title = isset( $_POST['preset_title'] ) ? wc_clean( wp_unslash( $_POST['preset_title'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			$title = isset( $_POST['preset_title'] ) ? sanitize_text_field( wp_unslash( $_POST['preset_title'] ) ) : '';
 
 			if ( $title ) {
 				$preset->set_title( $title );
@@ -233,7 +233,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 
 			// process filters and save them.
 			if ( ! empty( $_POST['filters'] ) ) {
-				$filters = $_POST['filters']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+				$filters = $_POST['filters']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 				$to_save = array();
 
 				foreach ( $filters as $filter ) {
@@ -298,8 +298,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 			$preset     = isset( $_GET['preset'] ) ? (int) $_GET['preset'] : false;
 			$return_url = YITH_WCAN()->admin->get_panel_url();
 
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-			if ( ! $preset || ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( $_GET['_wpnonce'], 'clone_preset' ) ) {
+			if ( ! $preset || ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'clone_preset' ) ) {
 				wp_safe_redirect( $return_url );
 				die;
 			}
@@ -331,8 +330,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 			$preset     = isset( $_GET['preset'] ) ? (int) $_GET['preset'] : false;
 			$return_url = YITH_WCAN()->admin->get_panel_url();
 
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-			if ( ! $preset || ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( $_GET['_wpnonce'], 'delete_preset' ) ) {
+			if ( ! $preset || ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'delete_preset' ) ) {
 				wp_safe_redirect( $return_url );
 				die;
 			}
@@ -362,8 +360,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 		public function hide_upgrade_note() {
 			$return_url = YITH_WCAN()->admin->get_panel_url();
 
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-			if ( isset( $_REQUEST['_wpnonce'] ) && wp_verify_nonce( $_REQUEST['_wpnonce'], 'hide_upgrade_note' ) ) {
+			if ( isset( $_REQUEST['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'hide_upgrade_note' ) ) {
 				update_option( 'yith_wcan_upgrade_note_status', 0 );
 			}
 
@@ -381,8 +378,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 
 			$return_url = YITH_WCAN()->admin->get_panel_url();
 
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-			if ( ! isset( $_REQUEST['_wpnonce'] ) || ( ! wp_verify_nonce( $_REQUEST['_wpnonce'], 'do_widget_upgrade' ) && ! wp_verify_nonce( $_REQUEST['_wpnonce'], 'debug_action' ) ) ) {
+			if ( ! isset( $_REQUEST['_wpnonce'] ) || ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'do_widget_upgrade' ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'debug_action' ) ) ) {
 				wp_safe_redirect( $return_url );
 				die;
 			}
@@ -442,6 +438,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 								$filter->set_price_ranges( $widget_instance['prices'] );
 
 								break;
+
 							case 'yith-woo-ajax-navigation-stock-on-sale':
 								if ( ! class_exists( 'YITH_WCAN_Filter_Stock_Sale' ) || ( empty( $widget_instance['onsale'] ) && empty( $widget_instance['instock'] ) ) ) {
 									continue 2;
@@ -453,6 +450,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 								$filter->set_show_sale_filter( $widget_instance['instock'] );
 
 								break;
+
 							case 'yith-woo-ajax-navigation-sort-by':
 								if ( ! class_exists( 'YITH_WCAN_Filter_Orderby' ) ) {
 									continue 2;
@@ -463,6 +461,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 								$filter->set_order_options( array_keys( YITH_WCAN_Filters_Factory::get_supported_orders() ) );
 
 								break;
+
 							case 'yith-woo-ajax-navigation':
 								$filter = new YITH_WCAN_Filter_Tax();
 
@@ -521,7 +520,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 												unset( $terms_array[ $term_id ] );
 											}
 
-											if ( empty( $option_value[ $term_id ] ) || is_array( $option_value[ $term_id ] ) && empty( $option_value[ $term_id ][0] ) ) {
+											if ( empty( $option_value[ $term_id ] ) || ( is_array( $option_value[ $term_id ] ) && empty( $option_value[ $term_id ][0] ) ) ) {
 												unset( $terms_array[ $term_id ] );
 											} elseif ( is_array( $option_value[ $term_id ] ) ) {
 												$terms_array[ $term_id ]['color_1'] = $option_value[ $term_id ][0];
@@ -530,7 +529,9 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 												$terms_array[ $term_id ]['color_1'] = $option_value[ $term_id ];
 											}
 										}
+
 										break;
+
 									case 'label':
 										$option_value = $widget_instance['labels'];
 
@@ -545,7 +546,9 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 												$terms_array[ $term_id ]['label'] = $option_value[ $term_id ];
 											}
 										}
+
 										break;
+
 									case 'tags':
 										$option_value = array_map( 'intval', array_keys( $widget_instance['tags_list'] ) );
 										$exclude      = 'exclude' === $widget_instance['tags_list_query'];
@@ -555,11 +558,13 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 											// if exclude and term exists in the option, or include and term doesn't exist in the option, unset it.
 											$found = in_array( $term_id, $option_value, true );
 
-											if ( $include && ! $found || $exclude && $found ) {
+											if ( ( $include && ! $found ) || ( $exclude && $found ) ) {
 												unset( $terms_array[ $term_id ] );
 											}
 										}
+
 										break;
+
 									case 'categories':
 									case 'list':
 									case 'select':
@@ -594,7 +599,9 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 								}
 
 								$filter->set_hierarchical( $hierarchical );
+
 								break;
+
 							default:
 								continue 2;
 						}
@@ -638,6 +645,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 		protected function clear_preset_filter( $filter ) {
 			if ( isset( $filter['terms_order'] ) ) {
 				$filter['terms'] = $this->get_sorted_terms( $filter['terms'], array_map( 'intval', $filter['terms_order'] ) );
+
 				unset( $filter['terms_order'] );
 			}
 
@@ -761,7 +769,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 
 			$preset_id      = isset( $_POST['preset'] ) ? (int) $_POST['preset'] : false;
 			$filter_id      = isset( $_POST['filter_id'] ) ? (int) $_POST['filter_id'] : false;
-			$filter         = isset( $_POST['filter'] ) ? $this->clear_preset_filter( $_POST['filter'] ) : false; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			$filter         = isset( $_POST['filter'] ) ? $this->clear_preset_filter( $_POST['filter'] ) : false; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			$prev_filter_id = isset( $_POST['prev_filter_id'] ) ? (int) $_POST['prev_filter_id'] : false;
 
 			if ( ! $filter ) {
@@ -776,6 +784,37 @@ if ( ! class_exists( 'YITH_WCAN_Presets' ) ) {
 			}
 
 			$preset->set_filter( $filter_id, $filter, $prev_filter_id );
+			$preset->save();
+
+			wp_send_json(
+				array(
+					'id' => $preset->get_id(),
+				)
+			);
+		}
+
+		/**
+		 * Save the order of filters in a preset via Ajax.
+		 *
+		 * @return void
+		 */
+		public function save_preset_filters_order() {
+			check_ajax_referer( 'save_preset_filters_order' );
+
+			$preset_id  = isset( $_POST['preset'] ) ? absint( $_POST['preset'] ) : 0;
+			$filter_ids = isset( $_POST['filter_ids'] ) && is_array( $_POST['filter_ids'] ) ? array_map( 'absint', wp_unslash( $_POST['filter_ids'] ) ) : false;
+
+			if ( ! $preset_id || false === $filter_ids ) {
+				die( '-1' );
+			}
+
+			try {
+				$preset = new YITH_WCAN_Preset( $preset_id );
+			} catch ( Exception $e ) {
+				die( '-1' );
+			}
+
+			$preset->set_filters_order( $filter_ids );
 			$preset->save();
 
 			wp_send_json(
@@ -842,7 +881,7 @@ if ( ! function_exists( 'YITH_WCAN_Presets' ) ) {
 	 * @return YITH_WCAN_Presets
 	 * @since 4.0.0
 	 */
-	function YITH_WCAN_Presets() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
+	function YITH_WCAN_Presets() { // phpcs:ignore Universal.Files.SeparateFunctionsFromOO.Mixed, WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
 		return YITH_WCAN_Presets::instance();
 	}
 }

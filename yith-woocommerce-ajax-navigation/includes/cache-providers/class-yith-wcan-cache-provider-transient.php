@@ -40,6 +40,7 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Provider_Transient' ) ) {
 
 			$query .= ' AND ( ';
 			$first  = true;
+
 			foreach ( $to_delete as $transient_name ) {
 				if ( ! $first ) {
 					$query .= ' OR ';
@@ -50,6 +51,7 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Provider_Transient' ) ) {
 				$query .= 'option_name LIKE %s';
 				$first  = false;
 			}
+
 			$query .= ')';
 
 			$query .= ' AND option_name NOT LIKE %s';

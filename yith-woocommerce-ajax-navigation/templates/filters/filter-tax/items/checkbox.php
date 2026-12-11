@@ -26,21 +26,21 @@
 if ( ! defined( 'YITH_WCAN' ) ) {
 	exit;
 } // Exit if accessed directly
-?>
 
+?>
 <li class="filter-item checkbox <?php echo $filter->is_term_active( $term ) ? 'active' : ''; ?> <?php echo esc_attr( $additional_classes ); ?>">
 	<label for="<?php echo esc_attr( $item_id ); ?>">
 		<input type="checkbox" id="<?php echo esc_attr( $item_id ); ?>" name="<?php echo esc_attr( $item_name ); ?>" value="<?php echo esc_attr( yith_wcan_esc_term_slug( $term->slug ) ); ?>" <?php checked( $filter->is_term_active( $term ) ); ?> />
 
-		<a href="<?php echo esc_url( $filter->get_term_url( $term ) ); ?>" <?php yith_wcan_add_rel_nofollow_to_url( true, true ); ?> role="button" class="term-label" <?php echo ! empty( $tooltip ) ? 'data-title="' . esc_attr( $tooltip ) . '"' : ''; ?> >
+		<a href="<?php echo esc_url( $filter->get_term_url( $term ) ); ?>" <?php yith_wcan_add_rel_nofollow_to_url( true, true ); ?> class="term-label" <?php echo ! empty( $tooltip ) ? 'data-title="' . esc_attr( $tooltip ) . '"' : ''; ?> >
 			<?php echo esc_html( ! empty( $label ) ? $label : $term->name ); ?>
-			<?php echo $filter->render_term_count( $term, $count ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo wp_kses_post( $filter->render_term_count( $term, $count ) ); ?>
 		</a>
 	</label>
 
 	<?php
 	if ( isset( $children ) ) {
-		echo $filter->render_hierarchy( $children ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo wp_kses_post( $filter->render_hierarchy( $children ) );
 	}
 	?>
 </li>

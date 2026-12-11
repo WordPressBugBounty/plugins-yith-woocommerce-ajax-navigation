@@ -1140,6 +1140,7 @@ function yith_wcan_preset_toPrimitive(input, hint) { if (yith_wcan_preset_typeof
 var YITH_WCAN_Preset = /*#__PURE__*/function () {
   // init object
   function YITH_WCAN_Preset(el) {
+    var extra = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
     yith_wcan_preset_classCallCheck(this, YITH_WCAN_Preset);
     // main preset node
     yith_wcan_preset_defineProperty(this, "preset", false);
@@ -1166,6 +1167,9 @@ var YITH_WCAN_Preset = /*#__PURE__*/function () {
     yith_wcan_preset_defineProperty(this, "loaded", void 0);
     // flag to disable filtering
     yith_wcan_preset_defineProperty(this, "inhibitFilters", false);
+    yith_wcan_preset_defineProperty(this, "productIds", []);
+    yith_wcan_preset_defineProperty(this, "withAjaxSearch", false);
+    yith_wcan_preset_defineProperty(this, "search", '');
     // main preset node
     this.preset = '#' + el.attr('id');
     this.$preset = el;
@@ -1173,6 +1177,9 @@ var YITH_WCAN_Preset = /*#__PURE__*/function () {
     // target of the filter, if any
     this.target = this.$preset.data('target');
     this.$target = this.target ? $(document).find(this.target) : false;
+    this.productIds = extra !== null && extra !== void 0 && extra.productIds ? extra.productIds : [];
+    this.withAjaxSearch = extra !== false;
+    this.search = extra !== null && extra !== void 0 && extra.query ? extra.query : '';
     this._regiterStatus();
     this._initFilterButton();
     this._initFilters();
@@ -1265,7 +1272,15 @@ var YITH_WCAN_Preset = /*#__PURE__*/function () {
           self.maybeToggleClearAllFilters();
           self.maybeToggleClearFilter($currentFilter);
         };
-
+      if (self.withAjaxSearch) {
+        $filter.addClass('filter-placeholder');
+        if ($filter.hasClass('filter-tax')) {
+          $filter.find('.filter-items li a').addClass('item-placeholder');
+        }
+        if ($filter.hasClass('filter-price-slider')) {
+          $filter.find('.price-slider').addClass('slider-placeholder');
+        }
+      }
       // load filter when needed and then init it.
       // eslint-disable-next-line no-shadow
       return this._maybeLoadFilter($filter).then(function ($filter) {
@@ -1355,6 +1370,16 @@ var YITH_WCAN_Preset = /*#__PURE__*/function () {
       if (!$filter.hasClass('filter-placeholder')) {
         return Promise.resolve($filter);
       }
+      var extraData = {
+        _preset_id: this.getId(),
+        _filter_id: $filter.data('filter-id')
+      };
+      if (this.withAjaxSearch) {
+        extraData = _objectSpread(_objectSpread({}, extraData), {}, {
+          _product_ids: this.productIds,
+          _ywcas_search: this.search
+        });
+      }
 
       // otherwise load filter via AJAX.
       return new Promise(function (resolve) {
@@ -1362,12 +1387,10 @@ var YITH_WCAN_Preset = /*#__PURE__*/function () {
         $.ajax({
           method: 'GET',
           url: yith_wcan_shortcodes.base_url,
-          data: _objectSpread({
+          data: _objectSpread(_objectSpread({
             'wc-ajax': 'yith_wcan_render_filter',
-            _preset_id: _this6.getId(),
-            _filter_id: $filter.data('filter-id'),
             security: (_yith_wcan_shortcodes = yith_wcan_shortcodes.nonces) === null || _yith_wcan_shortcodes === void 0 ? void 0 : _yith_wcan_shortcodes.render_filter
-          }, _this6.originalFilters)
+          }, _this6.originalFilters), extraData)
         }).then(function (data) {
           var _data$data;
           return resolve(_this6._loadFilter($filter, data.success ? data === null || data === void 0 ? void 0 : (_data$data = data.data) === null || _data$data === void 0 ? void 0 : _data$data.html : ''));
@@ -1380,7 +1403,7 @@ var YITH_WCAN_Preset = /*#__PURE__*/function () {
     key: "_loadFilter",
     value: function _loadFilter($filter, filterHTML) {
       if (!filterHTML) {
-        return $filter.remove();
+        return this.withAjaxSearch ? $filter.hide() : $filter.remove();
       }
       var $newFilter = $(filterHTML);
       $filter.replaceWith($newFilter);
@@ -1722,7 +1745,9 @@ var YITH_WCAN_Preset = /*#__PURE__*/function () {
   }, {
     key: "_regiterStatus",
     value: function _regiterStatus() {
-      this.originalFilters = this.mergeProperties(yith_wcan_shortcodes.query_vars, this.getFiltersProperties());
+      var _yith_wcan_shortcodes2;
+      var query_vars = (_yith_wcan_shortcodes2 = yith_wcan_shortcodes.query_vars) !== null && _yith_wcan_shortcodes2 !== void 0 ? _yith_wcan_shortcodes2 : [];
+      this.originalFilters = this.mergeProperties(this.withAjaxSearch ? [] : query_vars, this.getFiltersProperties());
     }
 
     // trigger handling after layout change
@@ -1889,38 +1914,42 @@ var YITH_WCAN_Preset = /*#__PURE__*/function () {
   }, {
     key: "filter",
     value: function filter() {
-      var _window,
-        _filter$doFilter,
-        _this17 = this;
-      var filter = (_window = window) === null || _window === void 0 ? void 0 : _window.product_filter;
-      filter === null || filter === void 0 ? void 0 : (_filter$doFilter = filter.doFilter(this.getFiltersProperties(), this.target, this.preset)) === null || _filter$doFilter === void 0 ? void 0 : _filter$doFilter.done(function () {
-        var newPreset = $(_this17.preset);
-        if (newPreset.length && yith_wcan_shortcodes.scroll_top) {
-          // by default, scroll till top of first preset in the page.
-          var targetOffset = newPreset.offset().top;
-          if (!!yith_wcan_shortcodes.scroll_target) {
-            // when we have a specific target, use that for the offset.
-            var $scrollTarget = $(yith_wcan_shortcodes.scroll_target);
-            targetOffset = $scrollTarget.length ? $scrollTarget.offset().top : targetOffset;
-          } else if (_this17.isMobile) {
-            // otherwise, if we're on mobile, scroll to the top of the page
-            // (preset could be in an unexpected location).
-            targetOffset = 100;
+      var _this17 = this;
+      if (this.withAjaxSearch) {
+        this._regiterStatus();
+        $(document).trigger('yith_wcan_filter_updated', [this]);
+      } else {
+        var _window, _filter$doFilter;
+        var filter = (_window = window) === null || _window === void 0 ? void 0 : _window.product_filter;
+        filter === null || filter === void 0 ? void 0 : (_filter$doFilter = filter.doFilter(this.getFiltersProperties(), this.target, this.preset)) === null || _filter$doFilter === void 0 ? void 0 : _filter$doFilter.done(function () {
+          var newPreset = $(_this17.preset);
+          if (newPreset.length && yith_wcan_shortcodes.scroll_top) {
+            // by default, scroll till top of first preset in the page.
+            var targetOffset = newPreset.offset().top;
+            if (!!yith_wcan_shortcodes.scroll_target) {
+              // when we have a specific target, use that for the offset.
+              var $scrollTarget = $(yith_wcan_shortcodes.scroll_target);
+              targetOffset = $scrollTarget.length ? $scrollTarget.offset().top : targetOffset;
+            } else if (_this17.isMobile) {
+              // otherwise, if we're on mobile, scroll to the top of the page
+              // (preset could be in an unexpected location).
+              targetOffset = 100;
+            }
+            $('body, html').animate({
+              scrollTop: targetOffset - 100
+            });
           }
-          $('body, html').animate({
-            scrollTop: targetOffset - 100
-          });
-        }
 
-        // register new filters, clear status flag
-        _this17._regiterStatus();
-        _this17.dirty = false;
-      });
-      if (this.isMobile) {
-        var _this$modalElements$a2;
-        this.$preset.removeClass('with-filter-button');
-        (_this$modalElements$a2 = this.modalElements.applyFiltersButton) === null || _this$modalElements$a2 === void 0 ? void 0 : _this$modalElements$a2.hide();
-        this.closeModal();
+          // register new filters, clear status flag
+          _this17._regiterStatus();
+          _this17.dirty = false;
+        });
+        if (this.isMobile) {
+          var _this$modalElements$a2;
+          this.$preset.removeClass('with-filter-button');
+          (_this$modalElements$a2 = this.modalElements.applyFiltersButton) === null || _this$modalElements$a2 === void 0 ? void 0 : _this$modalElements$a2.hide();
+          this.closeModal();
+        }
       }
     }
 
@@ -2581,13 +2610,13 @@ var YITH_WCAN_Preset = /*#__PURE__*/function () {
     key: "formatPrice",
     value: function formatPrice(price) {
       if ('undefined' !== typeof accounting) {
-        var _yith_wcan_shortcodes2, _yith_wcan_shortcodes3, _yith_wcan_shortcodes4, _yith_wcan_shortcodes5;
+        var _yith_wcan_shortcodes3, _yith_wcan_shortcodes4, _yith_wcan_shortcodes5, _yith_wcan_shortcodes6;
         price = accounting.formatMoney(price, {
-          symbol: (_yith_wcan_shortcodes2 = yith_wcan_shortcodes.currency_format) === null || _yith_wcan_shortcodes2 === void 0 ? void 0 : _yith_wcan_shortcodes2.symbol,
-          decimal: (_yith_wcan_shortcodes3 = yith_wcan_shortcodes.currency_format) === null || _yith_wcan_shortcodes3 === void 0 ? void 0 : _yith_wcan_shortcodes3.decimal,
-          thousand: (_yith_wcan_shortcodes4 = yith_wcan_shortcodes.currency_format) === null || _yith_wcan_shortcodes4 === void 0 ? void 0 : _yith_wcan_shortcodes4.thousand,
+          symbol: (_yith_wcan_shortcodes3 = yith_wcan_shortcodes.currency_format) === null || _yith_wcan_shortcodes3 === void 0 ? void 0 : _yith_wcan_shortcodes3.symbol,
+          decimal: (_yith_wcan_shortcodes4 = yith_wcan_shortcodes.currency_format) === null || _yith_wcan_shortcodes4 === void 0 ? void 0 : _yith_wcan_shortcodes4.decimal,
+          thousand: (_yith_wcan_shortcodes5 = yith_wcan_shortcodes.currency_format) === null || _yith_wcan_shortcodes5 === void 0 ? void 0 : _yith_wcan_shortcodes5.thousand,
           precision: 0,
-          format: (_yith_wcan_shortcodes5 = yith_wcan_shortcodes.currency_format) === null || _yith_wcan_shortcodes5 === void 0 ? void 0 : _yith_wcan_shortcodes5.format
+          format: (_yith_wcan_shortcodes6 = yith_wcan_shortcodes.currency_format) === null || _yith_wcan_shortcodes6 === void 0 ? void 0 : _yith_wcan_shortcodes6.format
         });
       }
       return price;

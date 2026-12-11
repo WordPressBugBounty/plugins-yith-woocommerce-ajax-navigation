@@ -22,8 +22,8 @@
 if ( ! defined( 'YITH_WCAN' ) ) {
 	exit;
 } // Exit if accessed directly
-?>
 
+?>
 <div class="yith-wcan-admin-no-post" <?php echo $hide ? 'style="display: none;"' : ''; ?> >
 	<?php if ( $show_icon ) : ?>
 		<img src="<?php echo esc_url( YITH_WCAN_URL ); ?>assets/images/empty-preset.svg" alt="<?php echo esc_attr_x( 'Empty preset', 'Alt text for empty preset image', 'yith-woocommerce-ajax-navigation' ); ?>">
@@ -41,9 +41,7 @@ if ( ! defined( 'YITH_WCAN' ) ) {
 		<?php endif; ?>
 
 		<?php if ( ! empty( $button_label ) ) : ?>
-			<a class="yith-add-button button-primary <?php echo $button_class ? esc_attr( $button_class ) : ''; ?>" href="<?php echo $button_url ? esc_url( $button_url ) : '#'; ?>">
-				<?php echo esc_html( $button_label ); ?>
-			</a>
+			<a class="yith-add-button button-primary <?php echo $button_class ? esc_attr( $button_class ) : ''; ?>" href="<?php echo $button_url ? esc_url( $button_url ) : '#'; ?>"><?php echo esc_html( $button_label ); ?></a>
 		<?php endif; ?>
 	</p>
 </div>

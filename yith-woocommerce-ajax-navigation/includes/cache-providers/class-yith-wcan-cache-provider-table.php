@@ -115,7 +115,7 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Provider_Table' ) ) {
 				DELETE FROM {$wpdb->prefix}{$table_name} WHERE version <> %s OR expiration < NOW()
 			EOQ;
 
-			$wpdb->query( $wpdb->prepare( $query, $cache_version ) );
+			$wpdb->query( $wpdb->prepare( $query, $cache_version ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 		}
 
 		/**
@@ -131,7 +131,7 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Provider_Table' ) ) {
 				TRUNCATE TABLE {$wpdb->prefix}{$table_name}
 			EOQ;
 
-			$wpdb->query( $query );
+			$wpdb->query( $query ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 		}
 
 		/**
@@ -196,7 +196,11 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Provider_Table' ) ) {
 		}
 
 		/**
+		 * Check whether the group is indexed
 		 *
+		 * @param string $group Group.
+		 *
+		 * @return bool
 		 */
 		protected static function is_indexed_group( $group ) {
 			$value = static::$store[ $group ];
@@ -224,6 +228,8 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Provider_Table' ) ) {
 		 * Method that reads a cache group from database.
 		 *
 		 * @param string $group Cache group name.
+		 * @param int    $index Index.
+		 *
 		 * @return mixed Cache value.
 		 */
 		protected static function read( $group, $index = null ) {
@@ -232,18 +238,18 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Provider_Table' ) ) {
 			$table_name    = self::TABLE;
 			$cache_version = WC_Cache_Helper::get_transient_version( 'product' );
 			$query         = <<<EOQ
-				SELECT value 
+				SELECT value
 				FROM {$wpdb->prefix}{$table_name}
 				WHERE `group` = %s AND `version` = %s AND `expiration` > NOW() AND `index` = %s
 				LIMIT 1
 			EOQ;
-			$query_args   = array(
+			$query_args    = array(
 				self::get_group_name( $group ),
 				$cache_version,
-				$index ?: ''
+				$index ?: '', // phpcs:ignore Universal.Operators.DisallowShortTernary.Found
 			);
 
-			$result = $wpdb->get_var( $wpdb->prepare( $query, $query_args ) );
+			$result = $wpdb->get_var( $wpdb->prepare( $query, $query_args ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 
 			return $result ? maybe_unserialize( $result ) : false;
 		}
@@ -253,6 +259,8 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Provider_Table' ) ) {
 		 *
 		 * @param string $group Cache group name.
 		 * @param mixed  $value Value to store in cache.
+		 * @param int    $index Index.
+		 *
 		 * @return bool Status of the operation.
 		 */
 		protected static function update( $group, $value, $index = null ) {
@@ -265,12 +273,12 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Provider_Table' ) ) {
 			$table_name    = self::TABLE;
 			$cache_version = WC_Cache_Helper::get_transient_version( 'product' );
 
-			return ! ! $wpdb->replace(
+			return (bool) $wpdb->replace( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 				"{$wpdb->prefix}{$table_name}",
 				array(
 					'group'      => self::get_group_name( $group ),
 					'version'    => $cache_version,
-					'index'      => $index ?: '',
+					'index'      => $index ?: '', // phpcs:ignore Universal.Operators.DisallowShortTernary.Found
 					'value'      => maybe_serialize( $value ),
 					'expiration' => time() + self::get_group_duration( $group ),
 				),
@@ -279,7 +287,7 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Provider_Table' ) ) {
 					'%s',
 					'%s',
 					'%s',
-					'FROM_UNIXTIME( %d )'
+					'FROM_UNIXTIME( %d )',
 				)
 			);
 		}
@@ -288,6 +296,8 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Provider_Table' ) ) {
 		 * Deletes a cache value from database for a specific cache group.
 		 *
 		 * @param string $group Cache group name.
+		 * @param int    $index Index.
+		 *
 		 * @return bool Status of the operation.
 		 */
 		protected static function delete( $group, $index = null ) {
@@ -296,12 +306,12 @@ if ( ! class_exists( 'YITH_WCAN_Cache_Provider_Table' ) ) {
 			$table_name    = self::TABLE;
 			$cache_version = WC_Cache_Helper::get_transient_version( 'product' );
 
-			return ! ! $wpdb->delete(
+			return (bool) $wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 				"{$wpdb->prefix}{$table_name}",
 				array(
 					'group'   => self::get_group_name( $group ),
 					'version' => $cache_version,
-					'index'   => $index ?: '',
+					'index'   => $index ?: '', // phpcs:ignore Universal.Operators.DisallowShortTernary.Found
 				)
 			);
 		}

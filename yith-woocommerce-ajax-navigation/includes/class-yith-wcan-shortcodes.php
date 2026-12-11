@@ -18,6 +18,7 @@ if ( ! class_exists( 'YITH_WCAN_Shortcodes' ) ) {
 	 * Shortcodes classes
 	 */
 	class YITH_WCAN_Shortcodes {
+
 		/**
 		 * A list of available plugin shortcodes
 		 *

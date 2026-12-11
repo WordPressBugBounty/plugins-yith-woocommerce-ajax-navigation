@@ -18,13 +18,6 @@ if ( ! class_exists( 'YITH_WCAN' ) ) {
 	 * @since 1.0.0
 	 */
 	class YITH_WCAN {
-		/**
-		 * Plugin version
-		 *
-		 * @var string
-		 * @since 1.0.0
-		 */
-		public $version;
 
 		/**
 		 * Frontend object
@@ -75,8 +68,6 @@ if ( ! class_exists( 'YITH_WCAN' ) ) {
 		 * @since 1.0.0
 		 */
 		public function __construct() {
-			$this->version = YITH_WCAN_VERSION;
-
 			// install plugin.
 			$this->install();
 
@@ -279,20 +270,23 @@ if ( ! class_exists( 'YITH_WCAN' ) ) {
 		protected function get_compatible_plugins() {
 			if ( empty( $this->supported_plugins ) ) {
 				$this->supported_plugins = array(
-					'ultimate-member'          => array(
+					'ultimate-member'              => array(
 						'check' => array( 'class_exists', array( 'UM_API' ) ),
 					),
-					'qtranslate-x'             => array(
+					'qtranslate-x'                 => array(
 						'check' => array( 'class_exists', array( 'QTX_Translator' ) ),
 					),
-					'wpml'                     => array(
+					'wpml'                         => array(
 						'check' => array( 'class_exists', array( 'Sitepress' ) ),
 					),
-					'yith-woocommerce-booking' => array(
+					'yith-woocommerce-booking'     => array(
 						'check' => array( 'class_exists', array( 'YITH_WCBK' ) ),
 					),
 					'yith-woocommerce-colors-label-variations' => array(
 						'check' => array( 'class_exists', array( 'YITH_WCCL' ) ),
+					),
+					'yith-woocommerce-ajax-search' => array(
+						'check' => array( 'class_exists', array( 'YITH_WCAS' ) ),
 					),
 				);
 			}
@@ -339,7 +333,7 @@ if ( ! function_exists( 'YITH_WCAN' ) ) {
 	 * @return YITH_WCAN
 	 * @since 4.0.0
 	 */
-	function YITH_WCAN() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Universal.Files.SeparateFunctionsFromOO
+	function YITH_WCAN() { // phpcs:ignore Universal.Files.SeparateFunctionsFromOO.Mixed, WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
 		return YITH_WCAN::instance();
 	}
 }

@@ -162,6 +162,7 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 		 */
 		public function the_posts( $posts, $query = false ) {
 			global $wp_query;
+
 			$queried_object = $wp_query instanceof WP_Query ? $wp_query->get_queried_object() : false;
 
 			/**
@@ -185,7 +186,7 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 
 				$wp_theme      = wp_get_theme();
 				$template_name = $wp_theme->get_template();
-				$theme_version = $wp_theme->Version; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+				$theme_version = $wp_theme->get( 'Version' );
 
 				/**
 				 * Support for Flatsome Theme lower then 3.6.0
@@ -325,8 +326,10 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 
 			$_chosen_attributes  = YITH_WCAN()->get_layered_nav_chosen_attributes();
 			$is_product_taxonomy = false;
+
 			if ( is_product_taxonomy() ) {
 				global $wp_query;
+
 				$queried_object      = $wp_query instanceof WP_Query ? $wp_query->get_queried_object() : false;
 				$is_product_taxonomy = false;
 
@@ -340,7 +343,6 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 			}
 
 			if ( count( $_chosen_attributes ) > 0 ) {
-
 				$matched_products   = array(
 					'and' => array(),
 					'or'  => array(),
@@ -356,7 +358,6 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 
 					if ( count( $data['terms'] ) > 0 ) {
 						foreach ( $data['terms'] as $value ) {
-
 							$args = array(
 								'post_type'        => 'product',
 								'numberposts'      => - 1,
@@ -395,7 +396,6 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 							$post_ids = apply_filters( 'woocommerce_layered_nav_query_post_ids', get_posts( $args ), $args, $attribute, $value );
 
 							if ( ! is_wp_error( $post_ids ) ) {
-
 								if ( count( $matched_products_from_attribute ) > 0 || $filtered ) {
 									$matched_products_from_attribute = 'or' === $data['query_type'] ? array_merge( $post_ids, $matched_products_from_attribute ) : array_intersect( $post_ids, $matched_products_from_attribute );
 								} else {
@@ -426,7 +426,6 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 				}
 
 				if ( $filtered ) {
-
 					$this->layered_nav_post__in   = $results;
 					$this->layered_nav_post__in[] = 0;
 
@@ -439,7 +438,6 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 					}
 				}
 			} else {
-
 				$args = array(
 					'post_type'        => 'product',
 					'numberposts'      => - 1,
@@ -455,10 +453,8 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 					$args['tax_query'][] = $is_product_taxonomy;
 				}
 
-				// phpcs:disable WordPress.Security.NonceVerification.Recommended
-				$min_price = isset( $_GET['min_price'] ) ? (float) $_GET['min_price'] : false;
-				$max_price = isset( $_GET['max_price'] ) ? (float) $_GET['max_price'] : false;
-				// phpcs:enable WordPress.Security.NonceVerification.Recommended
+				$min_price = isset( $_GET['min_price'] ) ? (float) $_GET['min_price'] : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				$max_price = isset( $_GET['max_price'] ) ? (float) $_GET['max_price'] : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 				if ( $min_price && $max_price ) {
 					$args['meta_query'][] = array(
@@ -570,7 +566,7 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 			 */
 			$classes[] = apply_filters( 'yith_wcan_body_class', 'yith-wcan-free' );
 
-			if ( YITH_WCAN_Query()->is_filtered() || yith_wcan_can_be_displayed() && yit_is_filtered_uri() ) {
+			if ( YITH_WCAN_Query()->is_filtered() || ( yith_wcan_can_be_displayed() && yit_is_filtered_uri() ) ) {
 				$classes[] = 'filtered';
 			}
 
@@ -587,7 +583,7 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 			$enable_seo   = 'yes' === yith_wcan_get_option( 'yith_wcan_enable_seo' );
 			$meta_options = yith_wcan_get_option( 'yith_wcan_seo_value', 'noindex-follow' );
 
-			if ( $enable_seo && 'disabled' !== $meta_options && ( YITH_WCAN_Query()->is_filtered() || yith_wcan_can_be_displayed() && yit_is_filtered_uri() ) ) {
+			if ( $enable_seo && 'disabled' !== $meta_options && ( YITH_WCAN_Query()->is_filtered() || ( yith_wcan_can_be_displayed() && yit_is_filtered_uri() ) ) ) {
 				$meta_options = explode( '-', $meta_options );
 
 				foreach ( $meta_options as $directive ) {
@@ -619,8 +615,9 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 				return;
 			}
 
-			if ( $enable_seo && 'disabled' !== $meta_options && ( YITH_WCAN_Query()->is_filtered() || yith_wcan_can_be_displayed() && yit_is_filtered_uri() ) ) {
+			if ( $enable_seo && 'disabled' !== $meta_options && ( YITH_WCAN_Query()->is_filtered() || ( yith_wcan_can_be_displayed() && yit_is_filtered_uri() ) ) ) {
 				$content = str_replace( '-', ', ', $meta_options );
+
 				?>
 				<meta name="robots" content="<?php echo esc_attr( $content ); ?>">
 				<?php
@@ -689,17 +686,17 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 						'yith_wcan_frontend_theme_support',
 						array(
 							/* === Avada Theme Support === */
-							'avada'              => array(
+							'avada'    => array(
 								'is_enabled' => class_exists( 'Avada' ),
 								'sort_count' => 'ul.sort-count.order-dropdown',
 							),
 							/* Flatsome Theme Support */
-							'flatsome'           => array(
+							'flatsome' => array(
 								'is_enabled'        => function_exists( 'flatsome_option' ),
 								'lazy_load_enabled' => get_theme_mod( 'lazy_load_images' ),
 							),
 							/* === YooThemes Theme Support === */
-							'yootheme'           => array(
+							'yootheme' => array(
 								'is_enabled' => 'yootheme' === $current_template,
 							),
 						)
@@ -846,7 +843,7 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 						'background' => '#FFFFFF',
 						'accent'     => $default_accent_color,
 					),
-					'callback' => function( $raw_value ) {
+					'callback' => function ( $raw_value ) {
 						// register accent color as rgb component, to be used in rgba() function.
 						$accent = $raw_value['accent'];
 
@@ -862,13 +859,13 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 				'color_swatches_style' => array(
 					'default'  => 'round',
 					'variable' => 'color_swatches_border_radius',
-					'callback' => function( $raw_value ) {
+					'callback' => function ( $raw_value ) {
 						return 'round' === $raw_value ? '100%' : '5px';
 					},
 				),
 				'color_swatches_size'  => array(
 					'default'  => '30',
-					'callback' => function( $raw_value ) {
+					'callback' => function ( $raw_value ) {
 						return $raw_value . 'px';
 					},
 				),
@@ -959,10 +956,14 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 			switch ( $reset_button_position ) {
 				case 'before_filters':
 					add_action( 'yith_wcan_before_preset_filters', array( $this, 'reset_button' ) );
+
 					break;
+
 				case 'after_filters':
 					add_action( 'yith_wcan_after_preset_filters', array( $this, 'reset_button' ) );
+
 					break;
+
 				case 'before_products':
 					$locations = $this->get_before_product_locations( 2 );
 
@@ -973,9 +974,12 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 					foreach ( $locations as $location ) {
 						add_action( $location['hook'], array( $this, 'reset_button' ), $location['priority'] );
 					}
+
 					break;
+
 				case 'after_active_labels':
 					add_action( 'yith_wcan_after_active_filters', array( $this, 'reset_button' ) );
+
 					break;
 			}
 		}
@@ -987,7 +991,7 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 		 *
 		 * @return void
 		 */
-		public function reset_button( $preset = false ) {
+		public function reset_button( $preset = false ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
 			if ( ! YITH_WCAN_Query()->is_filtered() ) {
 				return;
 			}
@@ -1029,7 +1033,8 @@ if ( ! class_exists( 'YITH_WCAN_Frontend' ) ) {
 		 * @return string Base url for filters.
 		 */
 		public function get_base_url( $base_url = '' ) {
-			$base_url = ! ! $base_url ? $base_url : get_pagenum_link(); // remove page param.
+			// remove page param.
+			$base_url = $base_url ?: get_pagenum_link(); // phpcs:ignore Universal.Operators.DisallowShortTernary.Found
 			$base_url = preg_replace( '/\?.*/', '', $base_url ); // remove query string.
 			$base_url = trailingslashit( $base_url ); // add trailing slash.
 

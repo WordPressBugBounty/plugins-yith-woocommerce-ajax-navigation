@@ -27,8 +27,8 @@ if ( ! defined( 'YITH_WCAN' ) ) {
  * @return string
  */
 $button_class = apply_filters( 'yith_wcan_filter_reset_button_class', 'btn btn-primary yith-wcan-reset-filters reset-filters' );
-?>
 
+?>
 <button class="<?php echo esc_attr( $button_class ); ?>">
 	<?php
 	/**

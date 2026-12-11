@@ -51,7 +51,7 @@ if ( ! class_exists( 'YITH_WCAN_Booking_Compatibility' ) ) {
 				return $post_in;
 			}
 
-			if ( ! function_exists('yith_wcbk_search_booking_products') ) {
+			if ( ! function_exists( 'yith_wcbk_search_booking_products' ) ) {
 				return $post_in;
 			}
 

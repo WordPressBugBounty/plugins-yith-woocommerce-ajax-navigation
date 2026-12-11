@@ -7,6 +7,10 @@
  * @version 4.0.0
  */
 
+if ( ! defined( 'YITH_WCAN' ) ) {
+	exit;
+} // Exit if accessed directly
+
 $supported_taxonomies = YITH_WCAN_Query::instance()->get_supported_taxonomies();
 $taxonomy_options     = array();
 $taxonomy_details     = array();

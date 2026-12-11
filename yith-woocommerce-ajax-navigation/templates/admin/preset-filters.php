@@ -16,8 +16,8 @@
 if ( ! defined( 'YITH_WCAN' ) ) {
 	exit;
 } // Exit if accessed directly
-?>
 
+?>
 <div class="preset-filters-wrapper">
 	<h4><?php echo esc_html_x( 'Filters of this preset', '[Admin] Label in new preset page', 'yith-woocommerce-ajax-navigation' ); ?></h4>
 
@@ -40,12 +40,13 @@ if ( ! defined( 'YITH_WCAN' ) ) {
 			if ( $show_more ) {
 				$filters = array_slice( $filters, 0, YITH_WCAN_Presets::FILTERS_PER_PAGE, true );
 			}
+
 			$filter_key = 0;
 
 			foreach ( $filters as $filter ) :
 				$filter_id = $filter->get_id();
 				include YITH_WCAN_DIR . 'templates/admin/preset-filter.php';
-				$filter_key++;
+				++$filter_key;
 			endforeach;
 		endif;
 		?>

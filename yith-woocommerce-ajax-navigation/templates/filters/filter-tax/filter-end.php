@@ -17,8 +17,8 @@
 if ( ! defined( 'YITH_WCAN' ) ) {
 	exit;
 } // Exit if accessed directly
-?>
 
+?>
 <?php if ( 'select' === $filter->get_filter_design() ) : ?>
 	</select><!-- .filter-dropdown -->
 <?php else : ?>

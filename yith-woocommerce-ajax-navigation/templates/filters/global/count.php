@@ -18,8 +18,6 @@
 if ( ! defined( 'YITH_WCAN' ) ) {
 	exit;
 } // Exit if accessed directly
-?>
 
-<small class="item-count">
-	<?php echo esc_html( sprintf( '(%d)', $count ) ); ?>
-</small>
+?>
+<small class="item-count"><?php echo esc_html( sprintf( '(%d)', $count ) ); ?></small>

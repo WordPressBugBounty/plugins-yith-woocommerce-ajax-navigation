@@ -18,6 +18,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets_Factory' ) ) {
 	 * Preset factory class.
 	 */
 	class YITH_WCAN_Presets_Factory {
+
 		/**
 		 * Retrieve a specific preset from ID or slug
 		 *
@@ -30,6 +31,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets_Factory' ) ) {
 				return new YITH_WCAN_Preset( $preset );
 			} catch ( Exception $e ) {
 				wc_caught_exception( $e, __FUNCTION__, func_get_args() );
+
 				return false;
 			}
 		}
@@ -69,6 +71,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets_Factory' ) ) {
 				return apply_filters( 'yith_wcan_preset_count_query', $result, $args );
 			} catch ( Exception $e ) {
 				wc_caught_exception( $e, __FUNCTION__, func_get_args() );
+
 				return 0;
 			}
 		}
@@ -117,6 +120,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets_Factory' ) ) {
 				return apply_filters( 'yith_wcan_preset_query', $results, $args );
 			} catch ( Exception $e ) {
 				wc_caught_exception( $e, __FUNCTION__, func_get_args() );
+
 				return false;
 			}
 		}
@@ -142,6 +146,7 @@ if ( ! class_exists( 'YITH_WCAN_Presets_Factory' ) ) {
 				return apply_filters( 'yith_wcan_preset_list', $results );
 			} catch ( Exception $e ) {
 				wc_caught_exception( $e, __FUNCTION__, func_get_args() );
+
 				return false;
 			}
 		}

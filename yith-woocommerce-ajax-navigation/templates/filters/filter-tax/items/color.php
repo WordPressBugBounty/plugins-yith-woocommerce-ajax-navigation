@@ -29,10 +29,10 @@
 if ( ! defined( 'YITH_WCAN' ) ) {
 	exit;
 } // Exit if accessed directly
-?>
 
+?>
 <li class="filter-item color <?php echo $filter->is_term_active( $term ) ? 'active' : ''; ?> <?php echo esc_attr( $additional_classes ); ?>">
-	<a href="<?php echo esc_url( $filter->get_term_url( $term ) ); ?>" <?php yith_wcan_add_rel_nofollow_to_url( true, true ); ?> role="button" data-term-id="<?php echo esc_attr( $term->term_id ); ?>" data-term-slug="<?php echo esc_attr( yith_wcan_esc_term_slug( $term->slug ) ); ?>" <?php echo ! empty( $tooltip ) ? 'data-title="' . esc_attr( $tooltip ) . '"' : ''; ?>>
+	<a href="<?php echo esc_url( $filter->get_term_url( $term ) ); ?>" <?php yith_wcan_add_rel_nofollow_to_url( true, true ); ?> data-term-id="<?php echo esc_attr( $term->term_id ); ?>" data-term-slug="<?php echo esc_attr( yith_wcan_esc_term_slug( $term->slug ) ); ?>" <?php echo ! empty( $tooltip ) ? 'data-title="' . esc_attr( $tooltip ) . '"' : ''; ?> >
 		<?php if ( 'image' === $mode && ! empty( $image ) ) : ?>
 			<span class="term-image">
 				<?php
@@ -46,7 +46,7 @@ if ( ! defined( 'YITH_WCAN' ) ) {
 				 *
 				 * @return string
 				 */
-				echo wp_get_attachment_image( $image, apply_filters( 'yith_wcan_filter_tax_color_image_size', 'thumbnail', $filter ), false, apply_filters( 'yith_wcan_filter_tax_color_image_attr', array(), $filter ) );
+				echo wp_get_attachment_image( $image, apply_filters( 'yith_wcan_filter_tax_color_image_size', 'thumbnail', $filter ), false, apply_filters( 'yith_wcan_filter_tax_color_image_attr', array( 'alt' => $term->name ), $filter ) );
 				?>
 			</span>
 		<?php endif; ?>
@@ -60,14 +60,14 @@ if ( ! defined( 'YITH_WCAN' ) ) {
 		<?php if ( ! empty( $label ) ) : ?>
 			<span class="term-label">
 				<?php echo esc_html( $label ); ?>
-				<?php echo $filter->render_term_count( $term, $count ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo wp_kses_post( $filter->render_term_count( $term, $count ) ); ?>
 			</span>
 		<?php endif; ?>
 	</a>
 
 	<?php
 	if ( isset( $children ) ) {
-		echo $filter->render_hierarchy( $children ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo wp_kses_post( $filter->render_hierarchy( $children ) );
 	}
 	?>
 </li>

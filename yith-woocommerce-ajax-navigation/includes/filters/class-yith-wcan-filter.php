@@ -215,10 +215,9 @@ if ( ! class_exists( 'YITH_WCAN_Filter' ) ) {
 		/**
 		 * Get type for the filter
 		 *
-		 * @param string $context Context of the operation.
 		 * @return string Type of the filter.
 		 */
-		public function get_type( $context = 'view' ) {
+		public function get_type() {
 			return $this->type;
 		}
 
@@ -353,7 +352,7 @@ if ( ! class_exists( 'YITH_WCAN_Filter' ) ) {
 		 * @return bool Whether filter has any term
 		 */
 		public function has_terms( $context = 'view' ) {
-			return ! ! $this->get_terms( 'ids', $context );
+			return (bool) $this->get_terms( 'ids', $context );
 		}
 
 		/**
@@ -389,12 +388,12 @@ if ( ! class_exists( 'YITH_WCAN_Filter' ) ) {
 		 */
 		public static function get_default_term_options( $context = 'view' ) {
 			$default = array(
-				'label'     => '',
-				'tooltip'   => '',
-				'color_1'   => '',
-				'color_2'   => '',
-				'image'     => '',
-				'mode'      => 'color',
+				'label'   => '',
+				'tooltip' => '',
+				'color_1' => '',
+				'color_2' => '',
+				'image'   => '',
+				'mode'    => 'color',
 			);
 
 			if ( 'edit' === $context ) {
@@ -463,6 +462,7 @@ if ( ! class_exists( 'YITH_WCAN_Filter' ) ) {
 					}
 
 					return $terms;
+
 				case 'id=>parent':
 				case 'id=>name':
 				case 'id=>slug':
@@ -489,6 +489,7 @@ if ( ! class_exists( 'YITH_WCAN_Filter' ) ) {
 
 					if ( ! $this->use_all_terms() && $term_ids ) {
 						$sorted_terms = array();
+
 						foreach ( $term_ids as $term_id ) {
 							if ( ! isset( $terms[ $term_id ] ) ) {
 								continue;
@@ -501,6 +502,7 @@ if ( ! class_exists( 'YITH_WCAN_Filter' ) ) {
 					}
 
 					return $terms;
+
 				case 'id=>options':
 					if ( ! $this->use_all_terms() ) {
 						return $terms;
@@ -580,6 +582,7 @@ if ( ! class_exists( 'YITH_WCAN_Filter' ) ) {
 					)
 				);
 			}
+
 			return $term_options;
 		}
 
@@ -781,7 +784,7 @@ if ( ! class_exists( 'YITH_WCAN_Filter' ) ) {
 		 * @return bool Whether current filter has price ranges or not
 		 */
 		public function has_price_ranges( $context = 'view' ) {
-			return ! ! $this->get_price_ranges( $context );
+			return (bool) $this->get_price_ranges( $context );
 		}
 
 		/**
@@ -1404,7 +1407,7 @@ if ( ! class_exists( 'YITH_WCAN_Filter' ) ) {
 
 			if ( ! empty( $ranges ) && is_array( $ranges ) ) {
 				foreach ( $ranges as $range_id => $range ) {
-					if ( empty( $range['max'] ) && empty( $range['unlimited'] ) || $range['min'] === $range['max'] ) {
+					if ( ( empty( $range['max'] ) && empty( $range['unlimited'] ) ) || $range['min'] === $range['max'] ) {
 						continue;
 					}
 

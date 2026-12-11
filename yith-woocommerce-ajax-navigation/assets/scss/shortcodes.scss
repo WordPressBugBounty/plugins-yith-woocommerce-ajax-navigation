@@ -27,6 +27,14 @@ $z-index: 1001; // value is this high since modal must be on top of Proteo's sti
 	cursor: pointer;
 	position: relative;
 
+	& {
+		@keyframes loading__animation {
+			to {
+				transform: translateX(100%);
+			}
+		}
+	}
+
 	&:after {
 		background-size: 100% auto;
 		content: '';
@@ -167,19 +175,13 @@ $z-index: 1001; // value is this high since modal must be on top of Proteo's sti
 		top: 0;
 		transform: translateX(-100%);
 	}
-
-	@keyframes loading__animation {
-		to {
-			transform:translateX( 100% );
-		}
-	}
 }
 
 @mixin single_column( $columns_number ) {
 	display: inline-block;
 	margin: 0 5px 10px;
 	vertical-align: top;
-	width: calc(#{calc( 100 / $columns_number )}% - 10px);
+	width: calc(#{calc( 100% / $columns_number )} - 10px);
 }
 
 @mixin columns {
@@ -202,6 +204,16 @@ $z-index: 1001; // value is this high since modal must be on top of Proteo's sti
 		}
 	}
 
+  	fieldset{
+    	border:none;
+    	margin:0;
+    	padding: 0;
+
+		legend{
+      		display:none;
+    	}
+  	}
+
 	.yith-wcan-filter {
 		margin-bottom: 30px;
 
@@ -219,6 +231,12 @@ $z-index: 1001; // value is this high since modal must be on top of Proteo's sti
 				&.collapsable.closed + .filter-content {
 					display: none;
 				}
+			}
+		}
+
+		.filter-content {
+			.show-more {
+				cursor: pointer;
 			}
 		}
 
@@ -377,7 +395,7 @@ $z-index: 1001; // value is this high since modal must be on top of Proteo's sti
 
 					.term-label {
 						display: block;
-						font-size: .6em;
+						font-size: .9em;
 						line-height: 1.4;
 						text-align: center;
 					}
@@ -466,10 +484,6 @@ $z-index: 1001; // value is this high since modal must be on top of Proteo's sti
 
 							&:hover {
 								color: var( --yith-wcan-anchors_style_text_hover, $default-accent );
-							}
-
-							&.active {
-
 							}
 						}
 

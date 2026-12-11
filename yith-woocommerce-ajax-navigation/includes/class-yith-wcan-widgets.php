@@ -18,6 +18,7 @@ if ( ! class_exists( 'YITH_WCAN_Widgets' ) ) {
 	 * Widgets classes
 	 */
 	class YITH_WCAN_Widgets {
+
 		/**
 		 * A list of available plugin widgets
 		 *

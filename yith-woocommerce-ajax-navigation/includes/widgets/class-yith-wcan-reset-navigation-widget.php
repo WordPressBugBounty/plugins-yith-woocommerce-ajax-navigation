@@ -69,6 +69,7 @@ if ( ! class_exists( 'YITH_WCAN_Reset_Navigation_Widget' ) ) {
 		 */
 		public function widget( $args, $instance ) {
 			global $wp_query;
+
 			$_chosen_attributes = YITH_WCAN()->get_layered_nav_chosen_attributes();
 
 			/**
@@ -80,7 +81,7 @@ if ( ! class_exists( 'YITH_WCAN_Reset_Navigation_Widget' ) ) {
 			 * @var $before_title string
 			 * @var $after_title string
 			 */
-			extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
+			extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract
 
 			$_attributes_array = yit_wcan_get_product_taxonomy();
 			$request           = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -137,7 +138,7 @@ if ( ! class_exists( 'YITH_WCAN_Reset_Navigation_Widget' ) ) {
 				}
 
 				if ( is_search() && isset( $request['s'] ) && isset( $request['post_type'] ) ) {
-					$s    = urlencode( sanitize_text_field( wp_unslash( $request['s'] ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.urlencode_urlencode
+					$s    = sanitize_text_field( wp_unslash( $request['s'] ) );
 					$link = add_query_arg(
 						array(
 							's'         => $s,
@@ -149,28 +150,28 @@ if ( ! class_exists( 'YITH_WCAN_Reset_Navigation_Widget' ) ) {
 
 				$link = apply_filters( 'yith_woocommerce_reset_filter_link', $link );
 
-				echo $before_widget; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo wp_kses_post( $before_widget );
 
 				if ( $title ) {
-					echo $before_title . esc_html( $title ) . $after_title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo wp_kses_post( $before_title . $title . $after_title );
 				}
 
 				$button_class = apply_filters( 'yith_wcan_reset_navigation_button_class', 'yith-wcan-reset-navigation button' );
 				$rel_nofollow = yith_wcan_add_rel_nofollow_to_url( true );
 
 				echo '<div class="yith-wcan">';
-				echo '<a ' . $rel_nofollow . ' class="' . esc_attr( $button_class ) . '" href="' . esc_url( $link ) . '">' . esc_html( $label ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<a ' . esc_attr( $rel_nofollow ) . ' class="' . esc_attr( $button_class ) . '" href="' . esc_url( $link ) . '">' . esc_html( $label ) . '</a>';
 				echo '</div>';
 
-				echo $after_widget; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo wp_kses_post( $after_widget );
 			} else {
 				if ( strpos( $before_widget, '<!--widget' ) !== 0 ) {
 					$before_widget = str_replace( '>', ' style="display:none">', $before_widget );
 				}
 
 				// print empty widget.
-				echo $before_widget; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				echo $after_widget; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo wp_kses_post( $before_widget );
+				echo wp_kses_post( $after_widget );
 			}
 		}
 
@@ -220,6 +221,5 @@ if ( ! class_exists( 'YITH_WCAN_Reset_Navigation_Widget' ) ) {
 
 			return $instance;
 		}
-
 	}
 }

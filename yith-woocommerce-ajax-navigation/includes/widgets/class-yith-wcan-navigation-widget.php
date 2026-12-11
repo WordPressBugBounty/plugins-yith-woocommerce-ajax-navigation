@@ -49,7 +49,9 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 				'width'  => 400,
 				'height' => 350,
 			);
+
 			add_action( 'wp_ajax_yith_wcan_select_type', array( $this, 'ajax_print_terms' ) );
+
 			parent::__construct( 'yith-woo-ajax-navigation', _x( 'YITH AJAX Product Filter', '[Plugin Name] Admin: Widget Title', 'yith-woocommerce-ajax-navigation' ), $widget_ops, $control_ops );
 
 			/**
@@ -103,7 +105,7 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 			 * @var $before_title string
 			 * @var $after_title string
 			 */
-			extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
+			extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract
 
 			if ( apply_filters( 'yith_wcan_is_search', is_search() ) ) {
 				return;
@@ -150,12 +152,12 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 
 				$this->found = false;
 
-				echo $before_widget; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo wp_kses_post( $before_widget );
 
 				$title = html_entity_decode( apply_filters( 'widget_title', $title ) );
 
 				if ( ! empty( $title ) ) {
-					echo $before_title . wp_kses_post( $title ) . $after_title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo wp_kses_post( $before_title . $title . $after_title );
 				}
 
 				// Force found when option is selected - do not force found on taxonomy attributes.
@@ -166,7 +168,6 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 				}
 
 				if ( in_array( $display_type, apply_filters( 'yith_wcan_display_type_list', array( 'list' ) ), true ) ) {
-
 					$tree      = array();
 					$ancestors = yith_wcan_wp_get_terms(
 						array(
@@ -178,7 +179,6 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 					);
 
 					if ( ! empty( $ancestors ) && ! is_wp_error( $ancestors ) ) {
-
 						if ( 'product' === yith_wcan_get_option( 'yith_wcan_ajax_shop_terms_order', 'alphabetical' ) ) {
 							usort( $ancestors, 'yit_terms_sort' );
 						} elseif ( 'alphabetical' === yith_wcan_get_option( 'yith_wcan_ajax_shop_terms_order', 'alphabetical' ) ) {
@@ -209,10 +209,9 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 					echo '</ul>';
 				} elseif ( in_array( $display_type, apply_filters( 'yith_wcan_display_type_select', array( 'select' ) ), true ) ) {
 					$dropdown_label = apply_filters( 'yith_wcan_dropdown_label', __( 'Filters:', 'yith-woocommerce-ajax-navigation' ), $this, $instance, $instance['attribute'] );
+
 					?>
-
 					<a class="yit-wcan-select-open" href="#"><?php echo wp_kses_post( apply_filters( 'yith_wcan_dropdown_default_label', $dropdown_label, $this ) ); ?></a>
-
 					<?php
 					// Select display.
 					echo "<div class='yith-wcan-select-wrapper'>";
@@ -220,8 +219,8 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 					echo '<ul class="yith-wcan-select yith-wcan ' . esc_attr( $instance['extra_class'] ) . '">';
 
 					$this->found = false;
-					foreach ( $terms as $term ) {
 
+					foreach ( $terms as $term ) {
 						$_products_in_term = get_objects_in_term( $term->term_id, $taxonomy );
 						$option_is_set     = ( isset( $_chosen_attributes[ $taxonomy ] ) && $in_array_function( $term->$filter_term_field, $_chosen_attributes[ $taxonomy ]['terms'] ) );
 
@@ -256,10 +255,8 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 						$hide_count = ! empty( $instance['show_count'] ) && $instance['show_count'];
 						$show_count = apply_filters( "{$this->id}_show_product_count", ( $count && ! $hide_count ), $instance );
 
-						echo '<li ' . $class . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
-						echo ( $this->found || $option_is_set ) ? '<a ' . $rel_nofollow . ' data-type="select" href="' . esc_url( $link ) . '">' : '<span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
+						echo '<li ' . esc_attr( $class ) . '>';
+						echo ( $this->found || $option_is_set ) ? '<a ' . esc_attr( $rel_nofollow ) . ' data-type="select" href="' . esc_url( $link ) . '">' : '<span>';
 						echo wp_kses_post( $term->name );
 
 						if ( $this->found && apply_filters( 'yith_wcan_force_show_count', $show_count ) ) {
@@ -267,19 +264,16 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 						}
 
 						echo ( $this->found || $option_is_set ) ? '</a>' : '</span>';
-
 						echo '</li>';
 					}
 
 					echo '</ul>';
-
 					echo '</div>';
 				} elseif ( 'color' === $display_type ) {
 					// List display.
 					echo '<ul class="yith-wcan-color yith-wcan yith-wcan-group ' . esc_attr( $instance['extra_class'] ) . '">';
 
 					foreach ( $terms as $term ) {
-
 						// Get count based on current view - uses transients.
 						$_products_in_term = get_objects_in_term( apply_filters( 'yith_wcan_color_get_objects_in_term', $term->term_id, $taxonomy, $term ), $taxonomy );
 
@@ -331,18 +325,14 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 						if ( $color ) {
 							$li_style = apply_filters( "{$this->id}_li_style", 'background-color:' . $color . ';', $instance );
 
-							echo '<li ' . $class . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
-							echo ( $count > 0 || $option_is_set ) ? '<a ' . $rel_nofollow . ' style="' . esc_attr( $li_style ) . '" href="' . esc_url( $link ) . '" title="' . esc_attr( $term->name ) . '" >' : '<span class="yith-wcan-color-not-available" style="' . esc_attr( $li_style ) . ';" >'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
+							echo '<li ' . esc_attr( $class ) . '>';
+							echo ( $count > 0 || $option_is_set ) ? '<a ' . esc_attr( $rel_nofollow ) . ' style="' . esc_attr( $li_style ) . '" href="' . esc_url( $link ) . '" title="' . esc_attr( $term->name ) . '" >' : '<span class="yith-wcan-color-not-available" style="' . esc_attr( $li_style ) . ';" >';
 							echo wp_kses_post( $term->name );
-
 							echo ( $count > 0 || $option_is_set ) ? '</a>' : '</span>';
 						}
 					}
 
 					echo '</ul>';
-
 				} elseif ( 'label' === $display_type ) {
 					// List display.
 					echo '<ul class="yith-wcan-label yith-wcan yith-wcan-group ' . esc_attr( $instance['extra_class'] ) . '">';
@@ -390,18 +380,14 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 						}
 
 						if ( apply_filters( 'yith_wcan_filter_label_text', $label, $term, $taxonomy ) ) {
-
-							echo '<li ' . $class . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
-							echo ( $count > 0 || $option_is_set ) ? '<a ' . $rel_nofollow . ' title="' . esc_attr( $term->name ) . '" href="' . esc_url( $link ) . '">' : '<span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
+							echo '<li ' . esc_attr( $class ) . '>';
+							echo ( $count > 0 || $option_is_set ) ? '<a ' . esc_attr( $rel_nofollow ) . ' title="' . esc_attr( $term->name ) . '" href="' . esc_url( $link ) . '">' : '<span>';
 							echo wp_kses_post( $label );
-
 							echo ( $count > 0 || $option_is_set ) ? '</a>' : '</span>';
 						}
 					}
-					echo '</ul>';
 
+					echo '</ul>';
 				} else {
 					/**
 					 * DO_ACTION: yith_wcan_widget_display_$display_type
@@ -419,12 +405,12 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 					do_action( "yith_wcan_widget_display_{$display_type}", $args, $instance, $display_type, $terms, $taxonomy, $filter_term_field );
 				}
 
-				echo $after_widget; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo wp_kses_post( $after_widget );
 
 				if ( ! $this->found ) {
 					ob_end_clean();
 				} else {
-					echo ob_get_clean(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo wp_kses_post( ob_get_clean() );
 				}
 			}
 		}
@@ -459,8 +445,8 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 					'select' => __( 'Dropdown', 'yith-woocommerce-ajax-navigation' ),
 				)
 			);
-			?>
 
+			?>
 			<p>
 				<label>
 					<strong><?php esc_html_e( 'Title', 'yith-woocommerce-ajax-navigation' ); ?>:</strong><br/>
@@ -485,8 +471,8 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 			 * Can be used to inject custom fields into the form.
 			 */
 			do_action( 'yith_wcan_after_widget_type' );
-			?>
 
+			?>
 			<p>
 				<label for="<?php echo esc_attr( $this->get_field_id( 'query_type' ) ); ?>"><?php esc_html_e( 'Query Type:', 'yith-woocommerce-ajax-navigation' ); ?></label>
 				<select id="<?php echo esc_attr( $this->get_field_id( 'query_type' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'query_type' ) ); ?>">
@@ -626,6 +612,7 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 		 */
 		public function get_link_attributes( $term, $taxonomy, $current_filters = array(), $args = array() ) {
 			global $wp_query;
+
 			$queried_object     = $wp_query instanceof WP_Query ? $wp_query->get_queried_object() : false;
 			$_attributes_array  = yit_wcan_get_product_taxonomy();
 			$_chosen_attributes = YITH_WCAN()->get_layered_nav_chosen_attributes();
@@ -646,10 +633,10 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 			if ( $_chosen_attributes ) {
 				foreach ( $_chosen_attributes as $name => $data ) {
 					if ( $name !== $taxonomy ) {
-
 						// Exclude query arg for current term archive term.
 						while ( $in_array_function( $term->slug, $data['terms'] ) ) {
-							$key = array_search( $current_term, $data ); // phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict
+							$key = array_search( $current_term, $data, true );
+
 							if ( $key ) {
 								unset( $data['terms'][ $key ] );
 							}
@@ -681,7 +668,7 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 
 			// Product tag.
 			if ( isset( $request['product_tag'] ) ) {
-				$link = add_query_arg( 'product_tag', urlencode( sanitize_text_field( wp_unslash( $request['product_tag'] ) ) ), $link ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.urlencode_urlencode
+				$link = add_query_arg( 'product_tag', sanitize_text_field( wp_unslash( $request['product_tag'] ) ), $link );
 			} elseif ( is_product_tag() && $queried_object ) {
 				$link = add_query_arg( array( 'product_tag' => $queried_object->slug ), $link );
 			}
@@ -691,7 +678,7 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 				$brands = get_term_by( 'slug', sanitize_text_field( wp_unslash( $request[ $this->brand_taxonomy ] ) ), $this->brand_taxonomy );
 
 				if ( $brands instanceof WP_Term && $brands->term_id !== $term->term_id ) {
-					$link = add_query_arg( $this->brand_taxonomy, urlencode( $brands->slug ), $link ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.urlencode_urlencode
+					$link = add_query_arg( $this->brand_taxonomy, $brands->slug, $link );
 				}
 			} elseif ( is_tax( $this->brand_taxonomy ) && $queried_object ) {
 				$link = add_query_arg( array( $this->brand_taxonomy => $queried_object->slug ), $link );
@@ -700,7 +687,7 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 			// Product category.
 			if ( isset( $request['product_cat'] ) ) {
 				$categories_filter_operator = 'and' === $query_type ? '+' : ',';
-				$_chosen_categories         = explode( $categories_filter_operator, urlencode( sanitize_text_field( wp_unslash( $request['product_cat'] ) ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.urlencode_urlencode
+				$_chosen_categories         = explode( $categories_filter_operator, sanitize_text_field( wp_unslash( $request['product_cat'] ) ) );
 				$link                       = add_query_arg(
 					'product_cat',
 					implode( apply_filters( 'yith_wcan_categories_filter_operator', $categories_filter_operator, $display_type, $query_type ), $_chosen_categories ),
@@ -736,9 +723,11 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 						'source_id'  => sanitize_text_field( wp_unslash( $request['source_id'] ) ),
 						'source_tax' => sanitize_text_field( wp_unslash( $request['source_tax'] ) ),
 					);
+
 					if ( $queried_object instanceof WP_Term && isset( $request[ $queried_object->taxonomy ] ) ) {
 						$args[ $queried_object->taxonomy ] = sanitize_text_field( wp_unslash( $request[ $queried_object->taxonomy ] ) );
 					}
+
 					$link = add_query_arg( $query_args, $link );
 				}
 			}
@@ -791,7 +780,7 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 
 			// Search Arg.
 			if ( get_search_query() ) {
-				$link = add_query_arg( 's', urlencode( get_search_query() ), $link ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.urlencode_urlencode
+				$link = add_query_arg( 's', get_search_query(), $link );
 			}
 
 			// Post Type Arg.
@@ -822,10 +811,10 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 		 * @since  1.0.0
 		 */
 		public function ajax_print_terms() {
-			$type      = isset( $_POST['value'] ) ? sanitize_text_field( wp_unslash( $_POST['value'] ) ) : false;
-			$attribute = isset( $_POST['attribute'] ) ? sanitize_text_field( wp_unslash( $_POST['attribute'] ) ) : false;
-			$post_id   = isset( $_POST['id'] ) ? sanitize_text_field( wp_unslash( $_POST['id'] ) ) : false;
-			$name      = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : false;
+			$type      = isset( $_POST['value'] ) ? sanitize_text_field( wp_unslash( $_POST['value'] ) ) : false; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$attribute = isset( $_POST['attribute'] ) ? sanitize_text_field( wp_unslash( $_POST['attribute'] ) ) : false; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$post_id   = isset( $_POST['id'] ) ? sanitize_text_field( wp_unslash( $_POST['id'] ) ) : false; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$name      = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : false; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 
 			if ( ! $type ) {
 				wp_send_json_error();
@@ -891,6 +880,7 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 
 				if ( 'tags' === $instance['type'] ) {
 					$term_id = yit_wcan_localize_terms( $term->term_id, $taxonomy );
+
 					if ( 'exclude' === $instance['tags_list_query'] ) {
 						$echo = ! $in_array_function( $term_id, $exclude );
 					} elseif ( 'include' === $instance['tags_list_query'] ) {
@@ -903,7 +893,6 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 				$filter_by_tags_hierarchical = ( 'tags' === $terms_type_list && 'hierarchical' === $instance['display'] );
 
 				if ( $echo ) {
-
 					// Get count based on current view - uses transients.
 					$_products_in_term = get_objects_in_term( $term->term_id, $taxonomy );
 					$option_is_set     = ( isset( $_chosen_attributes[ $taxonomy ] ) && $in_array_function( $term->$filter_term_field, $_chosen_attributes[ $taxonomy ]['terms'] ) );
@@ -930,14 +919,14 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 
 					if ( $count > 0 || $option_is_set ) {
 						$to_print = true;
-						printf( '<li %s><a %s href="%s">%s</a>', $class, $rel_nofollow, esc_url( $link ), wp_kses_post( $term_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						printf( '<li %s><a %s href="%s">%s</a>', esc_attr( $class ), esc_attr( $rel_nofollow ), esc_url( $link ), wp_kses_post( $term_name ) );
 						$li_printed = true;
 					} else {
 						$to_print = apply_filters( 'yith_wcan_show_no_products_attributes', ( ! $filter_by_tags_hierarchical && 'and' !== $query_type ), $count, $term );
 						$class    = apply_filters( 'yith_wcan_list_type_empty_filter_class', $class );
 
 						if ( $to_print ) {
-							printf( '<li %s><span>%s</span>', $class, wp_kses_post( $term_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							printf( '<li %s><span>%s</span>', esc_attr( $class ), wp_kses_post( $term_name ) );
 							$li_printed = true;
 						}
 					}
@@ -957,7 +946,7 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 				if ( ! empty( $term_ids ) && is_array( $term_ids ) ) {
 					echo '<ul class="yith-child-terms level-' . esc_attr( $level ) . '">';
 					$temp_level = $level;
-					$temp_level ++;
+					++$temp_level;
 					$this->get_list_html( $term_ids, $taxonomy, $query_type, $display_type, $instance, $terms_type_list, $current_term, $args, $is_child_class, $is_parent_class, $is_chosen_class, $temp_level, $filter_term_field, $rel_nofollow );
 					echo '</ul>';
 				}

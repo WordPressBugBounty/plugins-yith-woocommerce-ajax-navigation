@@ -429,7 +429,7 @@ if ( ! class_exists( 'YITH_WCAN_Preset' ) ) {
 		 * @return bool Whether preset has filters.
 		 */
 		public function has_filters( $context = 'view' ) {
-			return ! ! $this->get_raw_filters( $context );
+			return (bool) $this->get_raw_filters( $context );
 		}
 
 		/**
@@ -531,6 +531,7 @@ if ( ! class_exists( 'YITH_WCAN_Preset' ) ) {
 			}
 
 			$this->filters_objects = $results;
+
 			return $this->filters_objects;
 		}
 
@@ -551,7 +552,7 @@ if ( ! class_exists( 'YITH_WCAN_Preset' ) ) {
 		public function get_max_filter_id() {
 			$filters = $this->get_raw_filters();
 
-			return ! empty( $filters ) ?  max( array_keys( $filters ) ) : 0;
+			return ! empty( $filters ) ? max( array_keys( $filters ) ) : 0;
 		}
 
 		/**
@@ -579,6 +580,29 @@ if ( ! class_exists( 'YITH_WCAN_Preset' ) ) {
 		}
 
 		/**
+		 * Set the order of filters in the preset.
+		 *
+		 * @param int[] $filter_ids Filter IDs in the desired order.
+		 *
+		 * @return void
+		 */
+		public function set_filters_order( $filter_ids ) {
+			$filters         = $this->get_raw_filters();
+			$ordered_filters = array();
+
+			foreach ( $filter_ids as $filter_id ) {
+				$filter_id = absint( $filter_id );
+
+				if ( isset( $filters[ $filter_id ] ) ) {
+					$ordered_filters[ $filter_id ] = $filters[ $filter_id ];
+					unset( $filters[ $filter_id ] );
+				}
+			}
+
+			$this->set_prop( 'filters', $ordered_filters + $filters );
+		}
+
+		/**
 		 * Set filters for current preset
 		 *
 		 * @param int   $filter_id Id of the filter to set.
@@ -593,7 +617,8 @@ if ( ! class_exists( 'YITH_WCAN_Preset' ) ) {
 
 			// remove filter with current ID from the list.
 			if ( isset( $filters[ $filter_id ] ) ) {
-				$filter  = array_merge( $filters[ $filter_id ], $filter );
+				$filter = array_merge( $filters[ $filter_id ], $filter );
+
 				unset( $filters[ $filter_id ] );
 			}
 
@@ -637,6 +662,7 @@ if ( ! class_exists( 'YITH_WCAN_Preset' ) ) {
 			}
 
 			$filters = $this->get_raw_filters();
+
 			unset( $filters[ $filter_id ] );
 
 			$this->set_filters( $filters );
@@ -706,7 +732,7 @@ if ( ! class_exists( 'YITH_WCAN_Preset' ) ) {
 		 * @return bool Whether user has capability or not
 		 */
 		public function user_can( $user_id, $cap ) {
-			$default = user_can( $user_id, 'manage_woocommerce' );
+			$default = user_can( $user_id, 'manage_woocommerce' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown
 			$public  = array(
 				'read',
 			);

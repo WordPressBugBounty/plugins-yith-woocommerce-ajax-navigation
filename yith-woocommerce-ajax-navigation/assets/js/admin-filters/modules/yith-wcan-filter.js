@@ -1,6 +1,6 @@
 'use strict';
 
-/* global yith_wcan_admin, ajaxurl */
+/* global yith_wcan_admin, ajaxurl, yith */
 
 import Ajax from './ajax';
 import {
@@ -480,12 +480,21 @@ export default class YITH_WCAN_Filter {
 	}
 
 	maybeDelete() {
-		if ( confirm( yith_wcan_admin.messages.confirm_delete ) ) {
-			this.delete().then( () => {
-				this.$filter.remove();
-				this.preset.afterFilterDelete( this );
-			} );
-		}
+		yith.ui.confirm( {
+			title: yith_wcan_admin.messages.delete_filter,
+			message: yith_wcan_admin.messages.confirm_delete,
+			confirmButtonType: 'delete',
+			cancelButton: yith_wcan_admin.messages.cancel_delete,
+			confirmButton: yith_wcan_admin.messages.confirm_delete_filter,
+			closeAfterConfirm: true,
+			closeWhenClickingOnOverlay: true,
+			onConfirm: () => {
+				this.delete().then( () => {
+					this.$filter.remove();
+					this.preset.afterFilterDelete( this );
+				} );
+			},
+		} );
 	}
 
 	delete() {

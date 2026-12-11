@@ -94,18 +94,22 @@ if ( ! class_exists( 'YITH_WCAN_Admin' ) ) {
 					'yith_wcan_admin_localize',
 					array(
 						'nonce'             => array(
-							'change_preset_status' => wp_create_nonce( 'change_preset_status' ),
-							'search_term'          => wp_create_nonce( 'search_term' ),
-							'save_preset_filter'   => wp_create_nonce( 'save_preset_filter' ),
-							'load_more_filters'    => wp_create_nonce( 'load_more_filters' ),
-							'delete_preset_filter' => wp_create_nonce( 'delete_preset_filter' ),
+							'change_preset_status'      => wp_create_nonce( 'change_preset_status' ),
+							'search_term'               => wp_create_nonce( 'search_term' ),
+							'save_preset_filter'        => wp_create_nonce( 'save_preset_filter' ),
+							'save_preset_filters_order' => wp_create_nonce( 'save_preset_filters_order' ),
+							'load_more_filters'         => wp_create_nonce( 'load_more_filters' ),
+							'delete_preset_filter'      => wp_create_nonce( 'delete_preset_filter' ),
 						),
 						'messages'          => array(
 							'confirm_copy'          => _x( 'Content copied to your clipboard', '[Admin] Copy confirmation message', 'yith-woocommerce-ajax-navigation' ),
-							'confirm_delete'        => _x( 'Are you sure you want to delete this item?', '[Admin] Confirm filter delete message', 'yith-woocommerce-ajax-navigation' ),
 							// translators: 1. Number of items that will be added.
 							'confirm_add_all_terms' => _x( 'Are you sure you want to proceed? This operation will add %s items', '[Admin] Confirm add all terms message', 'yith-woocommerce-ajax-navigation' ),
 							'filter_title_required' => _x( '"Filter title" is a required field', '[Admin] Error message', 'yith-woocommerce-ajax-navigation' ),
+							'delete_filter'         => esc_html__( 'Confirm delete', 'yith-woocommerce-ajax-navigation' ),
+							'confirm_delete'        => wp_kses_post( __( 'Are you sure you want to delete this filter?', 'yith-woocommerce-ajax-navigation' ) . '<br /><br />' . __( 'This action cannot be undone and you will not be able to recover this data.', 'yith-woocommerce-ajax-navigation' ) ),
+							'cancel_delete'         => esc_html__( 'No, cancel', 'yith-woocommerce-ajax-navigation' ),
+							'confirm_delete_filter' => esc_html__( 'Yes, delete', 'yith-woocommerce-ajax-navigation' ),
 						),
 						'labels'            => array(
 							'no_title'      => _x( '&lt; no title &gt;', '[Admin] Message shown when filter has empty title', 'yith-woocommerce-ajax-navigation' ),
@@ -192,9 +196,7 @@ if ( ! class_exists( 'YITH_WCAN_Admin' ) ) {
 			$admin_tabs = array(
 				'filter-preset' => array(
 					'title'       => _x( 'Filter presets', '[Admin] tab name', 'yith-woocommerce-ajax-navigation' ),
-					'icon'        => '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"></path>
-</svg>',
+					'icon'        => '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"></path></svg>',
 					'description' => esc_html__( 'The list of all filter sets created and configured for your shop.', 'yith-woocommerce-ajax-navigation' ),
 				),
 				'general'       => array(
@@ -205,9 +207,7 @@ if ( ! class_exists( 'YITH_WCAN_Admin' ) ) {
 				'seo'           => array(
 					'title'       => _x( 'SEO', '[Admin] tab name', 'yith-woocommerce-ajax-navigation' ),
 					'description' => _x( 'Configure options to optimize SEO indexing on any page that includes filters.', '[Admin] Tab description', 'yith-woocommerce-ajax-navigation' ),
-					'icon'        => '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
-</svg>',
+					'icon'        => '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path></svg>',
 				),
 			);
 
@@ -228,7 +228,7 @@ if ( ! class_exists( 'YITH_WCAN_Admin' ) ) {
 					__( 'Show the options using <b>custom images or icons</b>', 'yith-woocommerce-ajax-navigation' ),
 					__( 'Choose the <b>order of the options</b> (alphabetical, terms order, terms count, etc.), enable tooltips and show each set of filters in toggle', 'yith-woocommerce-ajax-navigation' ),
 					__( 'Choose how to manage terms not availables: hide them OR shown them in grey color and not clickables ', 'yith-woocommerce-ajax-navigation' ),
-					__( '<b>Regular updates, Translations and Premium Support</b>', 'yith-woocommerce-ajax-navigation' ), // phpcs:ignore
+					__( '<b>Regular updates, Translations and Premium Support</b>', 'yith-woocommerce-ajax-navigation' ), // phpcs:ignore WordPress.WP.I18n.NoHtmlWrappedStrings
 				),
 				'main_image_url'   => YITH_WCAN_ASSETS . 'images/get-premium-ajax-product-filter.jpg',
 			);
@@ -426,7 +426,7 @@ if ( ! class_exists( 'YITH_WCAN_Admin' ) ) {
 				)
 			);
 
-			extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
+			extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract
 
 			include YITH_WCAN_DIR . 'templates/admin/preset-empty-content.php';
 		}
@@ -437,10 +437,8 @@ if ( ! class_exists( 'YITH_WCAN_Admin' ) ) {
 		 * @return void
 		 */
 		public function preset_edit_tab() {
-			// phpcs:disable WordPress.Security.NonceVerification.Recommended
-			$action = isset( $_GET['action'] ) ? sanitize_text_field( wp_unslash( $_GET['action'] ) ) : false;
-			$preset = isset( $_GET['preset'] ) ? (int) $_GET['preset'] : false;
-			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+			$action = isset( $_GET['action'] ) ? sanitize_text_field( wp_unslash( $_GET['action'] ) ) : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$preset = isset( $_GET['preset'] ) ? (int) $_GET['preset'] : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 			if ( 'edit' === $action && $preset ) {
 				$preset = YITH_WCAN_Presets_Factory::get_preset( $preset );

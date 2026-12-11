@@ -7,6 +7,10 @@
  * @version 4.0.0
  */
 
+if ( ! defined( 'YITH_WCAN' ) ) {
+	exit;
+} // Exit if accessed directly
+
 /**
  * APPLY_FILTERS: yith_wcan_panel_seo_options
  *

@@ -87,6 +87,7 @@ export default class YITH_WCAN_Preset {
 
 					return Promise.all( promises );
 				} )
+				.then( () => this.saveFiltersOrder() )
 				.then( () => ( window.location = this.getUrl() ) );
 		} );
 	}
@@ -124,6 +125,29 @@ export default class YITH_WCAN_Preset {
 		} );
 	}
 
+	saveFiltersOrder() {
+		const preset_id = this.getId();
+
+		if ( ! preset_id ) {
+			return Promise.resolve();
+		}
+
+		const filter_ids = this.$filtersContainer
+			.children( '.filter-row' )
+			.map( ( index, filter ) => filter.id.replace( 'filter_', '' ) )
+			.get();
+
+		return Ajax.post.call(
+			this.$filtersContainer,
+			'save_preset_filters_order',
+			{
+				preset: preset_id,
+				filter_ids,
+				_wpnonce: yith_wcan_admin.nonce.save_preset_filters_order,
+			}
+		);
+	}
+
 	afterLayoutChange() {
 		const layout = this.$layout.find( ':checked' ).val();
 
@@ -135,13 +159,13 @@ export default class YITH_WCAN_Preset {
 	// filter actions
 
 	filterExists( filterId ) {
-		return this.filters.has( filterId );
+		return this.filters.has( String( filterId ) );
 	}
 
 	addFilter( data, index ) {
 		const newFilterTemplate = wp.template( 'yith-wcan-filter' ),
 			newFilter = newFilterTemplate( {
-				id: index || this.nextRowIndex(),
+				id: undefined !== index ? index : this.nextRowIndex(),
 				key: this.filters.size,
 			} ),
 			$newFilter = $( newFilter );

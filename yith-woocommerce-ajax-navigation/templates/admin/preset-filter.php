@@ -19,21 +19,21 @@
 if ( ! defined( 'YITH_WCAN' ) ) {
 	exit;
 } // Exit if accessed directly
-?>
 
+?>
 <div id="filter_<?php echo esc_attr( $filter_id ); ?>" class="filter-row ui-sortable-handle" data-item_key="<?php echo esc_attr( $filter_key ); ?>">
 	<div class="yith-toggle-title">
 		<i class="title-arrow yith-icon yith-icon-arrow-right-alt"></i>
 		<h3 class="title">
-				<?php
-				$filter_title = $filter->get_title();
+			<?php
+			$filter_title = $filter->get_title();
 
-				if ( $filter_title ) {
-					echo esc_html( $filter_title );
-				} else {
-					echo wp_kses_post( sprintf( '<span class="no-title">%s</span>', _x( '&lt; no title &gt;', '[Admin] Message shown when filter has empty title', 'yith-woocommerce-ajax-navigation' ) ) );
-				}
-				?>
+			if ( $filter_title ) {
+				echo esc_html( $filter_title );
+			} else {
+				echo wp_kses_post( sprintf( '<span class="no-title">%s</span>', _x( '&lt; no title &gt;', '[Admin] Message shown when filter has empty title', 'yith-woocommerce-ajax-navigation' ) ) );
+			}
+			?>
 		</h3>
 		<div class="filter-actions">
 			<span class="show-on-hover delete yith-icon-trash"></span>

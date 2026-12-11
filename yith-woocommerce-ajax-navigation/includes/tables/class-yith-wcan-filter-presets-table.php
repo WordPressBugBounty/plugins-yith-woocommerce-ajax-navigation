@@ -195,17 +195,18 @@ if ( ! class_exists( 'YITH_WCAN_Filter_Presets_Table' ) ) {
 		public function action_delete( $item ) {
 			yith_plugin_fw_get_component(
 				array(
-					'title'  => __( 'Delete', 'yith-woocommerce-waiting-list' ),
-					'class'  => 'yith-require-confirmation-modal action__trash',
-					'type'   => 'action-button',
-					'action' => 'delete',
-					'icon'   => 'trash',
-					'url'    => esc_url( $item->get_admin_delete_url() ),
-					'data'   => array(
-						'title'   => esc_html_x( 'Delete this preset', '[Admin] Preset delete action label', 'yith-woocommerce-ajax-navigation' ),
-						'message' => nl2br( __( "This item will be removed from the list.\nDo you wish to continue?", 'yith-woocommerce-waiting-list' ) ),
-						'action'  => 'delete',
-
+					'title'        => __( 'Delete', 'yith-woocommerce-waiting-list' ),
+					'class'        => 'yith-require-confirmation-modal action__trash',
+					'type'         => 'action-button',
+					'action'       => 'delete',
+					'icon'         => 'trash',
+					'url'          => esc_url( $item->get_admin_delete_url() ),
+					'confirm_data' => array(
+						'title'               => esc_html_x( 'Confirm delete', '[Admin] Preset delete action label', 'yith-woocommerce-ajax-navigation' ),
+						'message'             => esc_html( __( 'Are you sure you want to delete this preset?', 'yith-woocommerce-ajax-navigation' ) . '<br /><br />' . __( 'This action cannot be undone and you will not be able to recover this data.', 'yith-woocommerce-ajax-navigation' ) ),
+						'confirm-button-type' => 'delete',
+						'confirm-button'      => esc_html__( 'Yes, delete', 'yith-woocommerce-ajax-navigation' ),
+						'cancel-button'       => esc_html__( 'No, cancel', 'yith-woocommerce-ajax-navigation' ),
 					),
 				)
 			);

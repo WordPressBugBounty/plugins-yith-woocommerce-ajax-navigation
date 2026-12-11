@@ -17,6 +17,7 @@ if ( ! defined( 'YITH_WCAN' ) ) {
  * @since 4.0.3
  */
 class WPML_Language_Metabox {
+
 	/**
 	 * Instance of Sitepress.
 	 *
@@ -55,7 +56,7 @@ class WPML_Language_Metabox {
 	public function add_hooks() {
 		add_filter( 'wpml_enable_language_meta_box', array( $this, 'wpml_enable_language_meta_box_filter' ) );
 		add_action( 'yith_wcan_preset_edit_after_filters', array( $this, 'add_language_meta_box' ) );
-		add_filter( 'wpml_link_to_translation', array( $this, 'link_to_translation' ), 10, 4 );
+		add_filter( 'wpml_link_to_translation', array( $this, 'link_to_translation' ), 10, 3 );
 		add_filter( 'wpml_admin_language_switcher_items', array( $this, 'admin_language_switcher_items' ) );
 		add_action( 'icl_make_duplicate', array( $this, 'fix_duplicated_preset' ), 10, 4 );
 		add_action( 'yith_wcan_save_preset', array( $this, 'process_save_post' ), 10, 2 );
@@ -70,6 +71,7 @@ class WPML_Language_Metabox {
 	 */
 	public function filter_admin_localize( $localize ) {
 		$localize['current_lang'] = apply_filters( 'wpml_current_language', null );
+
 		return $localize;
 	}
 
@@ -134,11 +136,10 @@ class WPML_Language_Metabox {
 	 * @param string $link    Link to translation.
 	 * @param int    $post_id Post id.
 	 * @param string $lang    Destination language.
-	 * @param int    $trid    Translated post id.
 	 *
 	 * @return string
 	 */
-	public function link_to_translation( $link, $post_id, $lang, $trid ) {
+	public function link_to_translation( $link, $post_id, $lang ) {
 		if ( YITH_WCAN_Presets()->get_post_type() === get_post_type( $post_id ) ) {
 			$link = $this->get_link_to_translation( $post_id, $lang );
 		}
@@ -162,7 +163,9 @@ class WPML_Language_Metabox {
 			if ( ! $preset ) {
 				$source_lang = filter_input( INPUT_GET, 'source_lang', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 				$preset      = $this->wpml_post_translations->get_element_id( $source_lang, $trid );
+
 				unset( $links['all'] );
+
 				// We shouldn't get here, but just in case.
 				if ( ! $preset ) {
 					return $links;

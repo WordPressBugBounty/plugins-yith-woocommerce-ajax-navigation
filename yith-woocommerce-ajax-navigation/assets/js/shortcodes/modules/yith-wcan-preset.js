@@ -42,8 +42,12 @@ export default class YITH_WCAN_Preset {
 	// flag to disable filtering
 	inhibitFilters = false;
 
+	productIds = [];
+
+	withAjaxSearch = false;
+	search = '';
 	// init object
-	constructor( el ) {
+	constructor( el, extra = false ) {
 		// main preset node
 		this.preset = '#' + el.attr( 'id' );
 		this.$preset = el;
@@ -51,7 +55,9 @@ export default class YITH_WCAN_Preset {
 		// target of the filter, if any
 		this.target = this.$preset.data( 'target' );
 		this.$target = this.target ? $( document ).find( this.target ) : false;
-
+		this.productIds = extra?.productIds ? extra.productIds : [];
+		this.withAjaxSearch = extra !== false;
+		this.search = extra?.query ? extra.query : '';
 		this._regiterStatus();
 		this._initFilterButton();
 		this._initFilters();
@@ -164,6 +170,20 @@ export default class YITH_WCAN_Preset {
 				self.maybeToggleClearFilter( $currentFilter );
 			};
 
+		if ( self.withAjaxSearch ) {
+			$filter.addClass( 'filter-placeholder' );
+			if ( $filter.hasClass( 'filter-tax' ) ) {
+				$filter
+					.find( '.filter-items li a' )
+					.addClass( 'item-placeholder' );
+			}
+
+			if ( $filter.hasClass( 'filter-price-slider' ) ) {
+				$filter
+					.find( '.price-slider' )
+					.addClass( 'slider-placeholder' );
+			}
+		}
 		// load filter when needed and then init it.
 		// eslint-disable-next-line no-shadow
 		return this._maybeLoadFilter( $filter ).then( ( $filter ) => {
@@ -265,6 +285,19 @@ export default class YITH_WCAN_Preset {
 			return Promise.resolve( $filter );
 		}
 
+		let extraData = {
+			_preset_id: this.getId(),
+			_filter_id: $filter.data( 'filter-id' ),
+		};
+
+		if ( this.withAjaxSearch ) {
+			extraData = {
+				...extraData,
+				_product_ids: this.productIds,
+				_ywcas_search: this.search,
+			};
+		}
+
 		// otherwise load filter via AJAX.
 		return new Promise( ( resolve ) => {
 			$.ajax( {
@@ -272,10 +305,9 @@ export default class YITH_WCAN_Preset {
 				url: yith_wcan_shortcodes.base_url,
 				data: {
 					'wc-ajax': 'yith_wcan_render_filter',
-					_preset_id: this.getId(),
-					_filter_id: $filter.data( 'filter-id' ),
 					security: yith_wcan_shortcodes.nonces?.render_filter,
 					...this.originalFilters,
+					...extraData,
 				},
 			} ).then( ( data ) =>
 				resolve(
@@ -291,7 +323,7 @@ export default class YITH_WCAN_Preset {
 	// replace placeholder with actual filter template.
 	_loadFilter( $filter, filterHTML ) {
 		if ( ! filterHTML ) {
-			return $filter.remove();
+			return this.withAjaxSearch ? $filter.hide() : $filter.remove();
 		}
 
 		const $newFilter = $( filterHTML );
@@ -663,8 +695,9 @@ export default class YITH_WCAN_Preset {
 
 	// register initial status
 	_regiterStatus() {
+		let query_vars = yith_wcan_shortcodes.query_vars ?? [];
 		this.originalFilters = this.mergeProperties(
-			yith_wcan_shortcodes.query_vars,
+			this.withAjaxSearch ? [] : query_vars,
 			this.getFiltersProperties()
 		);
 	}
@@ -851,46 +884,55 @@ export default class YITH_WCAN_Preset {
 
 	// main filtering method
 	filter() {
-		const filter = window?.product_filter;
+		if ( this.withAjaxSearch ) {
+			this._regiterStatus();
+			$( document ).trigger( 'yith_wcan_filter_updated', [ this ] );
+		} else {
+			const filter = window?.product_filter;
 
-		filter
-			?.doFilter( this.getFiltersProperties(), this.target, this.preset )
-			?.done( () => {
-				let newPreset = $( this.preset );
+			filter
+				?.doFilter(
+					this.getFiltersProperties(),
+					this.target,
+					this.preset
+				)
+				?.done( () => {
+					let newPreset = $( this.preset );
 
-				if ( newPreset.length && yith_wcan_shortcodes.scroll_top ) {
-					// by default, scroll till top of first preset in the page.
-					let targetOffset = newPreset.offset().top;
+					if ( newPreset.length && yith_wcan_shortcodes.scroll_top ) {
+						// by default, scroll till top of first preset in the page.
+						let targetOffset = newPreset.offset().top;
 
-					if ( !! yith_wcan_shortcodes.scroll_target ) {
-						// when we have a specific target, use that for the offset.
-						const $scrollTarget = $(
-							yith_wcan_shortcodes.scroll_target
-						);
+						if ( !! yith_wcan_shortcodes.scroll_target ) {
+							// when we have a specific target, use that for the offset.
+							const $scrollTarget = $(
+								yith_wcan_shortcodes.scroll_target
+							);
 
-						targetOffset = $scrollTarget.length
-							? $scrollTarget.offset().top
-							: targetOffset;
-					} else if ( this.isMobile ) {
-						// otherwise, if we're on mobile, scroll to the top of the page
-						// (preset could be in an unexpected location).
-						targetOffset = 100;
+							targetOffset = $scrollTarget.length
+								? $scrollTarget.offset().top
+								: targetOffset;
+						} else if ( this.isMobile ) {
+							// otherwise, if we're on mobile, scroll to the top of the page
+							// (preset could be in an unexpected location).
+							targetOffset = 100;
+						}
+
+						$( 'body, html' ).animate( {
+							scrollTop: targetOffset - 100,
+						} );
 					}
 
-					$( 'body, html' ).animate( {
-						scrollTop: targetOffset - 100,
-					} );
-				}
+					// register new filters, clear status flag
+					this._regiterStatus();
+					this.dirty = false;
+				} );
 
-				// register new filters, clear status flag
-				this._regiterStatus();
-				this.dirty = false;
-			} );
-
-		if ( this.isMobile ) {
-			this.$preset.removeClass( 'with-filter-button' );
-			this.modalElements.applyFiltersButton?.hide();
-			this.closeModal();
+			if ( this.isMobile ) {
+				this.$preset.removeClass( 'with-filter-button' );
+				this.modalElements.applyFiltersButton?.hide();
+				this.closeModal();
+			}
 		}
 	}
 

@@ -41,7 +41,7 @@ if ( ! class_exists( 'YITH_WCAN_Autoloader' ) ) {
 		 *
 		 * @return string
 		 */
-		private function get_file_name_from_class( $class ) {
+		private function get_file_name_from_class( $class ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.classFound
 			$filename = '';
 			$base     = str_replace( '_', '-', $class );
 
@@ -82,7 +82,7 @@ if ( ! class_exists( 'YITH_WCAN_Autoloader' ) ) {
 		 *
 		 * @param string $class Class name.
 		 */
-		public function autoload( $class ) {
+		public function autoload( $class ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.classFound
 			$class = strtolower( $class );
 
 			if ( 0 !== strpos( $class, 'yith_wcan' ) ) {
