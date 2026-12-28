@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: YITH WooCommerce Ajax Product Filter\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yith-woocommerce-"
 "ajax-product-filter\n"
-"POT-Creation-Date: 2026-12-10 12:27:32+00:00\n"
+"POT-Creation-Date: 2026-12-28 10:15:37+00:00\n"
 "PO-Revision-Date: 2020-12-29 14:36:56+0000\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -152,7 +152,7 @@ msgid "Dropdown"
 msgstr "Menu déroulant"
 
 #: includes/widgets/class-yith-wcan-navigation-widget.php:452
-#: includes/widgets/class-yith-wcan-reset-navigation-widget.php:195
+#: includes/widgets/class-yith-wcan-reset-navigation-widget.php:206
 msgid "Title"
 msgstr "Titre"
 
@@ -196,11 +196,11 @@ msgstr "Classe personnalisée CSS"
 msgid "YITH AJAX Reset Filter"
 msgstr ""
 
-#: includes/widgets/class-yith-wcan-reset-navigation-widget.php:188
+#: includes/widgets/class-yith-wcan-reset-navigation-widget.php:199
 msgid "Reset All Filters"
 msgstr "Réinitialiser tous les filtres"
 
-#: includes/widgets/class-yith-wcan-reset-navigation-widget.php:201
+#: includes/widgets/class-yith-wcan-reset-navigation-widget.php:212
 msgid "Button Label"
 msgstr "Étiquette du bouton"
 

@@ -137,15 +137,26 @@ if ( ! class_exists( 'YITH_WCAN_Reset_Navigation_Widget' ) ) {
 					}
 				}
 
-				if ( is_search() && isset( $request['s'] ) && isset( $request['post_type'] ) ) {
-					$s    = sanitize_text_field( wp_unslash( $request['s'] ) );
-					$link = add_query_arg(
+				if ( is_search() && isset( $request['s'], $request['post_type'] ) && is_scalar( $request['s'] ) && is_scalar( $request['post_type'] ) ) {
+					$search_query = sanitize_text_field( wp_unslash( $request['s'] ) );
+					$post_type    = sanitize_key( wp_unslash( $request['post_type'] ) );
+
+					$public_post_types = get_post_types(
 						array(
-							's'         => $s,
-							'post_type' => sanitize_text_field( wp_unslash( $request['post_type'] ) ),
+							'public' => true,
 						),
-						get_home_url()
+						'names'
 					);
+
+					if ( in_array( $post_type, $public_post_types, true ) ) {
+						$link = add_query_arg(
+							array(
+								's'         => rawurlencode( $search_query ),
+								'post_type' => rawurlencode( $post_type ),
+							),
+							get_home_url()
+						);
+					}
 				}
 
 				$link = apply_filters( 'yith_woocommerce_reset_filter_link', $link );

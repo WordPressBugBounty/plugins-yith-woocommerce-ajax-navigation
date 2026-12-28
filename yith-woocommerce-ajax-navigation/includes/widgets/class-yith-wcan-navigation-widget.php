@@ -629,6 +629,33 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 			$link               = yit_get_woocommerce_layered_nav_link();
 			$request            = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
+			/**
+			 * Sanitize a request value.
+			 *
+			 * Only scalar values are accepted to prevent unexpected arrays or objects
+			 * from being used to build query arguments.
+			 *
+			 * @param mixed $value Value to sanitize.
+			 * @return string|null
+			 */
+			$sanitize_request_value = static function ( $value ) {
+				if ( ! is_scalar( $value ) ) {
+					return null;
+				}
+
+				return sanitize_text_field( wp_unslash( (string) $value ) );
+			};
+
+			/**
+			 * Encode a value before passing it to add_query_arg().
+			 *
+			 * @param mixed $value Value to encode.
+			 * @return string
+			 */
+			$encode_value = static function ( $value ) {
+				return rawurlencode( (string) $value );
+			};
+
 			// All current filters.
 			if ( $_chosen_attributes ) {
 				foreach ( $_chosen_attributes as $name => $data ) {
@@ -646,7 +673,13 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 						$filter_name = urldecode( sanitize_title( str_replace( 'pa_', '', $name ) ) );
 
 						if ( ! empty( $data['terms'] ) ) {
-							$link = add_query_arg( 'filter_' . $filter_name, implode( apply_filters( "yith_wcan_{$display_type}_filter_operator", ',', $display_type, $query_type ), $data['terms'] ), $link );
+							$filter_values = array_map( $encode_value, $data['terms'] );
+
+							$link = add_query_arg(
+								'filter_' . $filter_name,
+								implode( apply_filters( "yith_wcan_{$display_type}_filter_operator", ',', $display_type, $query_type ), $filter_values ),
+								$link
+							);
 						}
 
 						if ( 'or' === $data['query_type'] ) {
@@ -657,84 +690,122 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 			}
 
 			// Min price.
-			if ( isset( $request['min_price'] ) ) {
+			if ( isset( $request['min_price'] ) && is_scalar( $request['min_price'] ) && is_numeric( $request['min_price'] ) ) {
 				$link = add_query_arg( 'min_price', (float) $request['min_price'], $link );
 			}
 
 			// Max price.
-			if ( isset( $request['max_price'] ) ) {
+			if ( isset( $request['max_price'] ) && is_scalar( $request['max_price'] ) && is_numeric( $request['max_price'] ) ) {
 				$link = add_query_arg( 'max_price', (float) $request['max_price'], $link );
 			}
 
 			// Product tag.
 			if ( isset( $request['product_tag'] ) ) {
-				$link = add_query_arg( 'product_tag', sanitize_text_field( wp_unslash( $request['product_tag'] ) ), $link );
+				$product_tag = $sanitize_request_value( $request['product_tag'] );
+
+				if ( null !== $product_tag ) {
+					$link = add_query_arg( 'product_tag', $encode_value( $product_tag ), $link );
+				}
 			} elseif ( is_product_tag() && $queried_object ) {
-				$link = add_query_arg( array( 'product_tag' => $queried_object->slug ), $link );
+				$link = add_query_arg( 'product_tag', $encode_value( $queried_object->slug ), $link );
 			}
 
 			// Brand.
-			if ( isset( $request[ $this->brand_taxonomy ] ) ) {
-				$brands = get_term_by( 'slug', sanitize_text_field( wp_unslash( $request[ $this->brand_taxonomy ] ) ), $this->brand_taxonomy );
+			if ( isset( $request[ $this->brand_taxonomy ] ) && ! empty( $this->brand_taxonomy ) && taxonomy_exists( $this->brand_taxonomy ) ) {
+				$brand_slug = $sanitize_request_value( $request[ $this->brand_taxonomy ] );
 
-				if ( $brands instanceof WP_Term && $brands->term_id !== $term->term_id ) {
-					$link = add_query_arg( $this->brand_taxonomy, $brands->slug, $link );
+				if ( null !== $brand_slug ) {
+					$brands = get_term_by( 'slug', $brand_slug, $this->brand_taxonomy );
+
+					if ( $brands instanceof WP_Term && $brands->term_id !== $term->term_id ) {
+						$link = add_query_arg( $this->brand_taxonomy, $encode_value( $brands->slug ), $link );
+					}
 				}
-			} elseif ( is_tax( $this->brand_taxonomy ) && $queried_object ) {
-				$link = add_query_arg( array( $this->brand_taxonomy => $queried_object->slug ), $link );
+			} elseif ( ! empty( $this->brand_taxonomy ) && is_tax( $this->brand_taxonomy ) && $queried_object ) {
+				$link = add_query_arg( $this->brand_taxonomy, $encode_value( $queried_object->slug ), $link );
 			}
 
 			// Product category.
 			if ( isset( $request['product_cat'] ) ) {
-				$categories_filter_operator = 'and' === $query_type ? '+' : ',';
-				$_chosen_categories         = explode( $categories_filter_operator, sanitize_text_field( wp_unslash( $request['product_cat'] ) ) );
-				$link                       = add_query_arg(
-					'product_cat',
-					implode( apply_filters( 'yith_wcan_categories_filter_operator', $categories_filter_operator, $display_type, $query_type ), $_chosen_categories ),
-					$link
-				);
+				$product_cat = $sanitize_request_value( $request['product_cat'] );
+
+				if ( null !== $product_cat ) {
+					$categories_filter_operator = 'and' === $query_type ? '+' : ',';
+					$chosen_categories          = explode( $categories_filter_operator, $product_cat );
+					$chosen_categories          = array_map( $encode_value, $chosen_categories );
+
+					$link = add_query_arg(
+						'product_cat',
+						implode(
+							apply_filters( 'yith_wcan_categories_filter_operator', $categories_filter_operator, $display_type, $query_type ),
+							$chosen_categories
+						),
+						$link
+					);
+				}
 			} elseif ( is_product_category() && $queried_object ) {
-				$link = add_query_arg( array( 'product_cat' => $queried_object->slug ), $link );
+				$link = add_query_arg( 'product_cat', $encode_value( $queried_object->slug ), $link );
 			}
 
 			// Current term.
 			if ( is_product_taxonomy() && ! yit_is_filtered_uri() && $queried_object instanceof WP_Term && $term->term_id !== $queried_object->term_id ) {
 				$link = add_query_arg(
 					array(
-						'source_id'               => $queried_object->term_id,
-						'source_tax'              => $queried_object->taxonomy,
-						$queried_object->taxonomy => $queried_object->slug,
+						'source_id'               => absint( $queried_object->term_id ),
+						'source_tax'              => $encode_value( $queried_object->taxonomy ),
+						$queried_object->taxonomy => $encode_value( $queried_object->slug ),
 					),
 					$link
 				);
 			}
 
 			// Current term.
-			if ( isset( $request['source_id'] ) && isset( $request['source_tax'] ) ) {
-				$add_source_id = true;
-				if ( $term instanceof WP_Term && $queried_object instanceof WP_Term && $term->term_id === $queried_object->term_id ) {
-					if ( ! yit_is_filtered_uri() ) {
-						$add_source_id = false;
-					}
-				}
+			if ( isset( $request['source_id'], $request['source_tax'] ) ) {
+				$source_id  = is_scalar( $request['source_id'] ) ? absint( $request['source_id'] ) : 0;
+				$source_tax = $sanitize_request_value( $request['source_tax'] );
 
-				if ( $add_source_id ) {
-					$query_args = array(
-						'source_id'  => sanitize_text_field( wp_unslash( $request['source_id'] ) ),
-						'source_tax' => sanitize_text_field( wp_unslash( $request['source_tax'] ) ),
-					);
+				// Only accept registered taxonomies associated with products.
+				$source_term = $source_id && null !== $source_tax && taxonomy_exists( $source_tax ) && is_object_in_taxonomy( 'product', $source_tax ) ? get_term( $source_id, $source_tax ) : false;
 
-					if ( $queried_object instanceof WP_Term && isset( $request[ $queried_object->taxonomy ] ) ) {
-						$args[ $queried_object->taxonomy ] = sanitize_text_field( wp_unslash( $request[ $queried_object->taxonomy ] ) );
+				if ( $source_term instanceof WP_Term ) {
+					$add_source_id = true;
+
+					if ( $term instanceof WP_Term && $queried_object instanceof WP_Term && $term->term_id === $queried_object->term_id ) {
+						if ( ! yit_is_filtered_uri() ) {
+							$add_source_id = false;
+						}
 					}
 
-					$link = add_query_arg( $query_args, $link );
+					if ( $add_source_id ) {
+						$query_args = array(
+							'source_id'  => $source_id,
+							'source_tax' => $encode_value( $source_tax ),
+						);
+
+						if ( $queried_object instanceof WP_Term && isset( $request[ $queried_object->taxonomy ] ) ) {
+							$queried_term = $sanitize_request_value( $request[ $queried_object->taxonomy ] );
+
+							if ( null !== $queried_term ) {
+								$args[ $queried_object->taxonomy ] = $encode_value( $queried_term );
+							}
+						}
+
+						$link = add_query_arg( $query_args, $link );
+					}
 				}
 			}
 
 			// Vendor.
 			if ( isset( $request['yith_shop_vendor'] ) ) {
-				$link = add_query_arg( array( 'yith_shop_vendor' => sanitize_text_field( wp_unslash( $request['yith_shop_vendor'] ) ) ), $link );
+				$vendor = $sanitize_request_value( $request['yith_shop_vendor'] );
+
+				if ( null !== $vendor ) {
+					$link = add_query_arg(
+						'yith_shop_vendor',
+						$encode_value( $vendor ),
+						$link
+					);
+				}
 			}
 
 			// Current Filter = this widget.
@@ -758,7 +829,13 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 				// Remove this term is $current_filter has more than 1 term filtered.
 				if ( count( $current_filters ) > 1 ) {
 					$current_filter_without_this = array_diff( $current_filters, array( $term->$filter_term_field ) );
-					$link                        = add_query_arg( $arg, implode( apply_filters( "yith_wcan_{$display_type}_filter_operator", ',', $display_type, $query_type ), $current_filter_without_this ), $link );
+					$current_filter_without_this = array_map( $encode_value, $current_filter_without_this );
+
+					$link = add_query_arg(
+						$arg,
+						implode( apply_filters( "yith_wcan_{$display_type}_filter_operator", ',', $display_type, $query_type ), $current_filter_without_this ),
+						$link
+					);
 				} else {
 					$link = remove_query_arg( $arg, $link );
 				}
@@ -775,17 +852,39 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 					$class = '';
 				}
 
-				$link = add_query_arg( $arg, implode( apply_filters( "yith_wcan_{$display_type}_filter_operator", ',', $display_type, $query_type ), $current_filters ), $link );
+				$current_filters = array_map( $encode_value, $current_filters );
+
+				$link = add_query_arg(
+					$arg,
+					implode( apply_filters( "yith_wcan_{$display_type}_filter_operator", ',', $display_type, $query_type ), $current_filters ),
+					$link
+				);
 			}
 
 			// Search Arg.
-			if ( get_search_query() ) {
-				$link = add_query_arg( 's', get_search_query(), $link );
+			$search_query = get_search_query( false );
+
+			if ( '' !== $search_query ) {
+				$link = add_query_arg( 's', $encode_value( sanitize_text_field( $search_query ) ), $link );
 			}
 
 			// Post Type Arg.
 			if ( isset( $request['post_type'] ) ) {
-				$link = add_query_arg( 'post_type', sanitize_text_field( wp_unslash( $request['post_type'] ) ), $link );
+				$post_type = $sanitize_request_value( $request['post_type'] );
+
+				if ( null !== $post_type ) {
+					$post_type         = sanitize_key( $post_type );
+					$public_post_types = get_post_types(
+						array(
+							'public' => true,
+						),
+						'names'
+					);
+
+					if ( in_array( $post_type, $public_post_types, true ) ) {
+						$link = add_query_arg( 'post_type', $encode_value( $post_type ), $link );
+					}
+				}
 			}
 
 			// Query type Arg.
@@ -795,7 +894,7 @@ if ( ! class_exists( 'YITH_WCAN_Navigation_Widget' ) ) {
 				$link = isset( $args['attribute'] ) ? add_query_arg( 'query_type_' . sanitize_title( $args['attribute'] ), 'or', $link ) : $link;
 			}
 
-			$link = esc_url( urldecode( apply_filters( 'woocommerce_layered_nav_link', $link ) ) );
+			$link = esc_url( apply_filters( 'woocommerce_layered_nav_link', $link ) );
 
 			return array(
 				$link,

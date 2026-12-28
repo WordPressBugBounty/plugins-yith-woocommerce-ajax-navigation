@@ -33,6 +33,6 @@ if ( ! defined( 'YITH_WCAN' ) ) {
 
 <?php
 if ( isset( $children ) ) {
-	echo wp_kses_post( $filter->render_hierarchy( $children ) );
+	echo $filter->render_hierarchy( $children ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
 ?>

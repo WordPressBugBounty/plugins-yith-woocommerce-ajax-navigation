@@ -230,17 +230,42 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 				)
 			);
 
+			// Build an allowlist for layered navigation parameters.
+			$allowed_filter_parameters     = array();
+			$allowed_query_type_parameters = array();
+
+			foreach ( $this->get_supported_taxonomies() as $taxonomy_slug => $taxonomy ) {
+				if ( 0 === strpos( $taxonomy_slug, 'pa_' ) ) {
+					$attribute = substr( $taxonomy_slug, 3 );
+
+					$allowed_filter_parameters[]     = "filter_{$attribute}";
+					$allowed_query_type_parameters[] = "query_type_{$attribute}";
+				}
+			}
+
 			// remove parameters that won't contribute to filtering.
 			if ( ! empty( $query ) ) {
 				foreach ( $query as $key => $value ) {
 					if ( 0 === strpos( $key, 'filter_' ) ) {
-						// include layered nav attributes filtering parameters.
+						// Include only registered product attribute filtering parameters.
+						if ( ! in_array( $key, $allowed_filter_parameters, true ) ) {
+							unset( $query[ $key ] );
+						}
+
 						continue;
 					} elseif ( 0 === strpos( $key, 'meta_' ) ) {
-						// include meta filtering parameters.
+						// Include registered meta filtering parameters, excluding WP_Query vars.
+						if ( in_array( $key, array( 'meta_key', 'meta_value', 'meta_compare', 'meta_query', 'meta_type', 'meta_compare_key', 'meta_type_key' ), true ) || ! in_array( $key, $supported_parameters, true ) ) {
+							unset( $query[ $key ] );
+						}
+
 						continue;
 					} elseif ( 0 === strpos( $key, 'query_type_' ) ) {
-						// include meta filtering parameters.
+						// Include only registered product attribute query type parameters.
+						if ( ! in_array( $key, $allowed_query_type_parameters, true ) || ! in_array( $value, array( 'and', 'or' ), true ) ) {
+							unset( $query[ $key ] );
+						}
+
 						continue;
 					} elseif ( ! in_array( $key, $supported_parameters, true ) ) {
 						unset( $query[ $key ] );
@@ -636,6 +661,23 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 			 * @return array
 			 */
 			$query_vars = apply_filters( 'yith_wcan_query_vars_to_merge', $this->get_query_vars() );
+
+			if ( empty( $query_vars ) ) {
+				return;
+			}
+
+			// Remove WP_Query meta query vars to prevent arbitrary meta filtering.
+			$unsupported_query_vars = array(
+				'meta_key',
+				'meta_value',
+				'meta_compare',
+				'meta_query',
+				'meta_type',
+				'meta_compare_key',
+				'meta_type_key',
+			);
+
+			$query_vars = array_diff_key( $query_vars, array_flip( $unsupported_query_vars ) );
 
 			if ( empty( $query_vars ) ) {
 				return;
@@ -1065,11 +1107,13 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 				$query_vars = $this->diff_query_vars( $query_vars, $merge_mode, $query_to_remove );
 			}
 
-			$params = array_merge(
-				array(
-					$this->get_query_param() => 1,
-				),
-				$query_vars
+			$params = urlencode_deep(
+				array_merge(
+					array(
+						$this->get_query_param() => 1,
+					),
+					$query_vars
+				)
 			);
 
 			/**
@@ -1467,19 +1511,27 @@ if ( ! class_exists( 'YITH_WCAN_Query' ) ) {
 		 * @since 4.0.2
 		 */
 		public function sanitize_query( $query ) {
-			// perform basic sanitization.
-			$query = array_map(
-				function ( $string ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.stringFound
-					if ( is_scalar( $string ) ) {
-						$string = str_replace( ' ', '+', $string );
-					}
+			$sanitize_value = function ( $value ) use ( &$sanitize_value ) {
+				if ( is_array( $value ) ) {
+					return array_map( $sanitize_value, $value );
+				}
 
-					return wc_clean( $string );
-				},
-				$query
-			);
+				if ( ! is_scalar( $value ) ) {
+					return '';
+				}
 
-			return $query;
+				$value = str_replace( ' ', '+', (string) $value );
+				$value = wc_clean( $value );
+
+				// Remove brackets and normalize non-breaking spaces.
+				return str_replace(
+					array( '[', ']', "\xC2\xA0" ),
+					array( '', '', ' ' ),
+					$value
+				);
+			};
+
+			return $sanitize_value( wp_unslash( $query ) );
 		}
 
 		/**
